@@ -19,7 +19,7 @@
 
 .styleguide-section-intro {
   margin-top: var(--space-sm);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   color: var(--text-muted);
 }
 

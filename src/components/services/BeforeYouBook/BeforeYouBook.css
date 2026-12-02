@@ -52,7 +52,7 @@
 
 .before-you-book-body {
   max-width: 480px; /* body measure inside the column */
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: 1.6;
   color: var(--text-muted);
 }

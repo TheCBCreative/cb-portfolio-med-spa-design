@@ -23,7 +23,7 @@
 .events-content-body {
   max-width: var(--measure-intro);
   margin-top: var(--space-2xs);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   color: var(--text-muted);
   line-height: 1.6;
 }
@@ -109,7 +109,7 @@
   margin: 0;
   font-family: var(--serif);
   font-style: italic;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-snug);
 }
 
@@ -132,7 +132,7 @@
 .events-content-upcoming-desc {
   max-width: 46ch;
   margin: 0;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-normal);
   color: var(--text);
 }

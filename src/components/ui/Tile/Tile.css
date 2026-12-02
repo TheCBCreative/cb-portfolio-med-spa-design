@@ -93,7 +93,7 @@
 }
 
 .tile-sub {
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   letter-spacing: var(--tracking-cta);
   color: var(--tile-ink-soft);
 }
@@ -107,7 +107,7 @@
 }
 
 .tile-body {
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-snug);
 }
 
@@ -125,7 +125,7 @@
   }
 
   .tile-cue {
-    font-size: var(--type-body-lg);
+    font-size: var(--type-body);
   }
 }
 

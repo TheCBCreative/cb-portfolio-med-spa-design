@@ -225,7 +225,7 @@
 
 .membership-tiers-faq {
   font-weight: 600;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   color: var(--accent);
   transition: color var(--duration-quick) var(--ease-in-out);
 }

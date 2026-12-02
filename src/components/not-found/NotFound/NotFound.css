@@ -21,7 +21,7 @@
 
 .not-found-lede {
   max-width: 34rem; /* lede measure */
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-normal);
   color: var(--text-muted);
   text-wrap: balance;

@@ -85,7 +85,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-sm);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-normal);
   color: var(--text-muted);
 }

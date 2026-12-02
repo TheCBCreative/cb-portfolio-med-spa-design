@@ -35,7 +35,7 @@
 }
 
 .policy-sections-text {
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   color: var(--text-muted);
   line-height: 1.6;
 }

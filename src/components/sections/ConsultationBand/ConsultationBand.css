@@ -38,7 +38,7 @@
 .consultation-band-body {
   margin: 0;
   max-width: var(--measure-short);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-normal);
 }
 

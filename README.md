@@ -26,7 +26,7 @@ background theme, with its contrast measured at build time.
 - **A token-based design system.** Colors come in two layers: a nine-color palette (four brand colors,
   five warm neutrals) and roles that say what each color is for (`--bg-band`, `--accent`,
   `--button-primary-hover`). Components only use roles, so a re-theme changes one file. Type is a
-  12-step shared scale whose display and title sizes are fluid from phone to desktop.
+  10-step shared scale whose display and title sizes are fluid from phone to desktop.
 - **A style guide that can't drift.** [`/styleguide/`](src/pages/styleguide.astro) is generated from
   the token file and the background-theme registry at build time, with WCAG contrast measured for
   every text-and-surface pair and every textured background.
@@ -244,7 +244,7 @@ docs/           README screenshots
 ## Design system
 
 - **Tokens** (`src/styles/design-system.css`): a nine-color palette, the roles that point at it
-  (overlays and shadows are a role on charcoal, not extra colors), a 12-step type scale, spacing,
+  (overlays and shadows are a role on charcoal, not extra colors), a 10-step type scale, spacing,
   radii, shadows and motion (durations, easings, stagger and travel distance).
   Stylelint rejects raw px/rem lengths in spacing properties outside that file, so spacing always
   comes from a token. A section that starts under a fade from the one above (the home hero's foot, a

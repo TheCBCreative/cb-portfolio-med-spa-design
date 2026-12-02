@@ -34,7 +34,7 @@
 
 .about-mission-body {
   max-width: 600px; /* body measure */
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: 1.6;
   color: var(--text-muted);
 }

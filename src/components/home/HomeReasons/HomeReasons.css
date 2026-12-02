@@ -58,7 +58,7 @@
 
 .home-reasons-title {
   font-family: var(--sans);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   font-weight: 600;
   line-height: var(--leading-snug);
   color: var(--text);

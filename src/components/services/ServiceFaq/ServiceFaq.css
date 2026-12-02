@@ -55,7 +55,7 @@
 /* font-family/font-size set directly — same cascade-layers note as the treatment list's row names. */
 .service-faq-name {
   font-family: var(--sans);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: normal;

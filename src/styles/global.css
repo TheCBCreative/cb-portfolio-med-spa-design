@@ -25,7 +25,7 @@
 
 /* Intro/lede paragraph. */
 .lede {
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-normal);
   color: var(--text-muted);
 }

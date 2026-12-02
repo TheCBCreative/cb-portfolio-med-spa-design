@@ -95,7 +95,7 @@
 
 .service-philosophy-copy p {
   margin: 0;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: 1.7;
   color: var(--text-muted);
 }

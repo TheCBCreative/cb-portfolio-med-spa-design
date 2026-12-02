@@ -57,7 +57,7 @@
 }
 
 .home-team-teaser-para {
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: var(--leading-normal);
   color: var(--text-inverse);
   max-width: var(--measure-short);

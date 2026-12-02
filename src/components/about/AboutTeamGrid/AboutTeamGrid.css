@@ -83,7 +83,7 @@
   align-items: center;
   gap: var(--space-2xs);
   font-family: var(--serif);
-  font-size: var(--type-name);
+  font-size: var(--type-title);
   color: var(--text-inverse);
   text-shadow: 0 2px 8px color-mix(in srgb, var(--scrim) 65%, transparent);
 }
@@ -332,7 +332,7 @@
 
   .about-team-grid-overlay-name {
     font-family: var(--serif);
-    font-size: 1.5rem; /* 24 */
+    font-size: var(--type-title);
     color: var(--text-inverse);
   }
 
@@ -353,7 +353,7 @@
 
   .about-team-grid-overlay-bio {
     max-width: 52ch; /* tablet: wide, short block so the open bio stays close to the row's height */
-    font-size: var(--type-body-lg);
+    font-size: var(--type-body);
     line-height: 1.7;
     color: var(--text-muted-inverse);
   }
@@ -421,15 +421,15 @@
   }
 
   .about-team-grid-hover-name {
-    font-size: var(--type-lede);
+    font-size: var(--type-title);
   }
 
   .about-team-grid-hover-role {
-    font-size: var(--type-label);
+    font-size: var(--type-body-sm);
     letter-spacing: 0.04em;
   }
 
   .about-team-grid-hover-bio {
-    font-size: var(--type-body-sm);
+    font-size: var(--type-body);
   }
 }

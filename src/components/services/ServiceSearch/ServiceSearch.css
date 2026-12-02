@@ -43,7 +43,7 @@ html:not(.js) .service-search {
   background: var(--bg);
   font: inherit;
   /* 16px minimum so iOS does not zoom the page on focus. */
-  font-size: max(16px, var(--type-body-lg));
+  font-size: max(16px, var(--type-body));
   color: var(--text);
 }
 

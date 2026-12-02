@@ -121,14 +121,14 @@
 
 .concern-view-panel-copy {
   margin: 0 0 var(--space-sm);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: 1.7;
   max-width: 60ch;
 }
 
 .concern-view-panel-related {
   margin: 0 0 var(--space-sm);
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
 }
 
 .concern-view-panel-related a {
@@ -206,7 +206,7 @@
 
 .concern-view-levels dd {
   margin: 0;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 
@@ -241,7 +241,7 @@
 .concern-view-faq-a {
   margin: 0 0 var(--space-xs);
   line-height: 1.55;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
 }
 
 /* Text links draw their underline in from the left. */

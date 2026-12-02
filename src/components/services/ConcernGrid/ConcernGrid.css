@@ -31,7 +31,7 @@
 
 .concern-grid-all {
   padding: var(--space-2xs) 0;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   font-weight: 500;
   color: var(--text);
   text-decoration: none;

@@ -54,7 +54,7 @@
 .home-info-strip-value {
   font-family: var(--serif);
   font-style: italic;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   color: var(--text-inverse);
 }
 

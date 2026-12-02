@@ -25,7 +25,7 @@
 
 .concern-view-group-intro {
   max-width: 62ch;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   margin: 0 0 var(--space-sm);
   color: var(--text-muted);
   line-height: 1.6;

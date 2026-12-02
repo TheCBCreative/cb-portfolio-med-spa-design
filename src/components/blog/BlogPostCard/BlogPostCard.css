@@ -69,7 +69,7 @@
   padding-top: var(--space-2xs);
   font-family: var(--serif);
   font-style: italic;
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
   color: var(--accent);
 }
 
@@ -81,7 +81,7 @@
 
 .blog-post-card-grid .blog-post-card-title,
 .blog-post-card-mini .blog-post-card-title {
-  font-size: var(--type-name);
+  font-size: var(--type-title);
 }
 
 .blog-post-card-featured .blog-post-card-link {
@@ -112,7 +112,7 @@
 }
 
 .blog-post-card-featured .blog-post-card-excerpt {
-  font-size: var(--type-body-lg);
+  font-size: var(--type-body);
 }
 
 @media (max-width: 767px) {
