@@ -57,8 +57,11 @@ test.describe('home hero', () => {
     const count = await page.locator('.home-hero-slide').count();
     for (let i = 1; i <= count; i++) {
       const show = await page.addStyleTag({
+        // The fixed demo badge can sit over the strip on a short screen; it's an overlay, not the
+        // background the text is read against, so it's hidden while measuring.
         content: `.home-hero-slide, .home-hero-slide img { animation: none !important; }
-          .home-hero-slide { opacity: 0 !important; } .home-hero-slide:nth-child(${i}) { opacity: 1 !important; }`,
+          .home-hero-slide { opacity: 0 !important; } .home-hero-slide:nth-child(${i}) { opacity: 1 !important; }
+          .demo-badge { visibility: hidden !important; }`,
       });
       const results = [
         ...(await creamTextContrast(page, '.home-hero', [

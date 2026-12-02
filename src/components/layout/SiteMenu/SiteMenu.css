@@ -185,7 +185,7 @@
   flex-shrink: 0;
 }
 
-/* One centered row under the divider, lined up with the logo: Gift Cards | Events | Careers | Policies. */
+/* One centered row under the divider, lined up with the logo: the footer links not already in the main list (Gift Cards | Events | Policies). */
 .site-menu-footer-links {
   display: flex;
   flex-wrap: wrap;

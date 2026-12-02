@@ -22,7 +22,6 @@ export const navLinks: NavLink[] = [
 export const footerLinks: NavLink[] = [
   { label: 'Gift Cards', href: '/memberships#gift-cards' },
   { label: 'Events', href: '/events' },
-  { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
   { label: 'Policies', href: '/policies' },
 ];

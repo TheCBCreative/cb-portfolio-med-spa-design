@@ -61,8 +61,10 @@ const { width: ogImageWidth, height: ogImageHeight } = OG_SIZE;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    {/* ?static=1 — screenshot/capture mode, any page. */}
+    {/* .js: scripts will run, set before first paint so styles that wait on a script never flash.
+       ?static=1: screenshot/capture mode, any page. */}
     <script is:inline>
+      document.documentElement.classList.add('js');
       if (new URLSearchParams(location.search).has('static')) document.documentElement.classList.add('static-capture');
     </script>
     <title>{title}</title>

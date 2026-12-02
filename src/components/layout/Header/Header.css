@@ -302,15 +302,16 @@
   }
 }
 
-/* Home page: hidden while the hero's own booking button is on screen (Header.ts). It stays in the
-   bar while the menu is open, where it's the only booking button in view. */
+/* A page whose hero has its own booking button (the home page): the bar's Book starts hidden, from
+   the first frame, and Header.ts adds .is-book-shown once the hero's button scrolls away. It stays
+   in the bar while the menu is open, where it's the only booking button in view. */
 .header-cta {
   transition:
     opacity var(--duration-base) var(--ease-in-out),
     visibility var(--duration-base);
 }
 
-.header.is-book-hidden:not(.is-menu-open) .header-actions .header-cta {
+body:has([data-hero-cta]) .header:not(.is-book-shown, .is-menu-open) .header-actions .header-cta {
   opacity: 0;
   visibility: hidden;
 }

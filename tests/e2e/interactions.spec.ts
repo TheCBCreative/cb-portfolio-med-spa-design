@@ -23,6 +23,21 @@ test.describe('booking', () => {
       .evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 10));
     await expect(headerBook).toBeVisible();
   });
+
+  test("the header's Book is hidden on the home page from the first frame, not after the script runs", async ({
+    browser,
+    baseURL,
+  }) => {
+    // Regression: it showed, then vanished once the script ran. With no script at all it must already
+    // be hidden on the home page, and still shown on a page without a hero booking button.
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(page.locator('.header-cta')).toBeHidden();
+    await page.goto('/about/');
+    await expect(page.locator('.header-cta')).toBeVisible();
+    await context.close();
+  });
 });
 
 test.describe('site menu', () => {
@@ -120,6 +135,28 @@ test.describe('services', () => {
 });
 
 test.describe('home hero', () => {
+  test('holds on the first photo until every slide photo has loaded, then plays', async ({ page }) => {
+    // Regression: on a slow connection it faded to slides whose photos hadn't arrived, leaving an
+    // empty green hero. Hold every photo back and the slideshow must wait, not run.
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route(/\/_cascade\/[^/]+\.(avif|webp)/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/', { waitUntil: 'commit' });
+    const hero = page.locator('[data-home-hero]');
+    await expect(hero).toBeVisible();
+    await page.waitForTimeout(1500);
+    await expect(hero).not.toHaveClass(/is-playing/);
+    const states = await page
+      .locator('.home-hero-slide')
+      .evaluateAll((els) => els.map((el) => el.getAnimations()[0]?.playState));
+    expect(states.every((state) => state === 'paused')).toBe(true);
+    release();
+    await expect(hero).toHaveClass(/is-playing/, { timeout: 15_000 });
+  });
+
   test('the later slides load in and their photo zoom runs on the same clock as their fade', async ({ page }) => {
     await openPage(page, '/');
     const slides = page.locator('.home-hero-slide');
@@ -192,8 +229,11 @@ test.describe('demo badge', () => {
 });
 
 test.describe('FAQ', () => {
-  /* Park a closed question at the foot of the screen, open it, and read where its answer lands once scrolling stops. */
-  async function openQuestionAtFold(page: import('@playwright/test').Page, gapBelow: number) {
+  /* Park a closed question at the foot of the screen, open it, and read where its answer lands once
+     scrolling stops. The glide starts a frame after the click, so when the page should move this
+     waits for it to start before waiting for it to settle; otherwise a slow machine reads "still"
+     before it has begun. When it shouldn't move, it allows a full second for any stray scroll. */
+  async function openQuestionAtFold(page: import('@playwright/test').Page, gapBelow: number, moves: boolean) {
     await openPage(page, '/faq/');
     await settle(page);
     const item = page.locator('details.faq-list-item').nth(2);
@@ -204,6 +244,8 @@ test.describe('FAQ', () => {
     const before = await page.evaluate(() => scrollY);
     await item.locator('summary').click();
     await expect(item).toHaveAttribute('open', '');
+    if (moves) await expect.poll(() => page.evaluate(() => scrollY)).not.toBe(before);
+    else await page.waitForTimeout(1000);
     let last = -1;
     await expect
       .poll(async () => {
@@ -225,14 +267,14 @@ test.describe('FAQ', () => {
   }
 
   test('an answer opened near the bottom of the screen eases fully into view below the header', async ({ page }) => {
-    const { box, scrolled } = await openQuestionAtFold(page, 8);
+    const { box, scrolled } = await openQuestionAtFold(page, 8, true);
     expect(scrolled).toBeGreaterThan(0);
     expect(box.bottom).toBeLessThanOrEqual(page.viewportSize()!.height);
     expect(box.top).toBeGreaterThanOrEqual(box.header);
   });
 
   test('an answer that already fits on screen does not move the page', async ({ page }) => {
-    const { scrolled } = await openQuestionAtFold(page, page.viewportSize()!.height / 2);
+    const { scrolled } = await openQuestionAtFold(page, page.viewportSize()!.height / 2, false);
     expect(scrolled).toBe(0);
   });
 });

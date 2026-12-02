@@ -20,7 +20,6 @@ module.exports = {
     '/faq/',
     '/contact/',
     '/events/',
-    '/careers/',
     '/policies/',
     '/blog/',
     '/blog/building-a-simple-skincare-routine/',

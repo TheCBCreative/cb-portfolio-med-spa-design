@@ -1,4 +1,4 @@
-/* Copy for the content pages: about, memberships, FAQ, contact, events, policies, careers, shop, blog, 404, style guide. */
+/* Copy for the content pages: about, memberships, FAQ, contact, events, policies, shop, blog, 404, style guide. */
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
@@ -229,21 +229,6 @@ export const policiesPage = defineCollection({
       sections: z.array(policySection).min(1),
     }),
     cta: pageCta,
-  }),
-});
-
-export const careersPage = defineCollection({
-  loader: glob({ pattern: 'careers.json', base: './src/content/pages' }),
-  schema: z.object({
-    meta: pageMeta,
-    banner: pageBanner,
-    content: z.object({
-      headline: z.string(),
-      body: z.string(),
-      ctaLabel: z
-        .string()
-        .describe('Button that opens an email to the studio. Store in sentence case; CSS sets the case.'),
-    }),
   }),
 });
 

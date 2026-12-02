@@ -1,10 +1,11 @@
 // Sitewide scroll reveal. Pairs with .reveal / .reveal-row in animations.css,
 // and .reveal-line for components that animate their own part (an underline).
 //
-// Toggles .is-in-view on and off as an element crosses into or out of the
-// viewport, so scrolling back up past a section replays it. Reduced-motion
-// visitors and browsers without IntersectionObserver get everything visible at
-// once, with no toggling.
+// Adds .is-in-view once, as an element first comes into view, and then leaves it
+// alone. (It used to replay on the way back up, but on phones the browser toolbar
+// growing and shrinking moved elements back and forth across the edge, so they
+// flickered.) Reduced-motion visitors and browsers without IntersectionObserver
+// get everything visible at once.
 //
 // Timing, from the motion tokens in design-system.css:
 // - Content already in view on load joins the page entrance: it starts after the
@@ -62,12 +63,6 @@
     });
   }
 
-  function hide(el) {
-    clearTimeout(el._settle);
-    el.style.transitionDelay = '';
-    el.classList.remove('is-in-view', 'is-settled');
-  }
-
   // On arrival (fresh load, back/forward, a deep link or a reload partway down), anything already
   // on screen reveals, even in the bottom strip that scrolling waits for; otherwise it would sit
   // invisible until the reader scrolls.
@@ -78,15 +73,14 @@
 
   function watch(bottomMargin) {
     var first = true;
-    return new IntersectionObserver(function (entries) {
+    var observer = new IntersectionObserver(function (entries) {
       var arriving = first;
       first = false;
       var entering = entries.filter(function (e) { return e.isIntersecting || (arriving && onScreen(e)); });
       show(entering, arriving ? afterEntrance : 0);
-      entries.forEach(function (e) {
-        if (entering.indexOf(e) === -1 && !e.isIntersecting) hide(e.target);
-      });
+      entering.forEach(function (e) { observer.unobserve(e.target); });
     }, { threshold: 0, rootMargin: '0px 0px ' + bottomMargin + ' 0px' });
+    return observer;
   }
 
   // Starts once an element's top passes the lower 10% of the screen. Anything
@@ -107,6 +101,7 @@
       return !el.classList.contains('is-in-view') && onScreen({ boundingClientRect: el.getBoundingClientRect() });
     });
     show(missed.map(function (el) { return { target: el }; }), 0);
+    missed.forEach(function (el) { main.unobserve(el); nearEnd.unobserve(el); });
   }
   function afterSettle() {
     requestAnimationFrame(function () { requestAnimationFrame(sweep); });

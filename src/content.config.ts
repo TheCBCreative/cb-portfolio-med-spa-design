@@ -5,7 +5,6 @@ import { homePage, siteCopy } from './schemas/home';
 import {
   aboutPage,
   blogPage,
-  careersPage,
   contactPage,
   eventsPage,
   faqPage,
@@ -32,7 +31,6 @@ export const collections = {
   contactPage,
   eventsPage,
   policiesPage,
-  careersPage,
   shopPage,
   blogPage,
   notFoundPage,

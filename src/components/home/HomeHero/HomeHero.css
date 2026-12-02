@@ -52,7 +52,6 @@
   display: block;
   /* Softens the brightest highlights (lamps, windows, white linens) so the overlay can stay light. */
   filter: brightness(0.9) saturate(0.95);
-  transition: opacity var(--duration-slow) var(--ease-out); /* the late-photo fade-up below */
 }
 
 /* Phones get a portrait crop already centred on the subject; wider screens show the full photo,
@@ -69,10 +68,11 @@
   will-change: transform;
 }
 
-/* A later slide whose photo is still downloading when its turn comes (HomeHero.ts): it fades up
-   once it arrives rather than popping in over the slide below. */
-.home-hero-slide img.is-loading {
-  opacity: 0;
+/* With scripts on, the slideshow holds on its first photo until every photo has loaded
+   (HomeHero.ts adds .is-playing), so it never fades to an empty slide. Fade, zoom and dots all
+   start together, so they stay in step. Without scripts it plays as soon as the page shows. */
+.js .home-hero:not(.is-playing) :is(.home-hero-slide, .home-hero-slide img, .home-hero-dots span) {
+  animation-play-state: paused;
 }
 
 /* A different focal point and drift per slide, so it reads like a slow camera move

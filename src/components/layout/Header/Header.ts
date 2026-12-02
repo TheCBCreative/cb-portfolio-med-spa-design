@@ -11,15 +11,20 @@ document.addEventListener('astro:page-load', () => {
   const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
   const scrim = document.querySelector<HTMLElement>('[data-nav-scrim]');
 
-  /* On a page whose hero has its own booking button (the home page), the bar's Book button waits
-     until that one has scrolled away, so two identical buttons never share the screen. */
+  /* On a page whose hero has its own booking button (the home page), the bar's Book button starts
+     hidden (Header.css, so it never flashes before this runs) and shows once that one has scrolled
+     away, so two identical buttons never share the screen. */
   const heroCta = document.querySelector<HTMLElement>('[data-hero-cta]');
-  if (nav && heroCta && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      nav.classList.toggle('is-book-hidden', entry.isIntersecting);
-    });
-    observer.observe(heroCta);
-    signal.addEventListener('abort', () => observer.disconnect());
+  if (nav && heroCta) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        nav.classList.toggle('is-book-shown', !entry.isIntersecting);
+      });
+      observer.observe(heroCta);
+      signal.addEventListener('abort', () => observer.disconnect());
+    } else {
+      nav.classList.add('is-book-shown');
+    }
   }
 
   /* The bar follows whatever sits behind it, so no page has to declare "photo hero" or "no hero". */

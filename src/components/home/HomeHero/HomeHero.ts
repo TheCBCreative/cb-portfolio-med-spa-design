@@ -1,35 +1,27 @@
-/* Puts the later hero slides in once the first photo has loaded and the browser is idle. The
-   second slide first shows about five seconds in; loading all of them up front kept phones busy
-   decoding photos for seconds. Each slide's markup waits in a <noscript>, so it also works
-   without JavaScript. */
+/* Puts the later hero slides in once the first photo has loaded and the browser is idle (loading
+   all four up front kept phones busy decoding photos for seconds), then starts the slideshow once
+   every photo is ready. Until then it holds on the first photo (HomeHero.css), so a slow connection
+   or a late script never fades to an empty slide. Everything starts together, so each photo's zoom
+   stays in step with its fade. Each later slide's markup waits in a <noscript>, so the slideshow
+   also works without JavaScript. */
 
-/* A photo that isn't ready when its slide's turn comes fades up once it arrives (.is-loading in
-   HomeHero.css) instead of popping in; its push-in zoom is put back on its slide's fade clock,
-   which started at page load. */
-const byName = (el: Element, name: string) =>
-  el.getAnimations().find((a) => a instanceof CSSAnimation && a.animationName === name);
-
-function settle(slide: HTMLElement) {
-  const img = slide.querySelector('img');
-  if (!img) return;
-  const fade = byName(slide, 'home-hero-fade');
-  const zoom = byName(img, 'home-hero-zoom');
-  // On a busy page the fade can still be pending (no start time yet), so wait until it's running.
-  if (fade && zoom) fade.ready.then(() => (zoom.startTime = fade.startTime)).catch(() => {});
-  if (img.complete) return;
-  img.classList.add('is-loading');
-  const done = () => img.classList.remove('is-loading');
-  img.addEventListener('load', done, { once: true });
-  img.addEventListener('error', done, { once: true });
+function whenLoaded(img: HTMLImageElement) {
+  return img.complete
+    ? Promise.resolve()
+    : new Promise<void>((resolve) => {
+        img.addEventListener('load', () => resolve(), { once: true });
+        img.addEventListener('error', () => resolve(), { once: true });
+      });
 }
 
-function loadDeferredSlides() {
-  document.querySelectorAll<HTMLElement>('noscript[data-home-hero-deferred]').forEach((holder) => {
-    const slide = holder.parentElement;
+function loadDeferredSlides(hero: HTMLElement) {
+  hero.querySelectorAll<HTMLElement>('noscript[data-home-hero-deferred]').forEach((holder) => {
     holder.insertAdjacentHTML('afterend', holder.textContent ?? '');
     holder.remove();
-    if (slide) settle(slide);
   });
+  Promise.all([...hero.querySelectorAll<HTMLImageElement>('.home-hero-slide img')].map(whenLoaded)).then(() =>
+    hero.classList.add('is-playing'),
+  );
 }
 
 function whenIdle(run: () => void) {
@@ -38,8 +30,10 @@ function whenIdle(run: () => void) {
 }
 
 document.addEventListener('astro:page-load', () => {
-  if (!document.querySelector('noscript[data-home-hero-deferred]')) return;
-  const first = document.querySelector<HTMLImageElement>('.home-hero-slide img');
-  if (!first || first.complete) whenIdle(loadDeferredSlides);
-  else first.addEventListener('load', () => whenIdle(loadDeferredSlides), { once: true });
+  const hero = document.querySelector<HTMLElement>('[data-home-hero]');
+  if (!hero) return;
+  const first = hero.querySelector<HTMLImageElement>('.home-hero-slide img');
+  const next = () => whenIdle(() => loadDeferredSlides(hero));
+  if (!first || first.complete) next();
+  else first.addEventListener('load', next, { once: true });
 });
