@@ -7,8 +7,8 @@ a placeholder, and booking, maps and reviews are turned off.
 Built with [Astro](https://astro.build) as a fully static site: no server, no database and no
 client-side framework. Every page is generated at build time from typed content files.
 
-**See it:** [live demo](https://cascade-aesthetics-demo.vercel.app/) ·
-[style guide](https://cascade-aesthetics-demo.vercel.app/styleguide/), every token, type style and
+**See it:** [live demo](https://med-spa.caitburke.dev/) ·
+[style guide](https://med-spa.caitburke.dev/styleguide/), every token, type style and
 background theme, with its contrast measured at build time.
 
 ![The home page hero: "Rooted in you. Refreshed by nature." over a photo of the studio's reception](docs/screenshots/home.webp)

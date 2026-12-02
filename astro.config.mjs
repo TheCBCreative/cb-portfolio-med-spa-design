@@ -1,10 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SITE_URL } from './src/lib/content/site-url.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://cascade-aesthetics-demo.vercel.app',
+  site: SITE_URL,
 
   /* Concept demo: every page is prerendered and there is no server. */
   output: 'static',

@@ -1,3 +1,5 @@
+import { SITE_URL } from './site-url.mjs';
+
 /* Single source of truth for business/NAP data. Everything here is placeholder
    content for a concept demo: Cascade Aesthetics is not a real business. */
 
@@ -10,7 +12,7 @@ export const business = {
   description:
     'Concept demo of a boutique med spa website: injectables, advanced skin treatments, facials, hair services and IV wellness. Cascade Aesthetics is not a real business.',
 
-  url: 'https://cascade-aesthetics-demo.vercel.app',
+  url: SITE_URL,
 
   /* Two variants of the same wordmark badge, both with alpha. */
   logo: '/icons/cascade-logo.svg',
