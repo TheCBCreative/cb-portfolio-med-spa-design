@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../.astro/collections/homePage.schema.json",
+  "meta": {
+    "title": "Cascade Aesthetics — Medical Aesthetics & Wellness",
+    "description": "A small, by-appointment aesthetics and wellness studio. Offering injectables, skin rejuvenation, facials, laser hair removal, hair and scalp care and IV drips.",
+    "ogImage": "/images/landscape-forest-mist.webp"
+  },
+  "hero": {
+    "headlineHtml": "Rooted in you. <em>Refreshed by nature.</em>",
+    "body": "Led by Jordan Ellis, NP-C, Cascade is a quiet studio among the evergreens, where clinical care moves at an unhurried pace. Placeholder copy for the concept demo.",
+    "primaryCta": {
+      "label": "Book a consultation",
+      "href": "#book"
+    },
+    "secondaryCta": {
+      "label": "Explore services",
+      "href": "/services"
+    },
+    "slides": [
+      {
+        "subject": "The reception, with a stone and walnut desk, pine-green walls and tall windows onto a mossy forest",
+        "ratio": "2:1",
+        "src": "/images/room-reception.webp",
+        "focus": 55,
+        "alt": "The reception, with a stone and walnut desk, pine-green walls and tall windows onto a mossy forest"
+      },
+      {
+        "subject": "A provider examining a client’s skin under a magnifying lamp",
+        "ratio": "4:3",
+        "src": "/images/treatment-skin-analysis.webp",
+        "focus": 50,
+        "alt": "A provider examining a client’s skin under a magnifying lamp"
+      },
+      {
+        "subject": "The IV lounge, with two reclining chairs, knit throws and a pine-green accent wall",
+        "ratio": "2:1",
+        "src": "/images/room-iv-lounge.webp",
+        "focus": 22,
+        "alt": "The IV lounge, with two reclining chairs, knit throws, an IV stand and a pine-green accent wall"
+      },
+      {
+        "subject": "The waiting area, with a linen sofa and a window onto the trees",
+        "ratio": "4:3",
+        "src": "/images/room-lounge.webp",
+        "focus": 60,
+        "alt": "The waiting area, with a linen sofa and a window onto the trees"
+      }
+    ],
+    "slideshowAlt": "Slideshow: the reception, a skin consultation, the IV lounge and the waiting area"
+  },
+  "infoStrip": {
+    "appointmentLabel": "By appointment",
+    "appointmentValue": "Book online or call",
+    "phoneLabel": "Phone",
+    "consultationsLabel": "Consultations",
+    "consultationsValue": "1-on-1 & personalized",
+    "locationLabel": "Location"
+  },
+  "whyUs": {
+    "eyebrow": "Why Cascade",
+    "headlineHtml": "Small by design. <em>Personal by nature.</em>",
+    "body": [
+      "Every first visit is a private consultation. We ask about your skin, your routine and what you hope to change, then sketch out a plan that fits your schedule and budget. Nothing gets booked until you feel clear about the next step and why it makes sense.",
+      "Our providers favor careful, measured treatments that build on what you already have, with steady results you can see over time."
+    ],
+    "stats": [
+      {
+        "value": "100%",
+        "label": "Customized Plans"
+      },
+      {
+        "value": "10+",
+        "label": "Years of Experience"
+      }
+    ],
+    "cta": {
+      "label": "Our story",
+      "href": "/about"
+    },
+    "quote": {
+      "text": "Placeholder quote. I wanted to build a practice that slows down and gives every person real attention.",
+      "attribution": "— Jordan Ellis, NP-C",
+      "role": "Founder & Lead Provider, Cascade Aesthetics"
+    },
+    "photo": {
+      "subject": "A bright treatment room with a cream treatment chair, pine-green cabinetry, walnut shelves and a window onto tall evergreens",
+      "ratio": "4:3",
+      "src": "/images/room-treatment-chair.webp",
+      "alt": "A bright treatment room with a cream treatment chair, pine-green cabinetry, walnut shelves and a window onto tall evergreens"
+    },
+    "photoDetail": {
+      "subject": "Jade rollers and gua sha stones on a ceramic tray",
+      "ratio": "1:1",
+      "src": "/images/product-jade-rollers.webp",
+      "alt": "Jade rollers and gua sha stones on a ceramic tray"
+    }
+  },
+  "services": {
+    "eyebrow": "Our services",
+    "headline": "Care for every *season of skin.*",
+    "cta": {
+      "label": "Explore all services",
+      "href": "/services"
+    },
+    "cards": [
+      {
+        "title": "Injectables",
+        "src": "/images/treatment-face-assessment.webp",
+        "body": "Smooth lines, restore volume, define contours.",
+        "href": "/services/injectables",
+        "subject": "A provider in gloves gently examining a client’s cheek as she rests with her eyes closed",
+        "concerns": "Forehead lines · Lip shape · Cheek volume · Jawline"
+      },
+      {
+        "title": "Advanced Skin Rejuvenation",
+        "src": "/images/treatment-laser-facial.webp",
+        "body": "Laser, microneedling & skin resurfacing.",
+        "href": "/services/advanced-skin",
+        "subject": "An esthetician holding a laser handpiece near a client’s cheek, the client wearing protective eyewear",
+        "concerns": "Uneven tone · Texture · Pigment · Breakouts · Scars"
+      },
+      {
+        "title": "Spa Facials",
+        "src": "/images/treatment-facial-mask.webp",
+        "body": "Hydrating facial, dermaplaning & deep purifying.",
+        "href": "/services/spa-facial",
+        "subject": "A client relaxing under a towel wrap while an esthetician brushes on a cream mask",
+        "concerns": "Dryness · Congestion · Rough texture · Downtime"
+      },
+      {
+        "title": "Hair & Scalp",
+        "src": "/images/room-laser-suite.webp",
+        "body": "Laser hair removal & hair restoration.",
+        "href": "/services/hair-scalp",
+        "subject": "A treatment room set up for body treatments, with a padded table and a laser device",
+        "concerns": "Unwanted hair · Thinning hair · Scalp health"
+      },
+      {
+        "title": "IV Lounge",
+        "src": "/images/product-iv-bags.webp",
+        "body": "Vitamin infusions & wellness recovery drips.",
+        "href": "/services/iv-lounge",
+        "subject": "IV vitamin bags, tubing and a glass of water laid out on a stone surface",
+        "concerns": "Hydration · Recovery · Immunity · Energy · Travel fatigue"
+      }
+    ]
+  },
+  "whyChooseUs": {
+    "eyebrow": "Why choose us",
+    "headline": "Four reasons patients *put down roots*",
+    "reasons": [
+      {
+        "numeral": "I",
+        "title": "Boutique & personalized",
+        "body": "We keep the schedule light on purpose, so each appointment has room for questions and a plan that is built for one person."
+      },
+      {
+        "numeral": "II",
+        "title": "Owner-led expertise",
+        "body": "Our founder, Jordan Ellis, NP-C, meets new clients personally and stays involved in treatment planning from start to finish."
+      },
+      {
+        "numeral": "III",
+        "title": "Aging, gracefully",
+        "body": "We aim for subtle change. Friends should notice you look rested, not that you had something done."
+      },
+      {
+        "numeral": "IV",
+        "title": "You feel like family",
+        "body": "Many clients have been with us for years. We remember your history and your preferences, and we check in after treatments."
+      }
+    ]
+  },
+  "teamTeaser": {
+    "eyebrow": "Meet the team",
+    "headline": "Familiar faces, *every single visit.*",
+    "body": [
+      "Placeholder copy. Our founder and team bring years of clinical experience to every visit.",
+      "We explain each option plainly, follow careful clinical standards, and keep the studio quiet and warm, with stone, wood and soft light."
+    ],
+    "cta": {
+      "label": "Meet the team",
+      "href": "/about"
+    },
+    "photo": {
+      "subject": "Four team members in dark green scrubs standing together in the studio",
+      "ratio": "4:5"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Patient stories",
+    "headline": "Glowing reviews from our community."
+  },
+  "instagram": {
+    "eyebrow": "@cascadeaesthetics",
+    "headline": "Get Inspired",
+    "cta": {
+      "label": "Follow along",
+      "href": "#"
+    },
+    "fallbackTiles": [
+      {
+        "subject": "Instagram Post",
+        "ratio": "1:1"
+      },
+      {
+        "subject": "Instagram Post",
+        "ratio": "1:1"
+      },
+      {
+        "subject": "Instagram Post",
+        "ratio": "1:1"
+      },
+      {
+        "subject": "Instagram Post",
+        "ratio": "1:1"
+      },
+      {
+        "subject": "Instagram Post",
+        "ratio": "1:1"
+      },
+      {
+        "subject": "Instagram Post",
+        "ratio": "1:1"
+      }
+    ]
+  }
+}

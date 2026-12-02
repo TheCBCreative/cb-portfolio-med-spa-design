@@ -1,0 +1,69 @@
+/* ShapeTokens: a spacing ruler, then radius and shadow samples. */
+
+.shape-tokens {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.shape-tokens-spacing {
+  display: grid;
+  gap: var(--space-2xs);
+  list-style: none;
+}
+
+.shape-tokens-space {
+  display: grid;
+  grid-template-columns: 7rem 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.shape-tokens-bar {
+  height: var(--space-sm);
+  border-radius: var(--radius-sharp);
+  background-color: var(--accent);
+}
+
+.shape-tokens-name {
+  font-size: var(--type-body-xs);
+  font-weight: 600;
+}
+
+.shape-tokens-meta {
+  font-size: var(--type-body-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.shape-tokens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--space-lg) var(--space-md);
+  list-style: none;
+}
+
+.shape-tokens-grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-xl);
+}
+
+.shape-tokens-cell {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.shape-tokens-radius {
+  /* Specimen sizes: big enough to see each radius and shadow. */
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: var(--space-2xs);
+  border: 1.5px solid var(--accent);
+  background-color: var(--bg-alt);
+}
+
+.shape-tokens-shadow {
+  height: 7rem; /* as above */
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-tile);
+  background-color: var(--bg);
+}

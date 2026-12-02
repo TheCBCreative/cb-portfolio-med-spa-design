@@ -1,0 +1,81 @@
+---
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+/* The four team photo panels, edge to edge, with a hover/focus bio reveal. */
+
+import { getEntry, type CollectionEntry } from 'astro:content';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { requireEntry } from '../../../lib/content/content-collections';
+import './AboutTeamGrid.css';
+
+export interface Props {
+  members: Array<{ entry: CollectionEntry<'team'>; Content: AstroComponentFactory }>;
+}
+
+const { members } = Astro.props;
+const { detailsLabel } = requireEntry(await getEntry('aboutPage', 'about'), 'aboutPage', 'about').data.team;
+---
+
+<div class="about-team-grid">
+  <div class="about-team-grid-strip reveal-row" style={`--panels: ${members.length}`}>
+    {members.map(({ entry, Content }) => (
+      <div class="about-team-grid-panel" role="button" tabindex="0" aria-haspopup="dialog">
+        <ResponsiveImage
+          class="about-team-grid-photo"
+          src={entry.data.photo}
+          sizes="(min-width: 768px) 33vw, 100vw"
+          alt=""
+          style={`object-position: ${entry.data.photoPosition ?? 'center'}`}
+        />
+
+        {/* The visible caption names the button, so its accessible name matches what's on screen. */}
+        <div class="about-team-grid-caption">
+          <p class="about-team-grid-name">{entry.data.name}</p>
+          <p class="about-team-grid-role">{entry.data.title}</p>
+          <p class="about-team-grid-more">
+            {detailsLabel} <span class="about-team-grid-more-plus"></span>
+          </p>
+        </div>
+
+        <div class="about-team-grid-hover" aria-hidden="true">
+          {/* Repeats the caption; hidden so AT doesn't hear the name/role twice. */}
+          <p class="about-team-grid-hover-name" aria-hidden="true">
+            {entry.data.name}
+          </p>
+          <p class="about-team-grid-hover-role" aria-hidden="true">
+            {entry.data.title}
+          </p>
+          <div class="about-team-grid-hover-bio">
+            <Content />
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {members.map(({ entry, Content }) => (
+    <div class="about-team-grid-overlay" role="region" aria-label={`${entry.data.name}'s bio`}>
+      <button
+        class="about-team-grid-overlay-close"
+        type="button"
+        data-close-overlay
+        aria-label={`Close ${entry.data.name}'s bio`}
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <div class="about-team-grid-overlay-content">
+        <p class="about-team-grid-overlay-name">{entry.data.name}</p>
+        <p class="about-team-grid-overlay-role">{entry.data.title}</p>
+        <div class="about-team-grid-overlay-rule" aria-hidden="true" />
+        <div class="about-team-grid-overlay-bio">
+          <Content />
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  import './AboutTeamGrid.ts';
+</script>

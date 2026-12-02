@@ -1,0 +1,30 @@
+/* CloseButton: a bare tap-size (44px) × (no circle); turns pine on hover. */
+
+.close-button {
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: color var(--duration-quick) var(--ease-in-out);
+}
+
+.close-button:hover {
+  color: var(--accent-strong);
+}
+
+.close-button:focus-visible {
+  outline: 3px solid var(--focus-ring-strong);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close-button {
+    transition: none;
+  }
+}

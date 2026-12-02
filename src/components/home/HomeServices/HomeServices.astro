@@ -1,0 +1,96 @@
+---
+/* "A treatment for every goal." — the treatment search plus five edge-to-edge service cards
+   (one opens wide at a time on desktop; they stack on phones). */
+
+import { emphasize } from '../../../lib/text/emphasis';
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import PhotoPlaceholder from '../../ui/PhotoPlaceholder/PhotoPlaceholder.astro';
+import ServiceSearch from '../../services/ServiceSearch/ServiceSearch.astro';
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+import Separator from '../../ui/Separator/Separator.astro';
+import type { SearchEntry } from '../../../lib/services/service-index';
+import type { CollectionEntry } from 'astro:content';
+import './HomeServices.css';
+
+/* Typed off the schema in src/content.config.ts and src/schemas, which stay the one contract. */
+export interface Props {
+  services: CollectionEntry<'homePage'>['data']['services'];
+  /* The shared treatment search (see lib/service-search.ts), shown above the cards. */
+  search: Parameters<typeof ServiceSearch>[0]['search'];
+  searchIndex: SearchEntry[];
+}
+
+const { services, search, searchIndex } = Astro.props;
+
+/* Concerns are written "A · B · C" in home.json; each dot becomes a drawn rule. */
+const concernList = (text: string) => text.split(/\s*·\s*/).filter(Boolean);
+---
+
+<section class="home-services" aria-labelledby="home-services-heading">
+  <div class="home-services-intro reveal">
+    <div class="home-services-titles">
+      <Eyebrow>{services.eyebrow}</Eyebrow>
+      <h2 id="home-services-heading" set:html={emphasize(services.headline)} />
+    </div>
+    <Cta variant="outline" href={services.cta.href} label={services.cta.label} />
+  </div>
+
+  <div class="home-services-search">
+    <ServiceSearch id="home-service-search" search={search} index={searchIndex} />
+  </div>
+
+  <ul class="home-services-row reveal-row">
+    {services.cards.map((card, i) => (
+      <li class:list={['home-services-card', i === 1 && 'is-open is-active']}>
+        <a href={card.href}>
+          {card.src ? (
+            <ResponsiveImage
+              class="home-services-card-photo"
+              src={card.src}
+              sizes="(min-width: 768px) min(60vw, 780px), 100vw"
+              alt=""
+            />
+          ) : (
+            <PhotoPlaceholder subject={card.subject} ratio="4:5" fill decorative />
+          )}
+
+          {/* Scrim + text sit above the image, so the whole tile is the link. */}
+          <div class="home-services-card-scrim" aria-hidden="true"></div>
+
+          <div class="home-services-card-text">
+            <h3 class="home-services-card-title">{card.title}</h3>
+            <div class="home-services-card-more">
+              <div class="home-services-card-more-inner">
+                <p class="home-services-card-body">
+                  {card.body}
+                  <span class="home-services-card-arrow" aria-hidden="true">
+                    {' '}
+                    →
+                  </span>
+                </p>
+                {card.concerns && (
+                  <p class="home-services-card-concerns">
+                    {concernList(card.concerns).map((item, i) => (
+                      <>
+                        {i > 0 && <Separator />}
+                        <span class="home-services-card-concern">{item}</span>
+                      </>
+                    ))}
+                  </p>
+                )}
+                <span class="home-services-card-explore" aria-hidden="true">
+                  Explore →
+                </span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import './HomeServices.ts';
+</script>

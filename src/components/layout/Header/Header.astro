@@ -1,0 +1,62 @@
+---
+/* Sitewide navigation. */
+
+import { getEntry } from 'astro:content';
+import SiteMenu from '../SiteMenu/SiteMenu.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+import { business } from '../../../lib/content/business';
+import { requireEntry } from '../../../lib/content/content-collections';
+import './Header.css';
+
+export interface Props {
+  /* "transparent" over a hero; "solid" on pages that start with content. */
+  variant?: 'transparent' | 'solid';
+  /* Light page top: a stronger scrim keeps the white wordmark and links readable. */
+  lightTop?: boolean;
+}
+
+const { variant = 'transparent', lightTop = false } = Astro.props;
+const { header } = requireEntry(await getEntry('siteCopy', 'site'), 'siteCopy', 'site').data;
+const onHome = Astro.url.pathname.replace(/\/+$/, '') === '';
+---
+
+<header
+  class:list={['header', variant === 'solid' && 'is-solid', lightTop && 'is-ink']}
+  data-nav
+  data-variant={variant}
+  data-light-top={lightTop ? '' : undefined}
+>
+  <a class="header-brand" href="/" aria-label={`${business.name} — home`} aria-current={onHome ? 'page' : undefined}>
+    <span class="header-mark" aria-hidden="true"></span>
+    <span class="header-wordmark">{business.name}</span>
+  </a>
+
+  <div class="header-actions">
+    <Cta
+      variant="ghost"
+      class="header-cta"
+      href={business.bookingAnchor}
+      label={header.bookLabel}
+      shortLabel={header.bookShortLabel}
+    />
+
+    <!-- Menu trigger, live at every breakpoint now — not just mobile. -->
+    <button
+      class="header-toggle"
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label="Open menu"
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<SiteMenu />
+
+<script>
+  import './Header.ts';
+</script>

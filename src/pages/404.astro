@@ -1,0 +1,12 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFound from '../components/not-found/NotFound/NotFound.astro';
+import { requireEntry } from '../lib/content/content-collections';
+
+const { meta } = requireEntry(await getEntry('notFoundPage', 'not-found'), 'notFoundPage', 'not-found').data;
+---
+
+<BaseLayout title={meta.title} description={meta.description} heroless marble noindex>
+  <NotFound />
+</BaseLayout>

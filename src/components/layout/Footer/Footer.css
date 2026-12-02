@@ -1,0 +1,240 @@
+/* Footer: closing CTA, social links and the bottom bar. */
+
+.footer {
+  position: relative;
+  background: var(--bg);
+}
+
+/* Main block */
+.footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--footer-fade);
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+
+.footer-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--pad-x);
+}
+
+.footer-logo img {
+  /* Logo mark, 96px on phones. */
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: var(--measure-intro);
+}
+
+.footer-cta h2 {
+  font-size: var(--type-display-md); /* the shared section-heading size, not the page-title size */
+  text-wrap: balance;
+  color: var(--text);
+}
+
+/* One size for the whole headline: the highlighted words are set apart by color and the
+   underline alone (the lead used to shrink to 0.65em, built for a single brand word). */
+.footer-cta-lead {
+  font-size: inherit;
+}
+
+/* The *marked* words in pine, with a static walnut underline. */
+.footer-cta-word {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-warm);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+
+.footer-cta-body {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+
+.footer-cta-button {
+  margin-top: var(--space-2xs);
+}
+
+/* Social */
+.footer-social {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+  border-radius: 50%;
+  color: var(--text);
+  transition:
+    background var(--duration-quick) var(--ease-in-out),
+    border-color var(--duration-quick) var(--ease-in-out),
+    color var(--duration-quick) var(--ease-in-out);
+}
+
+.footer-social a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+
+.footer-social svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* Bottom bar */
+/* Grid, not space-between flex. */
+/* Inset by --space-lg, not --pad-x. */
+.footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border-top: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+  font-size: var(--type-body-sm);
+}
+
+/* Stretches across its column (text stays left) so the container query below has a width to measure.
+   Copyright and designer credit share one line when the copyright cell is wide
+   enough. When it isn't, the credit takes its own line and the separator is
+   dropped rather than left dangling at the break. Sized off the cell itself
+   (a container query), so it holds however the row around it changes. */
+.footer-copyright {
+  justify-self: stretch;
+  color: color-mix(in srgb, var(--text) 60%, transparent); /* 4.56:1 */
+  container-type: inline-size;
+}
+
+.footer-nap {
+  justify-self: center;
+  text-align: center;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--text) 70%, transparent); /* 6.37:1 */
+}
+
+.footer-nap a:hover,
+.footer-credit:hover {
+  color: var(--accent);
+}
+
+.footer-nowrap,
+.footer-credit-group {
+  white-space: nowrap;
+}
+
+/* The full copyright line is wider than the narrowest phones; let it wrap there. */
+@media (max-width: 380px) {
+  .footer-nowrap {
+    white-space: normal;
+  }
+}
+
+/* A touch smaller than the copyright: a sign-off, not part of the business info. */
+.footer-credit {
+  font-size: 0.9em;
+  color: inherit;
+  transition: color var(--duration-quick) var(--ease-in-out);
+}
+
+@container (max-width: 470px) {
+  .footer-credit-group {
+    display: block;
+    margin-top: var(--space-3xs);
+  }
+
+  .footer-credit-group .sep {
+    display: none;
+  }
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2xs) var(--space-md);
+}
+
+/* nowrap per label. */
+.footer-links a {
+  white-space: nowrap;
+  /* Link text is ~21px tall; this brings the target to the WCAG 2.2 AA minimum (2.5.8). */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size-min);
+  color: color-mix(in srgb, var(--text) 60%, transparent); /* 4.56:1 */
+  transition: color var(--duration-quick) var(--ease-in-out);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* Responsive */
+/* Below this the three columns can't coexist — stack them centered. */
+@media (max-width: 1023px) {
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--gutter);
+  }
+
+  /* Stacked order: menu links, then contact, then copyright and credit last. */
+  .footer-links {
+    order: -2;
+    justify-content: center;
+  }
+
+  .footer-nap {
+    order: -1;
+    justify-self: center;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-main {
+    padding: var(--space-2xl) var(--pad-x);
+    gap: var(--space-md);
+  }
+
+  .footer-logo img {
+    width: 96px;
+    height: 96px;
+  }
+
+  /* Mobile type bump. */
+  .footer-cta h2 {
+    font-size: var(--type-display-sm); /* was a fixed 34px; now the shared scale (40px on phones) */
+  }
+
+  .footer-cta-body {
+    font-size: var(--type-body);
+  }
+
+  .footer-bottom {
+    font-size: var(--type-body-xs);
+  }
+}

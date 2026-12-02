@@ -1,0 +1,238 @@
+import { expect, test } from '@playwright/test';
+import { isFullyInViewport, openPage, settle } from './helpers';
+
+test.describe('booking', () => {
+  test('booking buttons open the demo notice instead of a real booking widget', async ({ page }) => {
+    await openPage(page, '/');
+    // The hero's own button: on the home page the header's Book waits until this one scrolls away.
+    await page.locator('[data-hero-cta] a[href$="#book-now"]').click();
+    const dialog = page.getByRole('dialog', { name: 'Booking is off in this demo' });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+
+  test("on the home page, the header's Book appears only once the hero's button has scrolled away", async ({
+    page,
+  }) => {
+    await openPage(page, '/');
+    const headerBook = page.locator('.header-cta');
+    await expect(headerBook).toBeHidden();
+    await page
+      .locator('[data-hero-cta]')
+      .evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 10));
+    await expect(headerBook).toBeVisible();
+  });
+});
+
+test.describe('site menu', () => {
+  test('opens and closes from the keyboard, returning focus to the toggle', async ({ page }) => {
+    await openPage(page, '/');
+    const toggle = page.locator('[data-nav-toggle]');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Hair & Scalp' }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toBeFocused();
+  });
+});
+
+test.describe('services', () => {
+  test('"All <service> concerns" opened from /services goes to that service page', async ({ page, isMobile }) => {
+    // Regression: it used to go back to /services, because the concern views there are borrowed.
+    test.skip(isMobile, 'covered on desktop; phones open the same view');
+    await openPage(page, '/services/');
+    await page
+      .locator('a[data-services-overview-tile][href$="/concerns/lips"]')
+      .locator('visible=true')
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/services\/injectables\/concerns\/lips\/?$/);
+    const back = page.locator('[data-concern-view].is-active [data-concern-view-back]').first();
+    await expect(back).toHaveText(/All Injectables concerns/);
+    await back.click();
+    await expect(page).toHaveURL(/\/services\/injectables\/?$/);
+  });
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 720 },
+    { width: 1000, height: 700 },
+  ]) {
+    test(`the "Where would you like to start?" dialog shows its consult button without scrolling at ${viewport.width}×${viewport.height}`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(isMobile, 'desktop layout');
+      await page.setViewportSize(viewport);
+      await openPage(page, '/services/');
+      await page.locator('a[data-services-overview-tile][data-shared-concern]').locator('visible=true').first().click();
+      const dialog = page.locator('dialog[data-shared-concern-modal][open]');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('.shared-concern-modal-routes > li')).toHaveCount(2);
+      // Side-by-side tiles, not rows.
+      const [a, b] = await dialog
+        .locator('.shared-concern-modal-routes > li')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+      expect(Math.abs(a - b)).toBeLessThan(2);
+      expect(
+        await isFullyInViewport(
+          dialog.locator('.shared-concern-modal-consult a, .shared-concern-modal-consult button').first(),
+        ),
+      ).toBe(true);
+      // Regression: the dialog stretched past its marble panel, leaving a plain strip at the bottom.
+      const gap = await dialog.evaluate((el) => {
+        const panel = el.querySelector('.shared-concern-modal-panel')!;
+        return el.scrollHeight - (panel as HTMLElement).offsetHeight;
+      });
+      expect(gap).toBeLessThan(1);
+    });
+  }
+
+  test('on phones, a treatment panel puts its eyebrow beside the close button and shows no scroll cue when it fits', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'phone layout');
+    await openPage(page, '/services/injectables/');
+    await page.evaluate(() =>
+      document.querySelector<HTMLElement>('[data-concern-view-open="lips-lip-filler"]')?.click(),
+    );
+    const panel = page.locator('#lips-lip-filler');
+    await expect(panel).toBeVisible();
+    const close = await panel.locator('.concern-view-panel-close').boundingBox();
+    // The eyebrow's box runs under the X; its padding keeps the text clear of it.
+    const eyebrow = await panel.locator('.concern-view-panel-eyebrow').evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return { top: box.top, textRight: box.right - parseFloat(getComputedStyle(el).paddingRight) };
+    });
+    expect(Math.abs(eyebrow.top - close!.y)).toBeLessThan(2);
+    expect(eyebrow.textRight).toBeLessThanOrEqual(close!.x + 1);
+    const fits = await panel.evaluate((el) => el.scrollHeight - el.clientHeight <= 32);
+    if (fits) await expect(panel.locator('.concern-view-panel-hint')).toHaveClass(/is-end/);
+    // The concern page's own cue sits behind the panel and must not show through it.
+    await expect(page.locator('[data-concern-view].is-active > .concern-view-hint')).toHaveCSS('opacity', '0');
+  });
+});
+
+test.describe('home hero', () => {
+  test('the later slides load in and their photo zoom runs on the same clock as their fade', async ({ page }) => {
+    await openPage(page, '/');
+    const slides = page.locator('.home-hero-slide');
+    await expect(page.locator('.home-hero-slide img')).toHaveCount(await slides.count());
+    const worstOffset = () =>
+      slides.evaluateAll((els) =>
+        Math.max(
+          ...els.map((slide) => {
+            const named = (el: Element, name: string) =>
+              el.getAnimations().find((a) => a instanceof CSSAnimation && a.animationName === name);
+            const fade = named(slide, 'home-hero-fade');
+            const zoom = named(slide.querySelector('img')!, 'home-hero-zoom');
+            return Math.abs(Number(zoom?.startTime) - Number(fade?.startTime));
+          }),
+        ),
+      );
+    await expect.poll(worstOffset).toBeLessThan(1);
+  });
+});
+
+test.describe('header', () => {
+  test('shows the brand mark beside the wordmark on wider screens and drops it on phones', async ({
+    page,
+    isMobile,
+  }) => {
+    await openPage(page, '/');
+    const mark = page.locator('.header-mark');
+    if (isMobile) await expect(mark).toBeHidden();
+    else await expect(mark).toBeVisible();
+  });
+});
+
+test.describe('home page on phones', () => {
+  test('Instagram is one swipeable, keyboard-reachable row', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phone layout');
+    await openPage(page, '/');
+    await settle(page);
+    const grid = page.locator('.home-instagram-grid');
+    await grid.scrollIntoViewIfNeeded();
+    const rows = await grid
+      .locator('> li')
+      .evaluateAll((els) => new Set(els.map((el) => Math.round(el.getBoundingClientRect().top))).size);
+    expect(rows).toBe(1);
+    const { scrollWidth, clientWidth } = await grid.evaluate((el) => ({
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+    }));
+    expect(scrollWidth).toBeGreaterThan(clientWidth);
+    await expect(grid).toHaveAttribute('tabindex', '0');
+  });
+});
+
+test.describe('demo badge', () => {
+  test('at the end of the page it sits below the footer text, not on it', async ({ page }) => {
+    await openPage(page, '/about/');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const badge = await page.locator('.demo-badge').boundingBox();
+    const overlaps = await page.locator('.footer-bottom *').evaluateAll(
+      (els, b) =>
+        els
+          .filter((el) => el.childElementCount === 0 && el.textContent?.trim())
+          .some((el) => {
+            const r = el.getBoundingClientRect();
+            return r.left < b.x + b.width && r.right > b.x && r.top < b.y + b.height && r.bottom > b.y;
+          }),
+      badge!,
+    );
+    expect(overlaps).toBe(false);
+  });
+});
+
+test.describe('FAQ', () => {
+  /* Park a closed question at the foot of the screen, open it, and read where its answer lands once scrolling stops. */
+  async function openQuestionAtFold(page: import('@playwright/test').Page, gapBelow: number) {
+    await openPage(page, '/faq/');
+    await settle(page);
+    const item = page.locator('details.faq-list-item').nth(2);
+    await item.evaluate((el, gap) => {
+      const summary = el.querySelector('summary')!.getBoundingClientRect();
+      window.scrollBy({ top: summary.bottom - (innerHeight - gap), behavior: 'instant' });
+    }, gapBelow);
+    const before = await page.evaluate(() => scrollY);
+    await item.locator('summary').click();
+    await expect(item).toHaveAttribute('open', '');
+    let last = -1;
+    await expect
+      .poll(async () => {
+        const y = await page.evaluate(() => scrollY);
+        const still = y === last;
+        last = y;
+        return still;
+      })
+      .toBe(true);
+    const box = await item.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        top: r.top,
+        bottom: r.bottom,
+        header: document.querySelector('[data-nav]')!.getBoundingClientRect().bottom,
+      };
+    });
+    return { box, scrolled: (await page.evaluate(() => scrollY)) - before };
+  }
+
+  test('an answer opened near the bottom of the screen eases fully into view below the header', async ({ page }) => {
+    const { box, scrolled } = await openQuestionAtFold(page, 8);
+    expect(scrolled).toBeGreaterThan(0);
+    expect(box.bottom).toBeLessThanOrEqual(page.viewportSize()!.height);
+    expect(box.top).toBeGreaterThanOrEqual(box.header);
+  });
+
+  test('an answer that already fits on screen does not move the page', async ({ page }) => {
+    const { scrolled } = await openQuestionAtFold(page, page.viewportSize()!.height / 2);
+    expect(scrolled).toBe(0);
+  });
+});

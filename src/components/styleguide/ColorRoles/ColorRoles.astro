@@ -1,0 +1,22 @@
+---
+/* Color roles: each role, the palette color it points to, and a swatch painted with the role itself. */
+
+import { designSystem, resolveColor, roles } from '../../../lib/design/design-tokens';
+import './ColorRoles.css';
+
+const list = roles(designSystem).map((r) => ({ ...r, hex: resolveColor(designSystem, r.name) }));
+---
+
+<ul class="color-roles">
+  {list.map((r) => (
+    <li class="color-roles-item">
+      <span class="color-roles-swatch" style={`background-color: var(${r.name})`} aria-hidden="true" />
+      <span class="color-roles-text">
+        <code class="color-roles-name">{r.name}</code>
+        <span class="color-roles-points">
+          → <code>{r.points}</code> · {r.hex.toUpperCase()}
+        </span>
+      </span>
+    </li>
+  ))}
+</ul>

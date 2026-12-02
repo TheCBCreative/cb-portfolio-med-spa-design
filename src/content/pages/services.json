@@ -1,0 +1,159 @@
+{
+  "$schema": "../../../.astro/collections/servicesPage.schema.json",
+  "meta": {
+    "title": "Medspa Services — Cascade Aesthetics",
+    "description": "Browse the Cascade Aesthetics menu: injectables, skin rejuvenation, facials, hair and scalp care, and IV drips.",
+    "ogImage": "/images/landscape-forest-mist.webp"
+  },
+  "intro": {
+    "lede": "Treatments rooted in care. From facials to injectables, every service is tailored to bring out your skin's own clarity.",
+    "help": {
+      "body": "Share what you'd like to change, and our team will point you toward the options that suit your skin and routine.",
+      "ctaLabel": "Book a Consultation",
+      "ctaHref": "#book-now"
+    }
+  },
+  "tabs": {
+    "label": "Browse Services",
+    "allLabel": "All concerns"
+  },
+  "search": {
+    "placeholder": "Search by treatment or concern",
+    "hint": "Choose a result from the list.",
+    "noMatches": "Nothing found. Search a different term, or book a consult and we can sort it out.",
+    "noMatchesCtaLabel": "Book a consultation",
+    "noMatchesCtaHref": "#book-now"
+  },
+  "concerns": {
+    "eyebrow": "Start With Your Concern",
+    "tiles": [
+      {
+        "label": "Fine Lines & Wrinkles",
+        "sharedConcern": "fine-lines-wrinkles",
+        "solid": "stone-solid",
+        "texture": "stone-satin",
+        "image": {
+          "src": "/images/treatment-injection.webp",
+          "alt": "A provider marking a client’s cheekbone with a white cosmetic pencil before treatment"
+        }
+      },
+      {
+        "label": "Lips & Volume",
+        "service": "injectables",
+        "concern": "lips",
+        "image": {
+          "src": "/images/people-client-glow.webp",
+          "alt": "A woman with her eyes closed and a calm expression in soft side light"
+        }
+      },
+      {
+        "label": "Sun Damage & Pigmentation",
+        "service": "advanced-skin",
+        "concern": "sun-damage",
+        "image": {
+          "src": "/images/treatment-laser-facial.webp",
+          "alt": "An esthetician holding a laser handpiece near a client’s cheek, the client wearing protective eyewear"
+        }
+      },
+      {
+        "label": "Redness & Rosacea",
+        "service": "advanced-skin",
+        "concern": "redness",
+        "image": {
+          "src": "/images/product-serum-on-stone.webp",
+          "alt": "A glass serum dropper on a slab of pale stone beside a pine branch"
+        }
+      },
+      {
+        "label": "Acne & Scarring",
+        "service": "advanced-skin",
+        "concern": "acne",
+        "image": {
+          "src": "/images/treatment-skin-analysis.webp",
+          "alt": "A provider examining a client’s skin under a magnifying lamp"
+        }
+      },
+      {
+        "label": "Dull or Congested Skin",
+        "service": "spa-facial",
+        "concern": "dull-dehydrated",
+        "image": {
+          "src": "/images/treatment-facial-mask.webp",
+          "alt": "A client relaxing under a towel wrap while an esthetician brushes on a cream mask"
+        }
+      },
+      {
+        "label": "Unwanted Hair",
+        "service": "hair-scalp",
+        "concern": "unwanted-hair",
+        "image": {
+          "src": "/images/people-client-resting.webp",
+          "alt": "Smooth legs resting on a linen-draped treatment table"
+        }
+      },
+      {
+        "label": "Thinning Hair",
+        "service": "hair-scalp",
+        "concern": "thinning-hair",
+        "image": {
+          "src": "/images/treatment-laser-hair-removal.webp",
+          "alt": "A technician in gloves treating a client’s forearm with a laser hair removal handpiece"
+        }
+      },
+      {
+        "label": "Energy & Hydration",
+        "service": "iv-lounge",
+        "concern": "energy-clarity",
+        "image": {
+          "src": "/images/treatment-iv-drip.webp",
+          "alt": "A client relaxing under a blanket with a cup of tea, an IV stand behind her"
+        }
+      }
+    ]
+  },
+  "consult": {
+    "eyebrow": "Not Sure Where to Start?",
+    "headline": "Every trail begins",
+    "headlineAccent": "with one step.",
+    "body": "A short consultation is the easiest way to begin. We'll look at your skin, hear your priorities and suggest a sensible place to start.",
+    "ctaLabel": "Book a Consultation",
+    "ctaHref": "#book-now"
+  },
+  "beforeYouBook": [
+    {
+      "eyebrow": "Save More",
+      "headline": "Membership Perks.",
+      "body": "A monthly membership lowers the price of most treatments and skincare, injectables included.",
+      "ctaLabel": "See Membership Options",
+      "ctaHref": "/memberships"
+    },
+    {
+      "eyebrow": "Still Have Questions?",
+      "headline": "We've Got Answers.",
+      "body": "Find quick answers about treatments, pricing and our policies before your visit.",
+      "ctaLabel": "Visit Our FAQ Page",
+      "ctaHref": "/faq"
+    }
+  ],
+  "labels": {
+    "concernView": {
+      "allTab": "All",
+      "detailsOpen": "Details +",
+      "detailsClose": "Details −",
+      "closeDetails": "Close details",
+      "faqLink": "Visit our FAQ page",
+      "modalities": {
+        "laser": "Laser",
+        "peel": "Peel",
+        "microneedling": "Microneedling",
+        "facial": "Facial",
+        "combo": "Combination"
+      }
+    },
+    "serviceFaq": {
+      "eyebrow": "Common questions",
+      "allLink": "See all FAQs"
+    },
+    "sharedConcernExplore": "Explore {name}"
+  }
+}

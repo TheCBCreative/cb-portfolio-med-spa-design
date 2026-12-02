@@ -1,0 +1,5 @@
+/* Only the color hook; everything else comes from .eyebrow-ridge (design-system.css). */
+.eyebrow-ridge.ey {
+  color: var(--ey-color, var(--accent-warm));
+  text-shadow: var(--ey-shadow, none);
+}

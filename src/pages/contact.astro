@@ -1,0 +1,45 @@
+---
+/* Contact page. */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import ContactInfo from '../components/contact/ContactInfo/ContactInfo.astro';
+import { requireEntry } from '../lib/content/content-collections';
+import { medicalBusinessSchema, breadcrumbSchema, graph } from '../lib/content/seo';
+
+const contact = requireEntry(await getEntry('contactPage', 'contact'), 'contactPage', 'contact').data;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Contact' }];
+
+const schema = graph(
+  medicalBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact' },
+  ]),
+);
+---
+
+<BaseLayout
+  title={contact.meta.title}
+  description={contact.meta.description}
+  ogImage={contact.meta.ogImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PageHeader title={contact.banner.title} lede={contact.banner.lede} {crumbs} />
+
+  <ContactInfo
+    eyebrow={contact.content.eyebrow}
+    headline={contact.content.headline}
+    locationLabel={contact.content.locationLabel}
+    hoursLabel={contact.content.hoursLabel}
+    hoursLines={contact.content.hoursLines}
+    optOutLabel={contact.content.optOutLabel}
+    optOutBody={contact.content.optOutBody}
+    getInTouchLabel={contact.content.getInTouchLabel}
+    followLabel={contact.content.followLabel}
+  />
+</BaseLayout>

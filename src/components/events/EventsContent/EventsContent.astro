@@ -1,0 +1,109 @@
+---
+import Cta from '../../ui/Cta/Cta.astro';
+
+import SectionIntro from '../../ui/SectionIntro/SectionIntro.astro';
+import './EventsContent.css';
+
+interface UpcomingEvent {
+  title?: string;
+  /* "Friday, January 1" and "4–7 PM", shown as separate columns. */
+  date?: string;
+  time?: string;
+  description?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  location?: string;
+}
+
+interface PastEvent {
+  dateLabel: string;
+  title: string;
+  description: string;
+}
+
+export interface Props {
+  upcomingEyebrow: string;
+  upcomingHeadline: string;
+  upcomingEmptyBody: string;
+  upcomingInfoLabels: { date: string; time: string; where: string };
+  upcomingEvents: UpcomingEvent[];
+  pastEyebrow: string;
+  pastHeadline: string;
+  pastIntro: string;
+  pastEvents: PastEvent[];
+}
+
+const {
+  upcomingEyebrow,
+  upcomingHeadline,
+  upcomingEmptyBody,
+  upcomingInfoLabels,
+  upcomingEvents,
+  pastEyebrow,
+  pastHeadline,
+  pastIntro,
+  pastEvents,
+} = Astro.props;
+---
+
+<section class="events-content">
+  <div class="events-content-header">
+    <SectionIntro eyebrow={upcomingEyebrow} headline={upcomingHeadline} />
+    {upcomingEvents.length > 0 ? (
+      <ul class="events-content-upcoming-grid reveal-row">
+        {upcomingEvents.map((event) => (
+          <li class="events-content-upcoming-card">
+            <p class="events-content-upcoming-title">{event.title}</p>
+            {/* Same label-over-italic-value columns as the homepage info strip. */}
+            <dl class="events-content-upcoming-info">
+              {event.date && (
+                <div class="events-content-upcoming-info-col events-content-upcoming-info-date">
+                  <dt>{upcomingInfoLabels.date}</dt>
+                  <dd>{event.date}</dd>
+                </div>
+              )}
+              {event.time && (
+                <div class="events-content-upcoming-info-col">
+                  <dt>{upcomingInfoLabels.time}</dt>
+                  <dd>{event.time}</dd>
+                </div>
+              )}
+              {event.location && (
+                <div class="events-content-upcoming-info-col">
+                  <dt>{upcomingInfoLabels.where}</dt>
+                  <dd>{event.location}</dd>
+                </div>
+              )}
+            </dl>
+            {event.description && <p class="events-content-upcoming-desc">{event.description}</p>}
+            {event.ctaLabel && event.ctaHref && (
+              <Cta
+                href={event.ctaHref}
+                label={event.ctaLabel}
+                {...(/^https?:\/\//.test(event.ctaHref)
+                  ? { target: '_blank', rel: 'noopener', srText: '(opens in a new tab)' }
+                  : {})}
+              />
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="events-content-body">{upcomingEmptyBody}</p>
+    )}
+  </div>
+
+  <div class="events-content-divider" aria-hidden="true"></div>
+
+  <SectionIntro eyebrow={pastEyebrow} headline={pastHeadline} body={pastIntro} />
+
+  <ul class="events-content-past-grid reveal-row">
+    {pastEvents.map((event) => (
+      <li class="events-content-past-card">
+        <p class="events-content-past-date">{event.dateLabel}</p>
+        <p class="events-content-past-title">{event.title}</p>
+        <p class="events-content-past-desc">{event.description}</p>
+      </li>
+    ))}
+  </ul>
+</section>

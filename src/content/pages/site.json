@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../.astro/collections/siteCopy.schema.json",
+  "finalCta": {
+    "headline": "Ready to find your *natural glow?*",
+    "body": "Your next breath of fresh air is one appointment away. Start with a free consultation and we’ll map out a clear first step, with no pressure to book.",
+    "cta": {
+      "label": "Book a consultation",
+      "href": "#book"
+    }
+  },
+  "header": {
+    "bookLabel": "Book consultation",
+    "bookShortLabel": "Book"
+  }
+}

@@ -1,0 +1,25 @@
+---
+/* Gift card band on the memberships page; #gift-cards is a link target from elsewhere on the site. */
+
+import ConsultationBand from '../../sections/ConsultationBand/ConsultationBand.astro';
+import type { CollectionEntry } from 'astro:content';
+import './MembershipsGiftCards.css';
+
+export interface Props {
+  copy: CollectionEntry<'membershipsPage'>['data']['giftCards'];
+}
+
+const { copy } = Astro.props;
+---
+
+<div id="gift-cards" class="memberships-gift-cards">
+  <ConsultationBand
+    tone="stone"
+    id="gift-cards-headline"
+    eyebrow={copy.eyebrow}
+    headline={copy.headline}
+    body={copy.body}
+    ctaLabel={copy.ctaLabel}
+    ctaHref={copy.ctaHref}
+  />
+</div>

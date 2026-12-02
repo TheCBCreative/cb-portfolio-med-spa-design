@@ -1,0 +1,191 @@
+---
+import { tileLooks, gridColumns } from '../../../lib/design/tile-looks';
+/* ServicePage — the redesigned service page (ServiceHero, ServicePhilosophy, a concern grid and view, ServiceFaq). */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceHero from '../ServiceHero/ServiceHero.astro';
+import ServicePhilosophy from '../ServicePhilosophy/ServicePhilosophy.astro';
+import ConcernGrid from '../ConcernGrid/ConcernGrid.astro';
+import ConcernView from '../ConcernView/ConcernView.astro';
+import './ServicePage.css';
+import ServiceFaq from '../ServiceFaq/ServiceFaq.astro';
+import { requireEntry } from '../../../lib/content/content-collections';
+import { medicalBusinessSchema, serviceSchema, faqPageSchema, breadcrumbSchema, graph } from '../../../lib/content/seo';
+import { slugify } from '../../../lib/text/slug';
+import {
+  concernPath,
+  treatmentPages,
+  panelId,
+  docTitle,
+  metaDescription,
+  servicePath,
+} from '../../../lib/services/service-pages';
+
+export interface Props {
+  /* Filename of the service in src/content/services/, which is also its URL slug. */
+  slug: string;
+  /* Set on a concern's or a treatment's own url: the service page with that one view already open. */
+  view?: { concern: string; treatment?: string };
+}
+
+const { slug, view } = Astro.props;
+const path = servicePath(slug);
+
+const entry = requireEntry(await getEntry('services', slug), 'services', slug);
+const service = entry.data;
+const faq = requireEntry(await getEntry('faqPage', 'faq'), 'faqPage', 'faq').data;
+
+const { name, title: pageTitle, description, hero, philosophy, concernEyebrow, concerns } = service;
+const heroLede = hero.lede;
+const openConcern = view ? concerns.find((c) => c.slug === view.concern) : undefined;
+if (view && !openConcern) throw new Error(`${slug}: no concern "${view.concern}".`);
+const openItem = view?.treatment ? openConcern!.treatments.find((t) => slugify(t.name) === view.treatment) : undefined;
+if (view?.treatment && !openItem)
+  throw new Error(`${slug}: concern "${view.concern}" has no treatment "${view.treatment}".`);
+const pageUrl = openItem
+  ? treatmentPages(entry).find((t) => t.slug === view!.treatment)!.path
+  : openConcern
+    ? concernPath(slug, openConcern.slug)
+    : path;
+/* What starts open on this url: the treatment's panel, else the concern. */
+const initial = openItem ? panelId(openConcern!.slug, openItem.name) : openConcern?.slug;
+const gridLooks = tileLooks(
+  concerns.map((c) => ({
+    solid: service.solid,
+    texture: service.texture,
+    photo: c.image,
+    photoKey: c.image?.src,
+    pin: c.texture,
+  })),
+  gridColumns(concerns.length),
+);
+
+/* Pulled from the sitewide FAQ content rather than duplicated copy — just the category relevant to this page. */
+const pageFaqs = faq.categories.find((c) => c.slug === service.faq.category)?.items ?? [];
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+];
+
+const trail = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+  { name, path },
+  ...(openConcern ? [{ name: openConcern.headline, path: concernPath(slug, openConcern.slug) }] : []),
+  ...(openItem ? [{ name: openItem.detailTitle ?? openItem.name, path: pageUrl }] : []),
+];
+
+const serviceEntries = [
+  serviceSchema({ name: pageTitle, description: description ?? heroLede, path }),
+  ...concerns.map((concern) =>
+    serviceSchema({ name: concern.headline, description: concern.description, path: concernPath(slug, concern.slug) }),
+  ),
+  ...treatmentPages(entry).map((t) =>
+    serviceSchema({ name: t.item.name, description: t.item.description, path: t.path }),
+  ),
+];
+
+const focus = openItem ? pageUrl : openConcern ? pageUrl : undefined;
+const focusServices = focus
+  ? serviceEntries.filter((e) => String(e.url).endsWith(focus) || String(e.url).endsWith(path))
+  : serviceEntries;
+
+const schema = graph(
+  medicalBusinessSchema(),
+  ...focusServices,
+  breadcrumbSchema(trail),
+  ...(openItem?.faq?.answer
+    ? [faqPageSchema([{ question: openItem.faq.label, answer: openItem.faq.answer }])]
+    : !view && pageFaqs.length
+      ? [faqPageSchema(pageFaqs.map((qa) => ({ question: qa.question, answer: qa.detailedAnswer })))]
+      : []),
+);
+
+const metaTitle = openItem
+  ? docTitle(openItem.detailTitle ?? openItem.name)
+  : openConcern
+    ? docTitle(openConcern.headline)
+    : docTitle(pageTitle);
+const metaDesc = openItem
+  ? metaDescription(openItem.description)
+  : openConcern
+    ? metaDescription(openConcern.description)
+    : (description ?? `${pageTitle} at Cascade Aesthetics, a concept med spa demo.`);
+const landingTitle = docTitle(pageTitle);
+---
+
+<BaseLayout
+  title={metaTitle}
+  description={metaDesc}
+  path={pageUrl}
+  ogImage={openConcern?.image?.src ?? hero.image.src}
+  schema={schema}
+  headerVariant="transparent"
+>
+  <div class="service-page has-marble" data-service-page data-concern-view-landing-title={landingTitle}>
+    <div class="service-page-landing" data-service-page-landing>
+      <ServiceHero
+        eyebrow={hero.eyebrow}
+        title={pageTitle}
+        lede={hero.lede}
+        desktopImage={hero.image}
+        mobileImage={hero.imageMobile}
+        crumbs={crumbs}
+        demoteTitle={!!view}
+      />
+
+      <ServicePhilosophy
+        eyebrow={philosophy.eyebrow}
+        headline={philosophy.headline}
+        body={philosophy.body}
+        ctaLabel={philosophy.ctaLabel}
+        ctaHref={philosophy.ctaHref}
+      />
+
+      <ConcernGrid
+        eyebrow={concernEyebrow}
+        tiles={concerns.map((c, i) => ({
+          slug: c.slug,
+          href: concernPath(slug, c.slug),
+          headline: c.headline,
+          treatmentCount: c.treatments.length,
+          theme: gridLooks[i].theme,
+          image: gridLooks[i].photo,
+        }))}
+      />
+
+      {pageFaqs.length > 0 && (
+        <ServiceFaq
+          headline={service.faq.headline}
+          items={pageFaqs}
+          ids={pageFaqs.map((qa) => `faq-${slugify(qa.question)}`)}
+        />
+      )}
+    </div>
+
+    {(openConcern ? [openConcern] : concerns).map((concern) => (
+      <ConcernView
+        anchor={concern.slug}
+        serviceSlug={slug}
+        layout={concern.layout}
+        initial={concern === openConcern ? initial : undefined}
+        serviceName={name}
+        serviceHref={path}
+        headline={concern.headline}
+        headlineAccent={concern.headlineAccent}
+        description={concern.description}
+        ctaLabel={concern.ctaLabel}
+        ctaHref={concern.ctaHref}
+        items={concern.treatments}
+        groups={concern.groups}
+        solid={service.solid}
+        texture={service.texture}
+        photoPool={[concern.image, philosophy.image]
+          .filter((p): p is NonNullable<typeof p> => Boolean(p))
+          .filter((p, i, all) => all.findIndex((q) => q.src === p.src) === i)}
+      />
+    ))}
+  </div>
+</BaseLayout>

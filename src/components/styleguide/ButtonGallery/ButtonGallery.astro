@@ -1,0 +1,67 @@
+---
+/* Every Cta variant at rest, each on the surface it's made for. The variant list is read from Cta.css,
+   so a new variant without copy here fails the build. */
+
+import Cta, { type Props as CtaProps } from '../../ui/Cta/Cta.astro';
+import ctaCss from '../../ui/Cta/Cta.css?raw';
+import { THEMES, textureBackgroundStyle, type ThemeName } from '../../../lib/design/background-themes';
+import { designSystem, roles } from '../../../lib/design/design-tokens';
+import './ButtonGallery.css';
+
+export interface Props {
+  variants: { variant: string; label: string; href: string; surface: 'page' | ThemeName; use: string }[];
+  /* "{primaryBg}" and "{primaryHover}" become the palette colors those roles point to. */
+  notes: string[];
+}
+
+const { variants, notes } = Astro.props;
+
+const defined = [...new Set([...ctaCss.matchAll(/\.cta--([a-z]+)\s*\{/g)].map((m) => m[1]))];
+const described = variants.map((v) => v.variant);
+const missing = defined.filter((v) => !described.includes(v));
+const unknown = described.filter((v) => !defined.includes(v));
+if (missing.length || unknown.length) {
+  throw new Error(
+    `styleguide.json buttons.variants must match Cta.css. Missing: ${missing.join(', ') || 'none'}; unknown: ${unknown.join(', ') || 'none'}.`,
+  );
+}
+
+const items = defined.map((name) => {
+  const v = variants.find((x) => x.variant === name)!;
+  const def = v.surface === 'page' ? undefined : THEMES[v.surface];
+  const surfaceClass = !def
+    ? 'button-gallery-surface--page'
+    : def.background.kind === 'solid'
+      ? def.background.class
+      : 'texture-layer';
+  return { ...v, variant: name as CtaProps['variant'], surfaceClass, style: def && textureBackgroundStyle(def) };
+});
+
+const paletteName = (role: string) =>
+  roles(designSystem)
+    .find((r) => r.name === role)!
+    .points.slice(2);
+const notesText = notes.map((n) =>
+  n
+    .replace('{primaryBg}', paletteName('--button-primary-bg'))
+    .replace('{primaryHover}', paletteName('--button-primary-hover')),
+);
+---
+
+<ul class="button-gallery">
+  {items.map((item) => (
+    <li class="button-gallery-item">
+      <div class:list={['button-gallery-surface', item.surfaceClass]} style={item.style}>
+        <Cta variant={item.variant} href={item.href} label={item.label} />
+      </div>
+      <code class="button-gallery-name">{item.variant}</code>
+      <p class="button-gallery-use">{item.use}</p>
+    </li>
+  ))}
+</ul>
+
+<ul class="button-gallery-notes">
+  {notesText.map((note) => (
+    <li>{note}</li>
+  ))}
+</ul>

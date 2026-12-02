@@ -1,0 +1,58 @@
+---
+/* Services overview page. */
+
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicesOverview from '../../components/services/ServicesOverview/ServicesOverview.astro';
+import ConsultationBand from '../../components/sections/ConsultationBand/ConsultationBand.astro';
+import BeforeYouBook from '../../components/services/BeforeYouBook/BeforeYouBook.astro';
+import { medicalBusinessSchema, serviceSchema, breadcrumbSchema, graph } from '../../lib/content/seo';
+import { requireEntry } from '../../lib/content/content-collections';
+import { buildServiceIndex } from '../../lib/services/service-index';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+
+const page = requireEntry(await getEntry('servicesPageCopy', 'services'), 'servicesPageCopy', 'services').data;
+const { tabs, tiles, search, sharedConcernModals } = await buildServiceIndex(page.concerns.tiles);
+
+/* The business, one Service node per category, and the breadcrumb trail. */
+const schema = graph(
+  medicalBusinessSchema(),
+  ...services.map((service) =>
+    serviceSchema({
+      name: service.data.name,
+      description: service.data.landing.description,
+      path: `/services/${service.id}`,
+    }),
+  ),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+  ]),
+);
+---
+
+<BaseLayout
+  title={page.meta.title}
+  description={page.meta.description}
+  ogImage={page.meta.ogImage}
+  schema={schema}
+  heroless
+>
+  <ServicesOverview
+    lede={page.intro.lede}
+    help={page.intro.help}
+    tabsLabel={page.tabs.label}
+    allLabel={page.tabs.allLabel}
+    tabs={tabs}
+    search={page.search}
+    concernsEyebrow={page.concerns.eyebrow}
+    tiles={tiles}
+    index={search}
+    sharedConcernModals={sharedConcernModals}
+  />
+
+  <ConsultationBand {...page.consult} />
+
+  <BeforeYouBook columns={page.beforeYouBook} />
+</BaseLayout>

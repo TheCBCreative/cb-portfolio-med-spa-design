@@ -1,0 +1,171 @@
+/* ServiceHero: a service page's photo hero with its breadcrumb trail. */
+
+/* --service-hero-foot (set on the page, ServicePage.css): room under the text where the stone band
+   below fades up over the photo (drawn by ServicePhilosophy, so the hero's bottom edge is covered).
+   Phones: the hero is as tall as its content, so no empty photo sits between the lede and the fade. */
+.service-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-hero-media,
+.service-hero-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.service-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-hero-img-desktop {
+  display: none;
+}
+
+.service-hero-img-desktop.service-hero-img-only {
+  display: block;
+  object-position: 90% 50%;
+}
+
+.service-hero-scrim {
+  background-image:
+    /* A pine wash over the whole photo, then darker toward the foot where the text sits. */ linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--hero-scrim) 50%, transparent) 0%,
+    color-mix(in srgb, var(--hero-scrim) 46%, transparent) 45%,
+    color-mix(in srgb, var(--hero-scrim) 88%, transparent) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .service-hero {
+    height: calc(560px + var(--service-hero-foot)); /* fixed photo height above the foot */
+  }
+
+  .service-hero-img-mobile {
+    display: none;
+  }
+
+  .service-hero-img-desktop {
+    display: block;
+  }
+
+  .service-hero-img-desktop.service-hero-img-only {
+    object-position: 50% 50%;
+  }
+
+  .service-hero-scrim {
+    background-image:
+      /* Side scrim behind the left-aligned text, clear by the right third. */
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--hero-scrim) 55%, transparent) 0%,
+        color-mix(in srgb, var(--hero-scrim) 28%, transparent) 50%,
+        transparent 75%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--hero-scrim) 30%, transparent) 0%,
+        color-mix(in srgb, var(--hero-scrim) 36%, transparent) 45%,
+        color-mix(in srgb, var(--hero-scrim) 80%, transparent) 100%
+      );
+  }
+}
+
+.service-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  /* Phones: the text starts just under the breadcrumbs rather than sinking to the bottom of the photo. */
+  justify-content: flex-start;
+  height: 100%;
+  padding-inline: var(--gutter);
+  padding-bottom: calc(var(--space-xl) + var(--service-hero-foot));
+  padding-top: calc(var(--nav-h-condensed) + var(--space-2xl));
+}
+
+.service-hero-title {
+  max-width: 350px; /* phones: the title breaks where its markup says, not mid-phrase */
+  font-family: var(--serif);
+  font-size: var(--type-hero);
+  color: var(--text-inverse);
+}
+
+/* Zero specificity, like the utility it replaced: the global h1 line-height still
+   wins on real headings; this applies when the title is a <p> (concern/treatment views). */
+:where(.service-hero-title) {
+  line-height: 1.03;
+}
+
+.service-hero-title-break {
+  display: block;
+}
+
+.service-hero-lede {
+  max-width: 350px; /* phones: matches the title */
+  margin-top: var(--space-lg); /* room under the title */
+  font-family: var(--sans);
+  font-size: var(--type-lede);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--text-inverse) 85%, transparent);
+}
+
+/* Look comes from the shared Cta (ui/Cta); only placement is set here. */
+.service-hero-cta {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: calc(var(--space-md) + var(--space-sm));
+}
+
+.service-hero-crumbs {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  top: calc(var(--nav-h-condensed) + var(--space-xs)); /* just under the phone header */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--sans);
+  font-size: var(--type-body-sm);
+  color: color-mix(in srgb, var(--text-inverse) 40%, transparent);
+}
+
+@media (min-width: 768px) {
+  .service-hero-content {
+    margin-inline: auto;
+    max-width: var(--max-w);
+    justify-content: center;
+    padding-inline: var(--gutter-fluid);
+    padding-bottom: var(--service-hero-foot);
+    /* Keeps the centered text clear of the breadcrumbs above, even when the H1 wraps to two large lines.
+       The header, room for the breadcrumbs, and the 32px the eyebrow's gap shrank by (64 to 32),
+       so the title and lede stay put. */
+    padding-top: calc(var(--nav-h) + var(--space-md) + var(--space-lg));
+  }
+
+  .service-hero-title {
+    max-width: 1060px; /* the longest title on two lines */
+  }
+
+  :where(.service-hero-title) {
+    line-height: 1;
+  }
+
+  .service-hero-lede {
+    max-width: 640px; /* lede measure */
+    font-size: var(--type-lede);
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--text-inverse) 80%, transparent);
+  }
+
+  .service-hero-crumbs {
+    left: calc(max(0px, (100% - var(--max-w)) / 2) + var(--gutter-fluid));
+    top: calc(var(--nav-h) + var(--space-sm)); /* just under the header */
+    font-size: var(--type-body-sm);
+  }
+}

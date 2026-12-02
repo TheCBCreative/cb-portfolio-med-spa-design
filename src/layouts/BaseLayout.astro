@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/layout/Header/Header.astro';
+import Footer from '../components/layout/Footer/Footer.astro';
+import { business } from '../lib/content/business';
+
+/* Preloaded below. */
+import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import instrumentSerifWoff2 from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import instrumentSerifItalicWoff2 from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import workSansWoff2 from '@fontsource/work-sans/files/work-sans-latin-500-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import { photo } from '../lib/content/photos';
+
+export interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  ogType?: string;
+  schema?: Record<string, unknown>;
+  headerVariant?: 'solid' | 'transparent';
+  /* The page opens on plain content, not a hero, so push it below the fixed nav. */
+  heroless?: boolean;
+  /* The page's top is light (no dark hero photo), so the transparent nav gets a stronger scrim. */
+  lightTop?: boolean;
+  /* Static veined-marble page background; sections without their own surface sit translucent over it. */
+  marble?: boolean;
+  /* Set false to render the footer without its closing CTA — see Footer's showCta. */
+  footerCta?: boolean;
+  /* Keeps the page out of search results. */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  ogImage = business.defaultOgImage,
+  ogType = 'website',
+  schema,
+  headerVariant = 'transparent',
+  heroless = false,
+  lightTop = false,
+  marble = false,
+  footerCta = true,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(path, business.url).toString();
+/* Link previews: a 1200×630 JPG crop of the page's photo, the size and format every network shows
+   (several, LinkedIn among them, don't reliably show WebP). */
+const OG_SIZE = { width: 1200, height: 630 };
+const ogCard = await getImage({ src: photo(ogImage), ...OG_SIZE, fit: 'cover', format: 'jpg', quality: 82 });
+const ogImageUrl = new URL(ogCard.src, business.url).toString();
+const { width: ogImageWidth, height: ogImageHeight } = OG_SIZE;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    {/* ?static=1 — screenshot/capture mode, any page. */}
+    <script is:inline>
+      if (new URLSearchParams(location.search).has('static')) document.documentElement.classList.add('static-capture');
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* Concept demo: never indexed, whatever the page asks for. */}
+    <meta name="robots" content="noindex, nofollow" />
+    {/* No canonical on a noindex page — it would point search engines at a URL that isn't meant to exist yet. */}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title={`${business.name} — Blog`} href="/rss.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href={business.logo} />
+
+    <link rel="preload" as="font" type="font/woff2" href={manropeWoff2} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={instrumentSerifWoff2} crossorigin="anonymous" />
+    <!-- Also above the fold on most pages: italic accents in headlines, and the eyebrow font. -->
+    <link rel="preload" as="font" type="font/woff2" href={instrumentSerifItalicWoff2} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={workSansWoff2} crossorigin="anonymous" />
+
+    <ClientRouter />
+
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+    <noscript>
+      <style>
+        .reveal,
+        .reveal-row > * {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">
+      Skip to main content
+    </a>
+    <Header variant={headerVariant} lightTop={lightTop || heroless} />
+
+    <main
+      id="main-content"
+      class:list={[(heroless || headerVariant === 'solid') && 'has-fixed-nav', marble && 'has-marble']}
+    >
+      <slot />
+    </main>
+    <Footer showCta={footerCta} />
+    <aside class="demo-badge" aria-label="Demo notice">
+      Concept demo · not a real business
+    </aside>
+
+    {/* Capture mode: open every accordion and un-lazy every image. */}
+    <script is:inline data-astro-rerun>
+      if (document.documentElement.classList.contains('static-capture')) {
+        document.querySelectorAll('details').forEach((d) => {
+          d.open = true;
+        });
+        document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+          img.loading = 'eager';
+        });
+      }
+    </script>
+    <script src="/scripts/booking.js" is:inline data-astro-rerun></script>
+    <script src="/scripts/reveal.js" is:inline data-astro-rerun></script>
+  </body>
+</html>

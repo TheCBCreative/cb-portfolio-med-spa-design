@@ -1,0 +1,51 @@
+---
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import { emphasize } from '../../../lib/text/emphasis';
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import './AboutGallery.css';
+/* "Inside the studio" — a six-photo gallery. */
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  photos: Array<{ src: string; alt: string }>;
+}
+
+const { eyebrow, headline, photos } = Astro.props;
+---
+
+<section class="about-gallery" aria-labelledby="gallery-heading">
+  <div class="reveal">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2 class="about-gallery-headline" id="gallery-heading" set:html={emphasize(headline)} />
+  </div>
+
+  <div class="about-gallery-grid reveal-row">
+    {photos.map((photo) => (
+      <button type="button" class="about-gallery-tile" data-gallery-open aria-label={`Enlarge photo: ${photo.alt}`}>
+        <ResponsiveImage src={photo.src} sizes="(min-width: 768px) 370px, 60vw" alt="" />
+      </button>
+    ))}
+  </div>
+</section>
+
+<dialog class="about-gallery-lightbox" data-lightbox aria-label="Photo viewer">
+  <button type="button" class="about-gallery-lightbox-close" data-lightbox-close aria-label="Close photo viewer">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+  <button type="button" class="about-gallery-lightbox-nav" data-lightbox-prev aria-label="Previous photo">
+    &#8249;
+  </button>
+  <figure class="about-gallery-lightbox-figure">
+    <img class="about-gallery-lightbox-img" data-lightbox-img src="" sizes="100vw" alt="" />
+    <figcaption class="about-gallery-lightbox-count" data-lightbox-count aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="about-gallery-lightbox-nav" data-lightbox-next aria-label="Next photo">
+    &#8250;
+  </button>
+</dialog>
+
+<script>
+  import './AboutGallery.ts';
+</script>

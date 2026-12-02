@@ -1,0 +1,110 @@
+/* BeforeYouBook: two equal, centred columns with a hairline in the gap between them. */
+
+.before-you-book {
+  padding: var(--space-3xl) var(--pad-x);
+  background: var(--bg-alt);
+}
+
+.before-you-book-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3xl);
+  max-width: var(--max-w);
+  margin-inline: auto;
+}
+
+/* Centred, not left-aligned. */
+.before-you-book-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 560px; /* centered column measure */
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* The button sits on a shared line across both columns, whatever the copy length. */
+.before-you-book-cta {
+  margin-top: auto;
+}
+
+/* The divider sits at the centre of the row, between two equal columns. */
+.before-you-book-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, var(--border) 20%, var(--border) 80%, transparent 100%);
+}
+
+.before-you-book-eyebrow {
+  justify-content: center;
+  color: var(--accent-warm);
+}
+
+.before-you-book-headline {
+  line-height: 1.15;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.before-you-book-body {
+  max-width: 480px; /* body measure inside the column */
+  font-size: var(--type-body-lg);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Tablet: still side by side, with a tighter gap so both headlines stay on one line. */
+@media (max-width: 1023px) {
+  .before-you-book {
+    padding: var(--space-2xl) var(--pad-x);
+  }
+
+  .before-you-book-inner {
+    gap: var(--space-2xl);
+  }
+}
+
+/* Phones: stacked. The space around the divider is larger than the space inside each block, so the two read as separate. */
+@media (max-width: 767px) {
+  .before-you-book {
+    padding: var(--space-2xl) var(--gutter);
+  }
+
+  .before-you-book-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .before-you-book-col + .before-you-book-col {
+    position: relative;
+    padding-top: var(--space-2xl);
+  }
+
+  .before-you-book-cta {
+    margin-top: var(--space-xs);
+  }
+
+  .before-you-book-body {
+    font-size: var(--type-body);
+  }
+
+  /* A short, solid centred rule reads as a deliberate break; a faint full-width line got lost. */
+  .before-you-book-inner::before {
+    content: none;
+  }
+
+  .before-you-book-col + .before-you-book-col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 6rem; /* short centered rule */
+    height: 1px;
+    background: var(--accent-warm);
+    opacity: 0.5;
+    transform: translateX(-50%);
+  }
+}

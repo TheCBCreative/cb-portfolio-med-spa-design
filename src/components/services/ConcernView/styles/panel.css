@@ -1,0 +1,311 @@
+/* Panels: hidden until opened; the script moves an open panel under its tile row. */
+.concern-view-panel {
+  flex: 0 0 100%;
+  min-width: 0;
+  list-style: none;
+}
+
+.concern-view-panel[hidden] {
+  display: none;
+}
+
+.service-page:not(.concern-view-ready) .concern-view-panel:target {
+  display: block;
+}
+
+.concern-view-panel-inner {
+  position: relative;
+  display: grid;
+  gap: var(--space-lg);
+  /* The top padding clears the close button (top: space-2xs). */
+  padding: calc(var(--space-2xs) + var(--tap-size) + var(--space-2xs)) var(--space-md) var(--space-lg);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: calc(var(--nav-h) + var(--space-sm));
+}
+/* Desktop: the facts / FAQ column starts level with the headline, not the eyebrow. */
+@media (min-width: 1024px) {
+  .concern-view-panel-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: var(--space-xl);
+    row-gap: 0;
+    /* A spare last row soaks up any height the right column adds, so the left column's rows never stretch. */
+    grid-template-rows: repeat(7, auto) 1fr;
+    align-content: start;
+    padding: calc(var(--space-2xs) + var(--tap-size) + var(--space-md)) var(--space-xl) var(--space-xl);
+  }
+  .concern-view-panel-main {
+    display: contents;
+  }
+  .concern-view-panel-eyebrow,
+  .concern-view-panel-title,
+  .concern-view-panel-tag,
+  .concern-view-panel-copy,
+  .concern-view-panel-related,
+  .concern-view-faq,
+  .concern-view-panel-cta {
+    grid-column: 1;
+  }
+  .concern-view-panel-eyebrow {
+    grid-row: 1;
+  }
+  .concern-view-panel-title {
+    grid-row: 2;
+  }
+  .concern-view-panel-tag {
+    grid-row: 3;
+  }
+  .concern-view-panel-copy {
+    grid-row: 4;
+  }
+  .concern-view-panel-related {
+    grid-row: 5;
+  }
+  .concern-view-panel-cta {
+    grid-row: 6;
+  }
+  .concern-view-faq {
+    grid-row: 7;
+    align-self: start;
+  }
+  .concern-view-panel-side {
+    grid-column: 2;
+    /* Starts level with the headline, so there is no dead strip above it. */
+    grid-row: 2 / span 7;
+  }
+}
+
+/* No facts or levels: a single reading column, not a half-empty two-column grid. */
+@media (min-width: 1024px) {
+  .concern-view-panel-inner--solo {
+    grid-template-columns: minmax(0, 46rem);
+    grid-template-rows: none;
+  }
+}
+
+.concern-view-panel-close {
+  position: absolute;
+  top: var(--space-2xs);
+  right: var(--space-xs);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  color: var(--text);
+  text-decoration: none;
+  transition: color var(--duration-quick) var(--ease-in-out);
+}
+
+.concern-view-panel-close:hover {
+  color: var(--accent-strong);
+}
+
+.concern-view-panel-title {
+  text-shadow: var(--shadow-elevated);
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--serif);
+  font-size: clamp(2.75rem, 5.2vw, 4.5rem); /* 44 → 72 */
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+  outline: none;
+}
+
+.concern-view-panel-tag {
+  margin: 0 0 var(--space-sm);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.concern-view-panel-copy {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--type-body-lg);
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+.concern-view-panel-related {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--type-body-lg);
+}
+
+.concern-view-panel-related a {
+  color: var(--accent-strong);
+}
+
+.concern-view-panel-side {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.concern-view-box {
+  padding: var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--accent-warm) 30%, transparent);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.concern-view-box-label {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--type-body-sm);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.concern-view-facts,
+.concern-view-levels {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+.concern-view-levels {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-xs) var(--space-md);
+}
+
+/* Facts: the original label-over-serif-value treatment (walnut eyebrow, display value). */
+.concern-view-facts {
+  gap: var(--space-sm);
+}
+
+.concern-view-facts > div {
+  display: grid;
+  gap: 2px;
+}
+
+.concern-view-facts dt {
+  font-family: var(--font-eyebrow, var(--sans));
+  font-size: var(--type-body-sm);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.concern-view-facts dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--type-display-xs);
+  line-height: 1.2;
+}
+
+.concern-view-levels > div {
+  display: grid;
+  gap: 2px;
+}
+
+.concern-view-levels dt {
+  font-weight: 600;
+  font-size: var(--type-body);
+}
+
+.concern-view-levels dd {
+  margin: 0;
+  font-size: var(--type-body-lg);
+  line-height: 1.5;
+}
+
+.concern-view-mark {
+  margin-left: 2px;
+  color: var(--accent-strong);
+}
+
+.concern-view-notes {
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-body-xs);
+  color: var(--text-muted);
+}
+
+.concern-view-faq {
+  margin-block: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: 8px;
+  background: var(--accent-warm);
+  color: var(--text-inverse);
+}
+
+.concern-view-faq-q {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--serif);
+  font-size: var(--type-lede);
+  letter-spacing: var(--tracking-title);
+}
+
+.concern-view-faq-a {
+  margin: 0 0 var(--space-xs);
+  line-height: 1.55;
+  font-size: var(--type-body-lg);
+}
+
+/* Text links draw their underline in from the left. */
+.concern-view-faq-link,
+.concern-view-panel-related a {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+
+.concern-view-faq-link:hover,
+.concern-view-faq-link:focus-visible,
+.concern-view-panel-related a:hover,
+.concern-view-panel-related a:focus-visible {
+  background-size: 100% 1px;
+}
+
+.concern-view-faq-link {
+  color: var(--text-inverse);
+  font-weight: 500;
+}
+
+/* A group with fewer than three tiles is one centered row, so its intro line centers over it. */
+.concern-view-group-intro--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* The title takes focus when a view opens (for screen readers); no ring around it. */
+.concern-view .concern-view-title:focus,
+.concern-view .concern-view-title:focus-visible,
+.concern-view .concern-view-panel-title:focus,
+.concern-view .concern-view-panel-title:focus-visible {
+  outline: none;
+}
+
+/* The All tab is a scan-down list, so every group aligns left (titles, intros and tiles). */
+.concern-view-all .concern-view-tiles {
+  justify-content: flex-start;
+}
+
+.concern-view-all .concern-view-group-intro--center {
+  margin-inline: 0;
+  text-align: left;
+}
+
+/* Two ways out: back to this service's concerns, or up to every service. */
+.concern-view-exits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-md);
+}
+
+.concern-view-exits .concern-view-back + .concern-view-back {
+  position: relative;
+}
+
+.concern-view-exits .concern-view-back + .concern-view-back::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-md) / -2);
+  top: 50%;
+  height: 14px; /* a short divider, about the text's cap height */
+  border-left: 1px solid color-mix(in srgb, var(--accent-warm) 50%, transparent);
+  transform: translateY(-50%);
+}

@@ -1,0 +1,61 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Separator from '../../../components/ui/Separator/Separator.astro';
+import { business } from '../../../lib/content/business';
+import { requireEntry } from '../../../lib/content/content-collections';
+import {
+  getPostsByTag,
+  getPublishedPosts,
+  formatPostDate,
+  postDate,
+  postPath,
+  tagPath,
+  tagLabel,
+} from '../../../lib/content/posts';
+
+export async function getStaticPaths() {
+  const tags = new Set((await getPublishedPosts()).flatMap((p) => p.tags));
+  return [...tags].map((tag) => ({ params: { tag } }));
+}
+
+const tag = Astro.params.tag;
+if (!tag) return new Response('Not found', { status: 404 });
+
+const posts = await getPostsByTag(tag);
+
+// An empty tag page is a thin, indexable dead end — 404 instead.
+if (posts.length === 0) return new Response('Not found', { status: 404 });
+
+const label = tagLabel(tag);
+const blog = requireEntry(await getEntry('blogPage', 'blog'), 'blogPage', 'blog').data;
+---
+
+<BaseLayout
+  title={`${label} — ${blog.banner.title} — ${business.name}`}
+  description={`Posts about ${label.toLowerCase()} from ${business.name}.`}
+  path={tagPath(tag)}
+  heroless
+  marble
+>
+  <!-- STUB STYLING -->
+  <section class="stub blog-tag">
+    <p class="eyebrow-ridge eyebrow-ridge--title">{blog.tag.eyebrow}</p>
+    <h1>{label}</h1>
+    <p>
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+      <Separator />
+      <a href="/blog/">{blog.tag.allPosts}</a>
+    </p>
+
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li>
+          <a href={postPath(post)}>{post.headline}</a>
+          <time datetime={postDate(post).toISOString()}>{formatPostDate(postDate(post))}</time>
+          {post.excerpt && <p>{post.excerpt}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

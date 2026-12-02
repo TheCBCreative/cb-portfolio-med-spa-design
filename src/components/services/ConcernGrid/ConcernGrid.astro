@@ -1,0 +1,60 @@
+---
+/* ConcernGrid: the "Start with your concern" tile grid on a service page. */
+import './ConcernGrid.css';
+import Tile from '../../ui/Tile/Tile.astro';
+import { gridColumns } from '../../../lib/design/tile-looks';
+import type { ThemeName } from '../../../lib/design/background-themes';
+
+export interface Props {
+  eyebrow: string;
+  tiles: Array<{
+    slug: string;
+    /* The concern's own url. */
+    href: string;
+    headline: string;
+    treatmentCount: number;
+    theme: ThemeName;
+    image?: { src: string; alt: string };
+  }>;
+}
+
+const { eyebrow, tiles } = Astro.props;
+// Six concerns read best as 3 + 3; other counts fill a row of four.
+const threeUp = gridColumns(tiles.length) === 3;
+---
+
+<section class="concern-grid" aria-labelledby="concern-grid-eyebrow">
+  <div class="concern-grid-inner">
+    <div class="concern-grid-head">
+      <p class="eyebrow-ridge" id="concern-grid-eyebrow">
+        {eyebrow}
+      </p>
+      <a class="concern-grid-all" href="/services">
+        <span aria-hidden="true">←</span> All services
+      </a>
+    </div>
+    <ul class:list={['concern-grid-tiles', threeUp && 'concern-grid-tiles--3']} data-concern-grid-tiles>
+      {tiles.map((tile) => (
+        <li>
+          <Tile
+            class="concern-grid-tile"
+            href={tile.href}
+            data-concern-view-target={tile.slug}
+            theme={tile.theme}
+            photo={tile.image?.src}
+          >
+            <span class="tile-label">{tile.headline}</span>
+            <span class="tile-sub">
+              {tile.treatmentCount} {tile.treatmentCount === 1 ? 'treatment' : 'treatments'}{' '}
+              <span aria-hidden="true">→</span>
+            </span>
+          </Tile>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import './ConcernGrid.ts';
+</script>

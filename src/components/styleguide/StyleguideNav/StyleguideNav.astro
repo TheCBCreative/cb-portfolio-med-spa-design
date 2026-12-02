@@ -1,0 +1,24 @@
+---
+/* Jump links to the style guide's sections. */
+
+import './StyleguideNav.css';
+
+export interface Props {
+  label: string;
+  links: { href: string; label: string }[];
+}
+
+const { label, links } = Astro.props;
+---
+
+<nav class="styleguide-nav" aria-label={label}>
+  <ul class="styleguide-nav-list">
+    {links.map((link) => (
+      <li>
+        <a class="styleguide-nav-link" href={link.href}>
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

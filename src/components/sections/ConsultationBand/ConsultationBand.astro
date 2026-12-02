@@ -1,0 +1,61 @@
+---
+/* Pine call-to-action band: a short invitation to book a consultation. */
+import Cta from '../../ui/Cta/Cta.astro';
+import './ConsultationBand.css';
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  /* Italic phrase at the end of the headline. */
+  headlineAccent?: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
+  /* 'marble' drops the panel so the band sits on the page's marble background, with dark type; 'stone' is a pale panel with dark type. */
+  tone?: 'pine' | 'marble' | 'stone';
+  /* Needed when a page has more than one band. */
+  id?: string;
+}
+
+const {
+  eyebrow,
+  headline,
+  headlineAccent,
+  body,
+  ctaLabel,
+  ctaHref,
+  tone = 'pine',
+  id = 'consultation-band-headline',
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    'consultation-band',
+    tone === 'marble' && 'consultation-band--marble',
+    tone === 'stone' && 'consultation-band--stone',
+  ]}
+  aria-labelledby={id}
+>
+  <div class="consultation-band-inner reveal">
+    <div class="consultation-band-copy">
+      {eyebrow && <p class="consultation-band-eyebrow">{eyebrow}</p>}
+      <h2 class="consultation-band-headline" id={id}>
+        {headline}
+        {headlineAccent && (
+          <>
+            {' '}
+            <em>{headlineAccent}</em>
+          </>
+        )}
+      </h2>
+      <p class="consultation-band-body">{body}</p>
+    </div>
+    <Cta
+      variant={tone === 'marble' ? 'outline' : 'cream'}
+      class="consultation-band-cta"
+      href={ctaHref}
+      label={ctaLabel}
+    />
+  </div>
+</section>

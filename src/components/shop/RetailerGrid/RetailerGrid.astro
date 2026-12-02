@@ -1,0 +1,62 @@
+---
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+
+interface Retailer {
+  name: string;
+  description: string;
+  url: string;
+  domainLabel: string;
+  image: { src: string; alt: string };
+  imagePosition: string;
+  imageFit: 'cover' | 'contain';
+}
+
+import SectionIntro from '../../ui/SectionIntro/SectionIntro.astro';
+import './RetailerGrid.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  retailers: Retailer[];
+}
+
+const { eyebrow, headline, retailers } = Astro.props;
+---
+
+<section class="retailer-grid">
+  <SectionIntro eyebrow={eyebrow} headline={headline} />
+
+  <ul class="retailer-grid-list reveal-row">
+    {retailers.map((retailer) => (
+      <li class="retailer-grid-card">
+        <div class="retailer-grid-photo">
+          <ResponsiveImage
+            src={retailer.image.src}
+            sizes="(min-width: 768px) 370px, 100vw"
+            alt={retailer.image.alt}
+            style={`object-fit: ${retailer.imageFit}; object-position: ${retailer.imagePosition};`}
+          />
+        </div>
+
+        <div class="retailer-grid-copy">
+          <h3>{retailer.name}</h3>
+          <p class="retailer-grid-desc">{retailer.description}</p>
+
+          <div class="retailer-grid-actions">
+            <Cta
+              variant="outline"
+              href={retailer.url}
+              label={`Shop ${retailer.name}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              srText=" (opens in a new tab)"
+            />
+
+            <p class="retailer-grid-domain">{retailer.domainLabel}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

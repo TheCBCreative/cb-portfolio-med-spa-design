@@ -1,0 +1,3 @@
+# Concept demo: keep it out of search results.
+User-agent: *
+Disallow: /

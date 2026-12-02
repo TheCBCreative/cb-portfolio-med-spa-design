@@ -1,0 +1,39 @@
+---
+/* Policies page. */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import PolicySections from '../components/policies/PolicySections/PolicySections.astro';
+import { requireEntry } from '../lib/content/content-collections';
+import { medicalBusinessSchema, breadcrumbSchema, graph } from '../lib/content/seo';
+
+const policies = requireEntry(await getEntry('policiesPage', 'policies'), 'policiesPage', 'policies').data;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Policies' }];
+
+const schema = graph(
+  medicalBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Policies', path: '/policies' },
+  ]),
+);
+---
+
+<BaseLayout
+  title={policies.meta.title}
+  description={policies.meta.description}
+  ogImage={policies.meta.ogImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PageHeader title={policies.banner.title} lede={policies.banner.lede} {crumbs} />
+
+  <PolicySections
+    eyebrow={policies.content.eyebrow}
+    headline={policies.content.headline}
+    sections={policies.content.sections}
+  />
+</BaseLayout>

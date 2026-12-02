@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../.astro/collections/styleguidePage.schema.json",
+  "meta": {
+    "title": "Style guide — Cascade Aesthetics",
+    "description": "The Cascade Aesthetics design system: color, type, spacing, buttons and background themes, read from the source at build time."
+  },
+  "banner": {
+    "title": "Style guide",
+    "lede": "The design system behind this site. Everything on this page is read from the source at build time: tokens from design-system.css, themes from the theme registry, buttons from the Cta component, and every contrast ratio is calculated, not typed."
+  },
+  "color": {
+    "eyebrow": "Foundations",
+    "headline": "Color",
+    "intro": "Two layers. The palette holds the raw named colors; roles say what a color is for. Components only ever use roles, so a role can move to another color in one place.",
+    "palette": {
+      "heading": "Palette",
+      "intro": "Raw colors. Re-theme the site by changing these values."
+    },
+    "roles": {
+      "heading": "Roles",
+      "intro": "What each color is for, and the palette color it points to. Each swatch is painted with the live role."
+    },
+    "contrast": {
+      "heading": "Contrast",
+      "intro": "WCAG 2 ratios for the text-and-surface pairs the site uses, calculated from the hex values above. AA needs 4.5:1 for body text and 3:1 for large text.",
+      "headers": { "sample": "Sample", "text": "Text", "surface": "Surface", "use": "Used for", "ratio": "Contrast" }
+    },
+    "pairs": [
+      { "text": "--text", "bg": "--bg", "use": "Body copy and headings" },
+      { "text": "--text-muted", "bg": "--bg", "use": "Secondary copy" },
+      { "text": "--text-subtle", "bg": "--bg", "use": "Captions and meta" },
+      { "text": "--accent", "bg": "--bg", "use": "Links and outline buttons" },
+      { "text": "--accent-warm", "bg": "--bg", "use": "Eyebrows and numerals" },
+      { "text": "--text", "bg": "--bg-alt", "use": "Copy on quieter bands" },
+      { "text": "--text-muted", "bg": "--bg-alt", "use": "Secondary copy on quieter bands" },
+      { "text": "--accent-warm", "bg": "--bg-alt", "use": "Eyebrows on quieter bands" },
+      { "text": "--text-inverse", "bg": "--bg-inverse", "use": "Copy on dark surfaces" },
+      { "text": "--text-inverse-soft", "bg": "--bg-inverse", "use": "Secondary copy on dark surfaces" },
+      { "text": "--text-muted-inverse", "bg": "--bg-inverse", "use": "Muted copy on dark surfaces" },
+      { "text": "--text-inverse", "bg": "--bg-band", "use": "Call-to-action bands" },
+      { "text": "--text-inverse", "bg": "--button-primary-bg", "use": "Primary button at rest" },
+      { "text": "--text-inverse", "bg": "--button-primary-hover", "use": "Primary button on hover" }
+    ]
+  },
+  "type": {
+    "eyebrow": "Foundations",
+    "headline": "Typography",
+    "intro": "Instrument Serif for display, Manrope for reading, Work Sans for eyebrows. Fluid sizes scale between a phone and a desktop width; a size only one component uses stays in that component.",
+    "fonts": { "heading": "Families" },
+    "scale": {
+      "heading": "Type scale",
+      "intro": "Every shared size, set live at its own token. Fluid sizes show their phone-to-desktop range."
+    },
+    "sample": "Calm, considered care",
+    "phoneLabel": "Phones"
+  },
+  "shape": {
+    "eyebrow": "Foundations",
+    "headline": "Spacing & shape",
+    "intro": "A short spacing scale on a 4px base, a few corner radii, and three shadow depths.",
+    "spacing": { "heading": "Spacing" },
+    "radius": { "heading": "Radius" },
+    "shadow": { "heading": "Shadow" }
+  },
+  "buttons": {
+    "eyebrow": "Components",
+    "headline": "Buttons",
+    "intro": "One Cta component. Every variant is shown at rest, on the surface it's made for.",
+    "notes": [
+      "On hover and keyboard focus, a fill sweeps across from the left, carrying the label in its own color. The primary button sweeps from {primaryBg} to {primaryHover}.",
+      "Solid pine is for primary actions only: booking and the one main step on a page. Everything else is secondary and takes the outline, or the cream, light or ghost variant on a dark surface."
+    ],
+    "variants": [
+      {
+        "variant": "primary",
+        "label": "Book a consultation",
+        "href": "#book-now",
+        "surface": "page",
+        "use": "The main action: booking, or the one next step on a page."
+      },
+      {
+        "variant": "outline",
+        "label": "View all services",
+        "href": "/services/",
+        "surface": "page",
+        "use": "Secondary actions on light surfaces."
+      },
+      {
+        "variant": "cream",
+        "label": "Book a consultation",
+        "href": "#book-now",
+        "surface": "pine-solid",
+        "use": "The action on a solid pine call-to-action band."
+      },
+      {
+        "variant": "light",
+        "label": "Meet the team",
+        "href": "/about/",
+        "surface": "pine-satin",
+        "use": "Secondary actions on dark textures."
+      },
+      {
+        "variant": "ghost",
+        "label": "Book now",
+        "href": "#book-now",
+        "surface": "forest-mist",
+        "use": "Over photos and the transparent header."
+      }
+    ]
+  },
+  "backgrounds": {
+    "eyebrow": "Surfaces",
+    "headline": "Background themes",
+    "intro": "Every theme in the registry, rendered by the same Tile component the service grids use, with its filter, veil and text color.",
+    "method": "Solid themes compare two token colors. Texture themes are measured from the image's pixels after the card's filter and veil: the brightest 10% of the background under light text, the darkest 10% under dark text, on both the desktop and phone images, keeping the lower ratio.",
+    "sample": {
+      "eyebrow": "Advanced skin",
+      "heading": "Clear, even skin",
+      "body": "Gentle treatments planned around you."
+    },
+    "labels": {
+      "surface": "Surface",
+      "texture": "Texture",
+      "solid": "Solid",
+      "ink": "Text",
+      "filter": "Filter",
+      "veil": "Veil",
+      "contrast": "Contrast",
+      "none": "none"
+    }
+  },
+  "navLabel": "Style guide sections",
+  "contrastLabels": {
+    "AA": "AA",
+    "AA-large": "AA large only",
+    "fail": "Fails AA"
+  }
+}

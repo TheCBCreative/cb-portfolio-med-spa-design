@@ -1,0 +1,79 @@
+/* TypeScale: family cards, then one row per size with its token beside a live sample. */
+
+.type-scale-families {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.type-scale-family {
+  display: grid;
+  gap: var(--space-3xs);
+  padding: var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+}
+
+.type-scale-family-sample {
+  font-size: var(--type-display-sm);
+  line-height: var(--leading-tight);
+}
+
+.type-scale {
+  list-style: none;
+}
+
+.type-scale-row {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.type-scale-info {
+  display: grid;
+  gap: 2px;
+}
+
+.type-scale-name {
+  font-size: var(--type-body-xs);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.type-scale-meta {
+  font-size: var(--type-body-xs);
+  color: var(--text-muted);
+}
+
+.type-scale-sample {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.type-scale-text--serif {
+  font-family: var(--serif);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-title);
+}
+
+.type-scale-text--sans {
+  font-family: var(--sans);
+  line-height: var(--leading-normal);
+}
+
+.type-scale-text--label {
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .type-scale-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+}

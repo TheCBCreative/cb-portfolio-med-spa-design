@@ -1,0 +1,40 @@
+---
+/* "A small team, fully invested in you." — team photo on the left, copy on pine satin. */
+
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import { emphasize } from '../../../lib/text/emphasis';
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+import type { CollectionEntry } from 'astro:content';
+import './HomeTeamTeaser.css';
+
+/* Typed off the schema in src/content.config.ts and src/schemas, which stay the one contract. */
+export interface Props {
+  copy: CollectionEntry<'homePage'>['data']['teamTeaser'];
+}
+
+const { copy: t } = Astro.props;
+---
+
+<section class="home-team-teaser" aria-labelledby="home-team-teaser-heading" data-nav-tone="dark">
+  <div class="home-team-teaser-photo">
+    <ResponsiveImage
+      src="/images/people-team.webp"
+      sizes="(min-width: 768px) max(50vw, 870px), max(100vw, 530px)"
+      alt=""
+    />
+  </div>
+
+  <div class="home-team-teaser-copy reveal">
+    <hgroup>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <h2 id="home-team-teaser-heading" set:html={emphasize(t.headline)} />
+    </hgroup>
+
+    {t.body.map((para) => (
+      <p class="home-team-teaser-para">{para}</p>
+    ))}
+
+    <Cta variant="light" href={t.cta.href} label={t.cta.label} />
+  </div>
+</section>

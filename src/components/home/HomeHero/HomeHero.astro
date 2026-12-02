@@ -1,0 +1,145 @@
+---
+/* Homepage hero: a cross-fading photo slideshow under the headline and calls to action. */
+
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import PhotoPlaceholder from '../../ui/PhotoPlaceholder/PhotoPlaceholder.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+import { business } from '../../../lib/content/business';
+import type { CollectionEntry } from 'astro:content';
+import './HomeHero.css';
+
+type Home = CollectionEntry<'homePage'>['data'];
+
+export interface Props {
+  hero: Home['hero'];
+}
+
+const { hero } = Astro.props;
+const slideCount = hero.slides.length;
+/* Each slide has a portrait crop for phones, centred on its focus (scripts/phone-crops.mjs). */
+const phoneCrop = (src: string) => src.replace(/\.webp$/, '-phone.webp');
+/* One slide shows as a still photo; two or more cross-fade. */
+const showCarousel = slideCount > 1;
+
+/* Carousel timing. Each slide is on top for HOLD seconds. The next slide fades in over FADE
+   seconds on top of it, and the old slide only drops out once the new one is fully in, so the
+   page never dips to the dark background. Slide i starts FADE seconds before its turn, so the
+   first slide is already showing on load. */
+const HOLD = 7;
+const FADE = 1.8;
+const cycle = slideCount * HOLD;
+const pct = (seconds: number) => ((seconds / cycle) * 100).toFixed(2);
+const fadedIn = pct(FADE);
+const handOff = pct(HOLD);
+const fadedOut = pct(HOLD + FADE);
+const goneAt = pct(HOLD + FADE + 0.05);
+const slideDelay = (i: number) => `${(i * HOLD - FADE).toFixed(2)}s`;
+
+/* Starts almost at once and eases out, so the headline settles in rather than snapping. */
+const WIPE_START = 150;
+const WIPE_DURATION = 2200;
+const bodyStart = WIPE_START + WIPE_DURATION - 1200;
+const actionsDelay = bodyStart + 200;
+const dotsDelay = actionsDelay + 200;
+---
+
+<!-- Generated because keyframe selectors cannot use var(). -->
+<style
+  is:inline
+  set:html={`
+  @keyframes home-hero-fade {
+    0%                 { opacity: 0; z-index: 2; animation-timing-function: ease-in-out; }
+    ${fadedIn}%        { opacity: 1; z-index: 2; }
+    ${handOff}%, ${fadedOut}% { opacity: 1; z-index: 1; }
+    ${goneAt}%, 100%   { opacity: 0; z-index: 0; }
+  }
+  @keyframes home-hero-zoom {
+    0%                 { transform: scale(1.04) translate(0, 0); }
+    ${fadedOut}%, 100% { transform: scale(1.16) translate(var(--pan-x, 0%), var(--pan-y, 0%)); }
+  }
+  @keyframes home-hero-dot {
+    0%, ${fadedIn}%    { background: color-mix(in srgb, var(--text-inverse) 35%, transparent); }
+    ${pct(FADE + 0.4)}%, ${handOff}% { background: var(--text-inverse-soft); }
+    ${fadedOut}%, 100% { background: color-mix(in srgb, var(--text-inverse) 35%, transparent); }
+  }
+`}
+></style>
+
+<section class="home-hero" aria-labelledby="home-hero-heading" data-nav-tone="dark" style={`--slide-cycle: ${cycle}s`}>
+  <div
+    class="home-hero-media"
+    role={showCarousel ? 'img' : undefined}
+    aria-label={showCarousel ? hero.slideshowAlt : undefined}
+  >
+    {hero.slides.map((slide, i) => (
+      <div
+        class:list={['home-hero-slide', !showCarousel && 'home-hero-slide-static']}
+        style={`--focus: ${slide.focus}%;${showCarousel ? ` --slide-delay: ${slideDelay(i)}` : ''}`}
+        aria-hidden={showCarousel && i > 0 ? 'true' : undefined}
+      >
+        {slide.src && i === 0 ? (
+          <ResponsiveImage
+            src={slide.src}
+            phoneSrc={phoneCrop(slide.src)}
+            coverHeight={900}
+            alt={showCarousel ? '' : (slide.alt ?? hero.slideshowAlt)}
+            loading="eager"
+            fetchpriority="high"
+          />
+        ) : slide.src ? (
+          /* Later slides load once the page is idle (HomeHero.ts): decoding four large photos up
+             front blocked phones for seconds. Without JavaScript, the noscript copy shows as is. */
+          <noscript data-home-hero-deferred>
+            <ResponsiveImage src={slide.src} phoneSrc={phoneCrop(slide.src)} coverHeight={900} alt="" />
+          </noscript>
+        ) : (
+          <PhotoPlaceholder subject={slide.subject} ratio={slide.ratio} fill decorative />
+        )}
+      </div>
+    ))}
+    <div class="home-hero-vignette" aria-hidden="true"></div>
+  </div>
+
+  <div class="home-hero-inner">
+    <div class="home-hero-heading-col">
+      <p class="eyebrow-ridge eyebrow-ridge--photo eyebrow-ridge--title home-hero-eyebrow load-fade-in">
+        {hero.eyebrow}
+      </p>
+
+      <h1
+        id="home-hero-heading"
+        class="home-hero-wipe"
+        style={`--wipe-delay: ${WIPE_START}ms; --wipe-duration: ${WIPE_DURATION}ms`}
+        set:html={hero.headlineHtml}
+      />
+    </div>
+
+    <div class="home-hero-support-col">
+      <p class="home-hero-body load-fade-in" style={`--fade-delay: ${bodyStart}ms`}>
+        {hero.body}
+      </p>
+
+      <div class="home-hero-actions load-fade-in" data-hero-cta style={`--fade-delay: ${actionsDelay}ms`}>
+        <Cta
+          href={hero.primaryCta.href === '#book' ? business.bookingAnchor : hero.primaryCta.href}
+          label={hero.primaryCta.label}
+        />
+        <a class="text-link home-hero-link" href={hero.secondaryCta.href}>
+          {hero.secondaryCta.label}
+        </a>
+      </div>
+
+      {showCarousel && (
+        <div class="home-hero-dots load-fade-in" style={`--fade-delay: ${dotsDelay}ms`} aria-hidden="true">
+          {hero.slides.map((_, i) => (
+            <span style={`--slide-delay: ${slideDelay(i)}`} />
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import './HomeHero.ts';
+</script>

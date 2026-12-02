@@ -1,0 +1,110 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "overrides": [
+    {
+      "files": ["**/*.astro"],
+      "customSyntax": "postcss-html"
+    },
+    {
+      "files": ["src/styles/design-system.css"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": ["src/styles/animations.css", "src/styles/global.css", "src/layouts/BaseLayout.astro"],
+      "rules": {
+        "declaration-no-important": null
+      }
+    },
+    {
+      "files": ["src/components/home/HomeHero/HomeHero.astro"],
+      "rules": {
+        "no-empty-source": null
+      }
+    }
+  ],
+  "ignoreFiles": ["dist/**", ".vercel/**", ".astro/**", "node_modules/**", "docs/**", "public/**"],
+  "rules": {
+    "declaration-no-important": true,
+    "color-no-hex": true,
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Use kebab-case, with a double dash only for modifiers (block--modifier)."
+      }
+    ],
+    "media-feature-name-value-allowed-list": {
+      "/^(min|max)-width$/": [
+        "340px",
+        "380px",
+        "639px",
+        "640px",
+        "767px",
+        "768px",
+        "1023px",
+        "1024px",
+        "1279px",
+        "1280px"
+      ]
+    },
+    "media-feature-range-notation": "prefix",
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(padding|margin|inset|gap|row-gap|column-gap|top|right|bottom|left)(-|$)/": [
+          "/(?<![\\w.])(?!(?:0+(?:\\.0+)?|[12])px\\b)(?!0+(?:\\.0+)?rem\\b)(?:\\d+\\.?\\d*|\\.\\d+)(?:px|rem)\\b/"
+        ]
+      },
+      {
+        "message": "Use a spacing token (or calc() of tokens) from design-system.css, not a raw px/rem length. Only 0 and 1–2px hairlines are allowed."
+      }
+    ],
+    "custom-property-pattern": null,
+    "alpha-value-notation": null,
+    "color-function-notation": null,
+    "import-notation": null,
+    "shorthand-property-no-redundant-values": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "no-descending-specificity": null,
+    "selector-pseudo-element-colon-notation": null,
+    "value-keyword-case": null,
+    "comment-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "length-zero-no-unit": null,
+    "number-max-precision": null,
+    "property-no-vendor-prefix": null,
+    "value-no-vendor-prefix": null,
+    "selector-not-notation": null,
+    "color-hex-length": null,
+    "font-family-name-quotes": null,
+    "function-no-unknown": null,
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["theme", "utility", "apply", "tailwind", "source", "custom-variant", "variant"]
+      }
+    ],
+    "at-rule-empty-line-before": null,
+    "custom-property-empty-line-before": null,
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["global"]
+      }
+    ],
+    "no-duplicate-selectors": [
+      true,
+      {
+        "severity": "warning"
+      }
+    ],
+    "property-no-deprecated": [
+      true,
+      {
+        "ignoreProperties": ["clip"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+.registered-mark {
+  /* Raised by position rather than vertical-align: super, so it can't push the line taller. */
+  position: relative;
+  top: -0.55em;
+  margin-inline-start: 0.04em;
+  font-size: 0.4em;
+  line-height: 0;
+  font-style: normal;
+  letter-spacing: 0;
+}

@@ -1,0 +1,372 @@
+/* ServicesOverview: title, service tabs, treatment search, concern tiles. */
+
+.services-overview {
+  --services-overview-gap: var(--space-md);
+  /* Where the sticky controls pin: the phone header height, the condensed bar from tablet up (below). */
+  --services-overview-top: var(--nav-h-compact);
+  padding: var(--space-sm) max(var(--pad-x), var(--safe-right)) var(--space-2xl) max(var(--pad-x), var(--safe-left));
+  max-width: calc(var(--max-w) + var(--pad-x) * 2);
+  margin-inline: auto;
+}
+
+/* Tabs and search need the script. */
+.services-overview:not(.services-overview-ready) .services-overview-tabs,
+.services-overview:not(.services-overview-ready) .services-overview-search {
+  display: none;
+}
+
+/* Spacing under the field when it sits on this page (the field itself is components/services/ServiceSearch). */
+.services-overview-search {
+  margin-bottom: var(--space-xl);
+}
+
+/* Heading */
+/* The title block is the shared PageHeader; the section already supplies padding and width. */
+.services-overview .page-header {
+  padding: 0;
+  max-width: none;
+  margin-bottom: var(--space-lg);
+}
+
+.services-overview-help {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2xs);
+}
+
+.services-overview-help-body {
+  margin: 0;
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+.services-overview-help-cta {
+  margin-top: var(--space-xs);
+}
+
+/* Sticky controls */
+@media (min-width: 768px) {
+  .services-overview {
+    --services-overview-top: var(--nav-h-condensed);
+  }
+}
+
+.services-overview-sticky {
+  display: contents;
+}
+
+.services-overview-tabs {
+  position: sticky;
+  top: var(--services-overview-top);
+  z-index: var(--z-sticky);
+  isolation: isolate;
+  padding-top: var(--space-2xs);
+  margin-bottom: var(--space-lg);
+}
+
+.services-overview-tabs::before,
+.services-overview-sticky::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--pad-x)) calc(-1 * var(--space-md));
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(to bottom, black calc(100% - 2rem), transparent);
+  /* Only once the controls are actually pinned; at rest they sit on the page. */
+  opacity: 0;
+  transition: opacity var(--duration-quick) var(--ease-out);
+}
+
+.services-overview.is-stuck .services-overview-tabs::before,
+.services-overview.is-stuck .services-overview-sticky::before {
+  opacity: 1;
+}
+
+.services-overview-sticky::before {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .services-overview-sticky {
+    display: block;
+    position: sticky;
+    top: var(--services-overview-top);
+    z-index: var(--z-sticky);
+    padding-top: var(--space-2xs);
+    isolation: isolate;
+  }
+  .services-overview-sticky::before {
+    display: block;
+    inset: 0 calc(-1 * var(--pad-x)) calc(-1 * var(--space-lg));
+  }
+  .services-overview-sticky .services-overview-tabs::before {
+    display: none;
+  }
+  .services-overview-sticky .services-overview-tabs {
+    position: static;
+    padding-top: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .services-overview-sticky .services-overview-search {
+    margin-bottom: var(--space-md);
+  }
+}
+
+/* Anchored jumps clear the header plus the pinned controls. */
+html:has(.services-overview-ready) {
+  --services-overview-top: var(--nav-h-compact);
+  scroll-padding-top: calc(
+    var(--services-overview-top) + var(--services-overview-stick-h, 9rem) + var(--space-sm) /* 9rem until measured */
+  );
+}
+
+@media (min-width: 768px) {
+  html:has(.services-overview-ready) {
+    --services-overview-top: var(--nav-h-condensed);
+  }
+}
+
+/* Service tabs (filter) */
+@media (min-width: 768px) {
+  .services-overview-sticky .services-overview-tabs {
+    margin-bottom: var(--space-sm);
+  }
+}
+
+.services-overview-label {
+  font-family: var(--font-eyebrow, var(--sans));
+  font-size: var(--type-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin: 0 0 var(--space-2xs);
+}
+
+/* Underline is the shared .ink-tabs bar, a touch thicker here. */
+.services-overview-tab-row {
+  --ink-h: 3px;
+  --ink-bottom: 0px;
+  position: relative;
+  display: flex;
+  gap: var(--space-lg);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+  /* Fade whichever edge has more tabs past it (lib/tab-fade.ts). */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-l, 0px),
+    black calc(100% - var(--fade-r, 0px)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-l, 0px),
+    black calc(100% - var(--fade-r, 0px)),
+    transparent
+  );
+}
+
+.services-overview-tab-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Desktop: tighter gaps so all six tabs fit; below 1280 it still scrolls with the faded edge. */
+@media (min-width: 1280px) {
+  .services-overview-tab-row {
+    gap: var(--space-lg);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.services-overview-tab {
+  flex: none;
+  padding: var(--space-2xs) 0 var(--space-xs);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font-family: var(--serif);
+  font-size: var(--type-title-sm);
+  line-height: 1.25;
+  color: var(--text-muted);
+  cursor: pointer;
+  min-height: var(--tap-size);
+  letter-spacing: var(--tracking-title);
+}
+
+.services-overview-tab:hover {
+  color: var(--text);
+}
+
+.services-overview-tab[aria-pressed='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.services-overview-tab:focus-visible,
+.services-overview-tab-go:focus-visible,
+.services-overview-tile:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Intro for the selected service: a teaser plus a clear way into the whole service. */
+.services-overview-intro {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.services-overview-intro[hidden],
+.services-overview-intro-text[hidden] {
+  display: none;
+}
+
+.services-overview-intro-text {
+  margin: 0;
+  max-width: 40rem; /* intro measure */
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .services-overview-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-xl);
+    max-height: 12rem; /* a ceiling to animate from as it folds away */
+    overflow: hidden;
+    transition:
+      max-height var(--duration-quick) var(--ease-in-out),
+      margin var(--duration-quick) var(--ease-in-out),
+      opacity var(--duration-quick) var(--ease-in-out);
+  }
+
+  /* Once the controls are pinned, the intro folds away so the bar stays slim. */
+  .services-overview.is-stuck .services-overview-intro {
+    max-height: 0;
+    margin-block: 0;
+    opacity: 0;
+    visibility: hidden; /* keeps the folded button out of the tab order */
+    pointer-events: none;
+  }
+}
+
+/* A clear way into the whole service for people exploring, not only searching. */
+.services-overview-tab-go {
+  --sweep-fill: var(--accent);
+  --sweep-text: var(--text-inverse);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  font-size: var(--type-body);
+  font-weight: 500;
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.services-overview-tab-go[hidden] {
+  display: none;
+}
+
+/* Concern tiles */
+
+.services-overview-tiles {
+  /* Flex, not grid, so a short last row (e.g. */
+  --services-overview-cols: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--services-overview-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-overview-tile-item {
+  display: flex;
+  flex: 0 0
+    calc((100% - (var(--services-overview-cols) - 1) * var(--services-overview-gap)) / var(--services-overview-cols));
+  min-width: 0;
+}
+
+.services-overview-tile-item > .services-overview-tile {
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .services-overview-tiles {
+    --services-overview-cols: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-overview-tiles {
+    --services-overview-cols: 3;
+    --services-overview-gap: var(--space-md);
+  }
+}
+
+/* Four-tile sets go four across only on full-size screens; at one or two per
+   row they use the same full-width grid as every other set, so tiles match. */
+@media (min-width: 1024px) {
+  .services-overview-tiles[data-services-overview-count='4'] {
+    --services-overview-cols: 4;
+  }
+}
+
+.services-overview-tile-item[hidden] {
+  display: none;
+}
+
+/* Surface, textures, scrim and text styles come from ui/Tile; this only sizes the cells. */
+/* One per row (phones): 3:2, so a wider phone doesn't stretch them into a strip,
+   and at least 240px so long titles fit on narrow phones. */
+.services-overview-tile {
+  min-height: var(--tile-min-h);
+  aspect-ratio: 3 / 2;
+}
+
+/* Two columns: the desktop tiles' 4:3 shape, instead of a fixed height that
+   left them wide and squished (about 5:2 at 990). */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .services-overview-tile {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Narrowest two-column widths: square, so four-line titles keep their padding. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .services-overview-tile {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-overview-tile {
+    min-height: var(--tile-h);
+  }
+}
+
+.services-overview-eyebrow {
+  margin-bottom: var(--space-md);
+}

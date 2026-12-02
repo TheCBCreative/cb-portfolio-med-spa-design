@@ -1,0 +1,46 @@
+---
+/* Homepage. */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/home/HomeHero/HomeHero.astro';
+import HomeInfoStrip from '../components/home/HomeInfoStrip/HomeInfoStrip.astro';
+import HomeIntro from '../components/home/HomeIntro/HomeIntro.astro';
+import HomeServices from '../components/home/HomeServices/HomeServices.astro';
+import HomeReasons from '../components/home/HomeReasons/HomeReasons.astro';
+import HomeTeamTeaser from '../components/home/HomeTeamTeaser/HomeTeamTeaser.astro';
+import HomeTestimonials from '../components/home/HomeTestimonials/HomeTestimonials.astro';
+import HomeInstagram from '../components/home/HomeInstagram/HomeInstagram.astro';
+import { medicalBusinessSchema, serviceSchema, graph } from '../lib/content/seo';
+import { requireEntry } from '../lib/content/content-collections';
+import { loadServiceSearch } from '../lib/services/service-search';
+
+const { search: serviceSearch, index: serviceSearchIndex } = await loadServiceSearch();
+const home = requireEntry(await getEntry('homePage', 'home'), 'homePage', 'home').data;
+
+/* The business, plus one Service node per card in the services row. */
+const schema = graph(
+  medicalBusinessSchema(),
+  ...home.services.cards.map((card) => serviceSchema({ name: card.title, description: card.body, path: card.href })),
+);
+---
+
+<BaseLayout
+  title={home.meta.title}
+  description={home.meta.description}
+  ogImage={home.meta.ogImage}
+  ogType="business.business"
+  schema={schema}
+  headerVariant="transparent"
+  marble
+>
+  <HomeHero hero={home.hero} />
+  {/* Sibling of the hero, not part of it — it overlaps both neighbors. */}
+  <HomeInfoStrip infoStrip={home.infoStrip} />
+  <HomeIntro copy={home.whyUs} />
+  <HomeServices services={home.services} search={serviceSearch} searchIndex={serviceSearchIndex} />
+  <HomeReasons copy={home.whyChooseUs} />
+  <HomeTeamTeaser copy={home.teamTeaser} />
+  <HomeTestimonials copy={home.testimonials} />
+  <HomeInstagram copy={home.instagram} />
+</BaseLayout>

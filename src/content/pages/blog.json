@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../.astro/collections/blogPage.schema.json",
+  "meta": {
+    "description": "Placeholder blog for the Cascade Aesthetics concept demo."
+  },
+  "banner": {
+    "title": "Blog",
+    "lede": "Skincare, explained. Placeholder posts for the concept demo."
+  },
+  "index": {
+    "empty": "No posts published yet.",
+    "paginationLabel": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageCount": "Page {current} of {last}"
+  },
+  "card": {
+    "readMore": "Read more",
+    "minRead": "min read"
+  },
+  "post": {
+    "relatedServicesHeading": "Treatments mentioned",
+    "relatedEyebrow": "More from the blog",
+    "relatedHeadline": "Keep reading.",
+    "navLabel": "More posts",
+    "previousPost": "Previous post",
+    "nextPost": "Next post"
+  },
+  "tag": {
+    "eyebrow": "Topic",
+    "allPosts": "All posts"
+  },
+  "cta": {
+    "headline": "Have a question about something you read?",
+    "body": "Book a consultation and we'll walk you through your options in person.",
+    "ctaLabel": "Book a consultation",
+    "ctaHref": "#book-now"
+  }
+}

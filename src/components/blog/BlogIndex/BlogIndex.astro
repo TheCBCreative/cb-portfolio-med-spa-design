@@ -1,0 +1,64 @@
+---
+/* The blog index: the featured post on page one, a grid of posts, then pagination. */
+
+import { getEntry } from 'astro:content';
+import BlogPostCard from '../BlogPostCard/BlogPostCard.astro';
+import { requireEntry } from '../../../lib/content/content-collections';
+import type { Post } from '../../../lib/content/posts';
+import './BlogIndex.css';
+
+export interface Props {
+  featured: Post | null;
+  items: Post[];
+  currentPage: number;
+  lastPage: number;
+  prevUrl: string | null;
+  nextUrl: string | null;
+}
+
+const { featured, items, currentPage, lastPage, prevUrl, nextUrl } = Astro.props;
+const copy = requireEntry(await getEntry('blogPage', 'blog'), 'blogPage', 'blog').data.index;
+const pageCount = copy.pageCount.replace('{current}', String(currentPage)).replace('{last}', String(lastPage));
+---
+
+<section class="blog-index">
+  {featured && (
+    <ul class="blog-index-featured reveal">
+      <BlogPostCard post={featured} variant="featured" headingLevel="h2" />
+    </ul>
+  )}
+
+  {items.length === 0 && !featured && <p class="blog-index-empty">{copy.empty}</p>}
+
+  {items.length > 0 && (
+    <ul class="blog-index-grid reveal-row">
+      {items.map((post) => (
+        <BlogPostCard post={post} variant="grid" headingLevel="h2" />
+      ))}
+    </ul>
+  )}
+
+  {lastPage > 1 && (
+    <nav class="blog-index-pagination" aria-label={copy.paginationLabel}>
+      {prevUrl ? (
+        <a href={prevUrl} rel="prev">
+          <span aria-hidden="true">←</span> {copy.previous}
+        </a>
+      ) : (
+        <span class="blog-index-pagination-disabled">
+          <span aria-hidden="true">←</span> {copy.previous}
+        </span>
+      )}
+      <span class="blog-index-page-count">{pageCount}</span>
+      {nextUrl ? (
+        <a href={nextUrl} rel="next">
+          {copy.next} <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <span class="blog-index-pagination-disabled">
+          {copy.next} <span aria-hidden="true">→</span>
+        </span>
+      )}
+    </nav>
+  )}
+</section>

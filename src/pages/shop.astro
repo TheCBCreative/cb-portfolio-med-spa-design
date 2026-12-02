@@ -1,0 +1,36 @@
+---
+/* Shop page. */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import RetailerGrid from '../components/shop/RetailerGrid/RetailerGrid.astro';
+import { requireEntry } from '../lib/content/content-collections';
+import { medicalBusinessSchema, breadcrumbSchema, graph } from '../lib/content/seo';
+
+const shop = requireEntry(await getEntry('shopPage', 'shop'), 'shopPage', 'shop').data;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Shop' }];
+
+const schema = graph(
+  medicalBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Shop', path: '/shop' },
+  ]),
+);
+---
+
+<BaseLayout
+  title={shop.meta.title}
+  description={shop.meta.description}
+  ogImage={shop.meta.ogImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PageHeader title={shop.banner.title} lede={shop.banner.lede} {crumbs} />
+
+  {/* No "Not sure where to start?" band here: the footer's closing CTA follows straight after. */}
+  <RetailerGrid eyebrow={shop.content.eyebrow} headline={shop.content.headline} retailers={shop.content.retailers} />
+</BaseLayout>

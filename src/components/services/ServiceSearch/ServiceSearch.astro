@@ -1,0 +1,68 @@
+---
+import './ServiceSearch.css';
+import type { SearchEntry } from '../../../lib/services/service-index';
+
+export interface Props {
+  search: {
+    placeholder: string;
+    hint: string;
+    noMatches: string;
+    noMatchesCtaLabel: string;
+    noMatchesCtaHref: string;
+  };
+  index: SearchEntry[];
+  id?: string;
+  class?: string;
+}
+
+const { search, index, id = 'service-search', class: cls } = Astro.props;
+---
+
+<div class:list={['service-search', cls]} role="search" data-service-search data-service-search-id={id}>
+  <label class="service-search-sr" for={`${id}-input`}>
+    Search treatments and concerns
+  </label>
+  <svg class="service-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+    <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+  </svg>
+  <input
+    id={`${id}-input`}
+    class="service-search-input"
+    type="text"
+    role="combobox"
+    aria-expanded="false"
+    aria-controls={`${id}-results`}
+    aria-autocomplete="list"
+    autocomplete="off"
+    spellcheck="false"
+    enterkeyhint="go"
+    placeholder={search.placeholder}
+    data-service-search-input
+  />
+  <ul
+    id={`${id}-results`}
+    class="service-search-results"
+    role="listbox"
+    aria-label="Matching treatments and concerns"
+    hidden
+    data-service-search-results
+  ></ul>
+  <p class="service-search-msg" role="status" aria-live="polite" data-service-search-status></p>
+  <div class="service-search-nomatch" hidden data-service-search-nomatch>
+    <p>{search.noMatches}</p>
+    <a class="service-search-nomatch-cta" href={search.noMatchesCtaHref}>
+      {search.noMatchesCtaLabel}
+    </a>
+  </div>
+  <script
+    is:inline
+    type="application/json"
+    data-service-search-index
+    set:html={JSON.stringify({ entries: index, hint: search.hint })}
+  />
+</div>
+
+<script>
+  import './ServiceSearch.ts';
+</script>

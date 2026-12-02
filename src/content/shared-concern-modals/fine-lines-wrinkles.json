@@ -1,0 +1,32 @@
+{
+  "name": "Fine Lines & Wrinkles",
+  "title": "Where Would You Like to Start?",
+  "eyebrow": "Fine Lines & Wrinkles",
+  "body": "Lines can be softened in a few different ways, depending on where they are and how deep they go. Pick the option that sounds most like you, and we can fine-tune the plan together in person.",
+  "routes": [
+    {
+      "eyebrow": "Injectables",
+      "title": "Wrinkle Relaxers",
+      "description": "Wrinkle relaxers ease the lines that form with movement, such as frown lines, crow's feet and a tense chin.",
+      "href": "/services/injectables/concerns/wrinkle-relaxers",
+      "image": {
+        "src": "/images/treatment-face-assessment.webp",
+        "alt": "A provider in gloves gently examining a client’s cheek as she rests with her eyes closed"
+      }
+    },
+    {
+      "eyebrow": "Advanced Skin",
+      "title": "Peels, Lasers & Microneedling",
+      "description": "Resurfacing options like peels, laser and microneedling help improve texture and encourage firmer skin over time.",
+      "href": "/services/advanced-skin/concerns/fine-lines",
+      "image": {
+        "src": "/images/treatment-laser-facial.webp",
+        "alt": "An esthetician holding a laser handpiece near a client’s cheek, the client wearing protective eyewear"
+      }
+    }
+  ],
+  "consult": {
+    "label": "Not Sure? Book a Consultation",
+    "href": "#book-now"
+  }
+}

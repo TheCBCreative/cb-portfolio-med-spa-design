@@ -1,0 +1,85 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sharp);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* The primary hover lightens to moss: a clear step from pine, on cream pages and green bands. */
+.cta--primary {
+  --sweep-fill: var(--button-primary-hover);
+  --sweep-text: var(--text-inverse);
+  background-color: var(--button-primary-bg);
+  color: var(--text-inverse);
+}
+
+/* Secondary actions: a heavier border and the shared soft lift keep it from reading flat. */
+.cta--outline {
+  --sweep-fill: var(--accent);
+  --sweep-text: var(--text-inverse);
+  border-width: 1.5px;
+  background-color: transparent;
+  color: var(--accent);
+}
+
+/* Cream and light sit on pine or dark textures, so their hover lightens to moss like the primary. */
+.cta--cream {
+  --sweep-fill: var(--button-primary-hover);
+  --sweep-text: var(--text-inverse);
+  border-color: var(--accent);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.cta--light {
+  --sweep-fill: var(--button-primary-hover);
+  --sweep-text: var(--text-inverse);
+  border-color: var(--text-inverse);
+  background-color: var(--bg);
+  color: var(--accent);
+}
+
+.cta--ghost {
+  --sweep-fill: var(--text-inverse);
+  --sweep-text: var(--accent);
+  border-color: var(--text-inverse);
+  background-color: transparent;
+  color: var(--text-inverse);
+}
+
+.cta--ghost:focus-visible,
+.cta--light:focus-visible,
+.cta--cream:focus-visible {
+  outline-color: var(--focus-ring-inverse);
+}
+
+.cta-short {
+  display: none;
+}
+
+/* Phones: a standalone button spans the content width, so it lines up with the fields and text
+   around it. Buttons in the header, menu and footer keep their own size, as does any button
+   sharing a row with other content (those rows opt out with .cta-row). */
+@media (max-width: 767px) {
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  :where(.header, .site-menu, .footer, .cta-row) .cta {
+    width: auto;
+  }
+}

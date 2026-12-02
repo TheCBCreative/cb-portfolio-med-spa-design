@@ -1,0 +1,11 @@
+/* Shared by the hero and the band under it: the hero leaves this much room under its text, and the
+   band's fade reaches up over exactly that much of the photo. */
+.service-page {
+  --service-hero-foot: 160px;
+}
+
+.service-page-landing[inert] {
+  pointer-events: none;
+}
+
+/* The crackled marble page background comes from the shared .has-marble class (design-system.css). */

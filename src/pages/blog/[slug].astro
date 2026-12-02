@@ -1,0 +1,84 @@
+---
+/* Single blog post. */
+import { getEntries } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostArticle from '../../components/blog/PostArticle/PostArticle.astro';
+import { business } from '../../lib/content/business';
+import { photoFileUrl } from '../../lib/content/photos';
+import { blogPostingSchema, breadcrumbSchema, graph } from '../../lib/content/seo';
+import {
+  getPost,
+  getPublishedPosts,
+  getRelatedPosts,
+  getAdjacentPosts,
+  postDate,
+  postPath,
+} from '../../lib/content/posts';
+
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map((p) => ({ params: { slug: p.slug } }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) return new Response('Not found', { status: 404 });
+
+const post = await getPost(slug);
+if (!post) return new Response('Not found', { status: 404 });
+
+const path = postPath(post);
+const published = postDate(post);
+const description = post.seoDescription ?? post.excerpt ?? `${post.headline} — from the ${business.name} blog.`;
+
+const related = await getRelatedPosts(post);
+const { prev, next } = await getAdjacentPosts(post);
+
+// relatedServices holds service-collection ids; resolve them for display names.
+const relatedServices = post.relatedServices.length
+  ? await getEntries(post.relatedServices.map((id) => ({ collection: 'services' as const, id })))
+  : [];
+
+const schema = graph(
+  blogPostingSchema({
+    title: post.headline,
+    description,
+    path,
+    datePublished: published,
+    dateModified: post.updatedAt,
+    image: post.featuredImage && photoFileUrl(post.featuredImage.url),
+    authorName: post.authorName,
+    keywords: post.tags,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: post.headline, path },
+  ]),
+);
+---
+
+<BaseLayout
+  title={post.seoTitle ?? `${post.headline} — ${business.name}`}
+  description={description}
+  path={path}
+  ogType="article"
+  ogImage={post.featuredImage?.url ?? business.defaultOgImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PostArticle
+    post={{
+      headline: post.headline,
+      subheadline: post.subheadline,
+      body: post.body,
+      authorName: post.authorName,
+      tags: post.tags,
+      featuredImage: post.featuredImage,
+      date: published,
+    }}
+    relatedServices={relatedServices}
+    related={related}
+    prev={prev}
+    next={next}
+  />
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+/* Two-up "before you book" block — memberships and FAQ. */
+import Cta from '../../ui/Cta/Cta.astro';
+import './BeforeYouBook.css';
+
+interface BookColumn {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface Props {
+  columns: BookColumn[];
+}
+
+const { columns } = Astro.props;
+---
+
+<section class="before-you-book" aria-label="Before you book">
+  <div class="before-you-book-inner reveal-row">
+    {columns.map((column) => (
+      <div class="before-you-book-col">
+        <hgroup>
+          <p class="eyebrow-ridge before-you-book-eyebrow">{column.eyebrow}</p>
+          <h2 class="before-you-book-headline">{column.headline}</h2>
+        </hgroup>
+        <p class="before-you-book-body">{column.body}</p>
+        <Cta class="before-you-book-cta" variant="outline" href={column.ctaHref} label={column.ctaLabel} />
+      </div>
+    ))}
+  </div>
+</section>

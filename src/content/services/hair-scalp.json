@@ -1,0 +1,167 @@
+{
+  "$schema": "../../../.astro/collections/services.schema.json",
+  "name": "Hair & Scalp",
+  "solid": "stone-solid",
+  "texture": "pine-satin",
+  "title": "Hair & Scalp",
+  "order": 4,
+  "description": "Laser hair removal and medical treatments for thinning hair and scalp health.",
+  "hero": {
+    "lede": "Medical care for hair at both ends: laser sessions for lasting reduction, and in-clinic treatments that help thinning hair grow back stronger.",
+    "image": {
+      "src": "/images/treatment-laser-hair-removal.webp",
+      "alt": "A technician in gloves treating a client’s forearm with a laser hair removal handpiece"
+    }
+  },
+  "philosophy": {
+    "headline": "Healthy Roots, *Steady Growth.*",
+    "body": [
+      "Like a forest floor, healthy hair starts below the surface. We look at your scalp, your hair and your skin tone before suggesting where to begin.",
+      "Whether you want less hair or more of it, a short consult maps out a plan and a realistic timeline."
+    ],
+    "image": {
+      "src": "/images/people-client-resting.webp",
+      "alt": "Smooth legs resting on a linen-draped treatment table"
+    }
+  },
+  "faq": {
+    "category": "hair-scalp"
+  },
+  "landing": {
+    "teaser": "Laser hair removal & hair restoration",
+    "description": "Lasting hair reduction, treatments for thinning hair, and scalp care.",
+    "rows": [
+      {
+        "label": "Laser hair removal"
+      },
+      {
+        "label": "Thinning hair & hair restoration"
+      },
+      {
+        "label": "Scalp health"
+      }
+    ],
+    "image": {
+      "src": "/images/people-client-resting.webp",
+      "alt": "Smooth legs resting on a linen-draped treatment table"
+    }
+  },
+  "concerns": [
+    {
+      "slug": "unwanted-hair",
+      "layout": "side-list",
+      "headline": "Unwanted Hair",
+      "description": "Laser sessions reduce unwanted hair for the long term on the face and body. A consult confirms the right settings for your skin tone and hair.",
+      "treatments": [
+        {
+          "name": "Laser Hair Removal",
+          "tagline": "Smooth skin, fewer razors",
+          "description": "Placeholder description. Long-term hair reduction for the face and body over a series of sessions.",
+          "facts": [
+            {
+              "label": "Series",
+              "value": "6–8 sessions"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Dermaplaning",
+          "tagline": "Smooth, makeup-ready skin",
+          "description": "Placeholder description. Gentle exfoliation that removes fine hair and dead skin for a smooth, even finish.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/people-client-resting.webp",
+        "alt": "Smooth legs resting on a linen-draped treatment table"
+      }
+    },
+    {
+      "slug": "thinning-hair",
+      "layout": "side-list",
+      "headline": "Thinning Hair",
+      "description": "Growth factors prepared from a small sample of your own blood are placed where hair is thinning to support regrowth. Most plans are a short series, with results building over months.",
+      "treatments": [
+        {
+          "name": "Hair Restoration Injections",
+          "tagline": "Support for thinning hair",
+          "description": "Placeholder description. A series of scalp injections that support thicker-looking hair over time.",
+          "facts": [
+            {
+              "label": "Series",
+              "value": "3–4 sessions"
+            }
+          ]
+        },
+        {
+          "name": "LED Light Therapy",
+          "tagline": "Calm, clarify, recover",
+          "description": "Placeholder description. A soothing light session that supports clearer skin and faster recovery after treatments.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        }
+      ],
+      "booking": "consult",
+      "image": {
+        "src": "/images/treatment-laser-hair-removal.webp",
+        "alt": "A technician in gloves treating a client’s forearm with a laser hair removal handpiece"
+      }
+    },
+    {
+      "slug": "scalp-health",
+      "layout": "side-list",
+      "headline": "Scalp Health",
+      "description": "A calm, balanced scalp gives hair its best start. These treatments clear buildup, ease dryness and support healthier-looking hair between visits.",
+      "treatments": [
+        {
+          "name": "Scalp Treatment",
+          "tagline": "A healthier base for hair",
+          "description": "Placeholder description. A hydrating scalp treatment that supports healthier-looking hair.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Scalp Analysis",
+          "tagline": "Know where to start",
+          "description": "Placeholder description. A close look at the scalp and hair to guide your treatment plan.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20 minutes"
+            }
+          ]
+        }
+      ],
+      "booking": "consult",
+      "image": {
+        "src": "/images/product-facial-flat-lay.webp",
+        "alt": "Amber and green glass skincare bottles on a linen towel with eucalyptus and river stones"
+      }
+    }
+  ]
+}

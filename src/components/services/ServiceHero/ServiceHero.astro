@@ -1,0 +1,76 @@
+---
+import Cta from '../../ui/Cta/Cta.astro';
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import './ServiceHero.css';
+
+export interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  desktopImage: { src: string; alt: string };
+  /* Optional separate mobile crop. */
+  mobileImage?: { src: string; alt: string };
+  crumbs: Array<{ label: string; href?: string }>;
+  /* Booking button under the lede. */
+  ctaLabel?: string;
+  ctaHref?: string;
+  /* Not the page's h1: set when another heading is (a concern or treatment page, whose view sits over this hero). */
+  demoteTitle?: boolean;
+}
+
+const { eyebrow, title, lede, desktopImage, mobileImage, crumbs, ctaLabel, ctaHref, demoteTitle = false } = Astro.props;
+const Title = demoteTitle ? 'p' : 'h1';
+
+/* Last word breaks onto its own line (e.g. */
+const titleWords = title.trim().split(' ');
+const titleLead = titleWords.slice(0, -1).join(' ');
+const titleLast = titleWords[titleWords.length - 1];
+---
+
+<section class="service-hero" data-nav-tone="dark">
+  <div class="service-hero-media" aria-hidden="true">
+    {mobileImage && (
+      <ResponsiveImage
+        class="service-hero-img-mobile"
+        src={mobileImage.src}
+        coverHeight={800}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+      />
+    )}
+    <ResponsiveImage
+      class:list={['service-hero-img-desktop', !mobileImage && 'service-hero-img-only']}
+      src={desktopImage.src}
+      coverHeight={800}
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="service-hero-scrim" aria-hidden="true"></div>
+
+  <div class="service-hero-content">
+    <p class="service-hero-eyebrow eyebrow-ridge eyebrow-ridge--photo eyebrow-ridge--title load-fade">{eyebrow}</p>
+
+    <Title class="service-hero-title load-fade load-fade-2 text-elevated">
+      {titleLead}
+      {titleLead && ' '}
+      <span class="service-hero-title-break">{titleLast}</span>
+    </Title>
+
+    <p class="service-hero-lede load-fade load-fade-3">{lede}</p>
+
+    {ctaLabel && ctaHref && <Cta class="service-hero-cta load-fade load-fade-3" href={ctaHref} label={ctaLabel} />}
+  </div>
+
+  <nav class="service-hero-crumbs" aria-label="Breadcrumb">
+    {crumbs.map((crumb, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true">›</span>}
+        {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}
+      </>
+    ))}
+  </nav>
+</section>

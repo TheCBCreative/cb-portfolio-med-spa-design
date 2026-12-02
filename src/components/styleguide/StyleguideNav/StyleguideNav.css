@@ -1,0 +1,33 @@
+/* StyleguideNav: a row of pill links under the page header. */
+
+.styleguide-nav {
+  padding: 0 max(var(--pad-x), var(--safe-right)) var(--space-xl) max(var(--pad-x), var(--safe-left));
+}
+
+.styleguide-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  list-style: none;
+}
+
+.styleguide-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-body-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-cta);
+  color: var(--accent);
+  transition:
+    background-color var(--duration-quick),
+    border-color var(--duration-quick);
+}
+
+.styleguide-nav-link:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-alt);
+}

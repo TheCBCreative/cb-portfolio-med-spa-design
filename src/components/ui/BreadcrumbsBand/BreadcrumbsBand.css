@@ -1,0 +1,9 @@
+.breadcrumbs-band {
+  padding: var(--space-lg) var(--pad-x) 0;
+}
+
+@media (max-width: 767px) {
+  .breadcrumbs-band {
+    padding: var(--space-sm) var(--gutter) 0;
+  }
+}

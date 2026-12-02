@@ -1,0 +1,64 @@
+---
+/* Paginated blog index. */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/sections/PageHeader/PageHeader.astro';
+import BlogIndex from '../../components/blog/BlogIndex/BlogIndex.astro';
+import ConsultationBand from '../../components/sections/ConsultationBand/ConsultationBand.astro';
+import { business } from '../../lib/content/business';
+import { requireEntry } from '../../lib/content/content-collections';
+import { getPublishedPosts } from '../../lib/content/posts';
+
+export async function getStaticPaths() {
+  const count = Math.max(0, (await getPublishedPosts()).length - 1);
+  const pages = Math.max(1, Math.ceil(count / 9));
+  return Array.from({ length: pages }, (_, i) => ({ params: { page: i === 0 ? undefined : String(i + 1) } }));
+}
+
+const POSTS_PER_PAGE = 9;
+
+const pageParam = Astro.params.page;
+const currentPage = pageParam ? Number(String(pageParam).replace(/\D/g, '')) || 1 : 1;
+
+const all = await getPublishedPosts();
+
+const featured = currentPage === 1 ? (all[0] ?? null) : null;
+const rest = all.slice(1);
+
+const lastPage = Math.max(1, Math.ceil(rest.length / POSTS_PER_PAGE));
+
+if (currentPage < 1 || currentPage > lastPage) {
+  return new Response('Not found', { status: 404 });
+}
+
+const start = (currentPage - 1) * POSTS_PER_PAGE;
+const items = rest.slice(start, start + POSTS_PER_PAGE);
+
+const prevUrl = currentPage === 2 ? '/blog/' : currentPage > 2 ? `/blog/${currentPage - 1}/` : null;
+const nextUrl = currentPage < lastPage ? `/blog/${currentPage + 1}/` : null;
+
+const blog = requireEntry(await getEntry('blogPage', 'blog'), 'blogPage', 'blog').data;
+const { title, lede } = blog.banner;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: title }];
+---
+
+<BaseLayout
+  title={currentPage === 1 ? `${title} — ${business.name}` : `${title} — page ${currentPage} — ${business.name}`}
+  description={blog.meta.description}
+  path={currentPage === 1 ? '/blog/' : `/blog/${currentPage}/`}
+  heroless
+  marble
+>
+  <PageHeader {title} {lede} {crumbs} />
+
+  <BlogIndex {featured} {items} {currentPage} {lastPage} {prevUrl} {nextUrl} />
+
+  <ConsultationBand
+    tone="marble"
+    headline={blog.cta.headline}
+    body={blog.cta.body}
+    ctaLabel={blog.cta.ctaLabel}
+    ctaHref={blog.cta.ctaHref}
+  />
+</BaseLayout>

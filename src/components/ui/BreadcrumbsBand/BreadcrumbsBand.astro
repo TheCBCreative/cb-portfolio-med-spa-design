@@ -1,0 +1,16 @@
+---
+/* Breadcrumbs in their own cream band, for pages that open without a page header. */
+
+import Breadcrumbs, { type Crumb } from '../Breadcrumbs/Breadcrumbs.astro';
+import './BreadcrumbsBand.css';
+
+export interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="breadcrumbs-band">
+  <Breadcrumbs items={items} />
+</section>

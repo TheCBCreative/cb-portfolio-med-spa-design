@@ -1,0 +1,115 @@
+---
+/* "What Our Patients Say" — Google review badge + testimonial carousel. */
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import ReviewBadge from '../../ui/ReviewBadge/ReviewBadge.astro';
+import { getGoogleRating, formatRatingCount } from '../../../lib/content/google-rating';
+import './HomeTestimonials.css';
+
+/* Only the framing copy is a prop. */
+export interface Props {
+  copy: CollectionEntry<'homePage'>['data']['testimonials'];
+}
+
+const { copy: t } = Astro.props;
+
+/* The rating figures: a fixed placeholder in this demo (lib/content/google-rating.ts). */
+const rating = await getGoogleRating();
+
+const entries = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
+
+const quotes = await Promise.all(
+  entries.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { name: entry.data.name, Content };
+  }),
+);
+
+const count = quotes.length;
+---
+
+<section class="home-testimonials" aria-labelledby="home-testimonials-heading">
+  <div class="home-testimonials-inner reveal">
+    <hgroup class="home-testimonials-heading">
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <h2 id="home-testimonials-heading">{t.headline}</h2>
+    </hgroup>
+
+    <ReviewBadge score={rating.score} countLabel={formatRatingCount(rating.count)} />
+
+    {count > 0 && (
+      <div
+        class="home-testimonials-carousel"
+        data-carousel
+        data-count={String(count)}
+        aria-roledescription="carousel"
+        aria-label="Patient testimonials"
+      >
+        <div class="home-testimonials-slides">
+          {quotes.map(({ name, Content }, i) => (
+            <figure
+              class:list={['home-testimonials-slide', i === 0 && 'is-active']}
+              data-slide={String(i)}
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${count}`}
+            >
+              <blockquote class="quote home-testimonials-quote">
+                <Content />
+              </blockquote>
+              <figcaption class="home-testimonials-quote-name">— {name}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        {count > 1 && (
+          <div class="home-testimonials-controls">
+            <button type="button" class="home-testimonials-arrow" data-prev aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M15 5l-7 7 7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <div class="home-testimonials-dots" role="tablist" aria-label="Choose a testimonial">
+              {quotes.map((_, i) => (
+                <button
+                  type="button"
+                  class="home-testimonials-dot"
+                  data-dot={String(i)}
+                  role="tab"
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-label={`Testimonial ${i + 1}`}
+                />
+              ))}
+            </div>
+
+            <button type="button" class="home-testimonials-arrow" data-next aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M9 5l7 7-7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  import './HomeTestimonials.ts';
+</script>

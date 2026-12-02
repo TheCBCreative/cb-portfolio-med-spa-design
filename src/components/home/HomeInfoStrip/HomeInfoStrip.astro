@@ -1,0 +1,44 @@
+---
+/* Floating contact strip that straddles the hero and the section below it. */
+
+import { business } from '../../../lib/content/business';
+import type { CollectionEntry } from 'astro:content';
+import './HomeInfoStrip.css';
+
+/* Typed off the schema in src/content.config.ts and src/schemas, which stay the one contract. */
+export interface Props {
+  infoStrip: CollectionEntry<'homePage'>['data']['infoStrip'];
+}
+
+const { infoStrip } = Astro.props;
+---
+
+<div class="home-info-strip load-fade-in">
+  <div class="home-info-strip-grid">
+    <div class="home-info-strip-col">
+      <p class="home-info-strip-label">{infoStrip.appointmentLabel}</p>
+      <p class="home-info-strip-value">{infoStrip.appointmentValue}</p>
+    </div>
+
+    <div class="home-info-strip-col">
+      <p class="home-info-strip-label">{infoStrip.phoneLabel}</p>
+      <p class="home-info-strip-value">
+        <a href={business.phoneHref}>{business.phone}</a>
+      </p>
+    </div>
+
+    <div class="home-info-strip-col">
+      <p class="home-info-strip-label">{infoStrip.consultationsLabel}</p>
+      <p class="home-info-strip-value">{infoStrip.consultationsValue}</p>
+    </div>
+
+    <div class="home-info-strip-col">
+      <p class="home-info-strip-label">{infoStrip.locationLabel}</p>
+      <p class="home-info-strip-value">
+        <a href={business.mapsUrl} target="_blank" rel="noopener">
+          {business.address.street}, {business.address.locality}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

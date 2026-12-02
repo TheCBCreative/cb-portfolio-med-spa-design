@@ -1,0 +1,13 @@
+---
+import './Eyebrow.css';
+
+export interface Props {
+  class?: string;
+}
+
+const { class: cls } = Astro.props;
+---
+
+<p class:list={['eyebrow-ridge', 'ey', cls]}>
+  <slot />
+</p>

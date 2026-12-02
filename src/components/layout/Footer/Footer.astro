@@ -1,0 +1,99 @@
+---
+/* Sitewide footer. */
+
+import Cta from '../../ui/Cta/Cta.astro';
+import Separator from '../../ui/Separator/Separator.astro';
+import { getEntry } from 'astro:content';
+import { business } from '../../../lib/content/business';
+import { footerLinks } from '../../../lib/content/navigation';
+import { requireEntry } from '../../../lib/content/content-collections';
+import './Footer.css';
+
+export interface Props {
+  /* Set false to render the footer without its closing CTA. */
+  showCta?: boolean;
+}
+
+const { showCta = true } = Astro.props;
+
+const { finalCta } = requireEntry(await getEntry('siteCopy', 'site'), 'siteCopy', 'site').data;
+const year = new Date().getFullYear();
+
+/* The *marked* words in the headline are highlighted — pine, with a walnut underline. */
+const marked = finalCta.headline.match(/^(.*?)\*(.+?)\*(.*)$/);
+const glowIndex = marked ? 0 : -1;
+const headlineBefore = marked ? marked[1] : finalCta.headline;
+const highlight = marked ? marked[2] : '';
+const headlineAfter = marked ? marked[3] : '';
+---
+
+<footer class="footer" id="contact">
+  <div class="footer-main">
+    <a class="footer-logo" href="/" aria-label={`${business.name} — home`}>
+      {/* Light variant — the footer is cream now, not --bg-inverse. */}
+      <img src={business.logo} alt="" width="140" height="140" />
+    </a>
+
+    {showCta && (
+      <div class="footer-cta">
+        <h2>
+          {glowIndex >= 0 ? (
+            <>
+              <span class="footer-cta-lead">{headlineBefore}</span>
+              <span class="footer-cta-word">{highlight}</span>
+              {headlineAfter}
+            </>
+          ) : (
+            finalCta.headline
+          )}
+        </h2>
+        <p class="footer-cta-body">{finalCta.body}</p>
+        <Cta class="footer-cta-button" href={business.bookingAnchor} label={finalCta.cta.label} />
+      </div>
+    )}
+
+    <div class="footer-social">
+      <a href={business.socials.instagram} target="_blank" rel="noopener" aria-label={`${business.name} on Instagram`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+
+      <a href={business.socials.facebook} target="_blank" rel="noopener" aria-label={`${business.name} on Facebook`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M14.5 21v-8h2.7l.4-3.3h-3.1V7.6c0-.96.27-1.6 1.66-1.6h1.77V3c-.3-.04-1.35-.13-2.56-.13-2.53 0-4.27 1.54-4.27 4.37v2.44H8.4v3.3h2.7V21" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copyright">
+      <span class="footer-nowrap">
+        © {year} {business.name}. All rights reserved.
+      </span>
+      <span class="footer-credit-group">
+        <Separator />
+        <a class="footer-credit" href="https://thecbcreative.com/" target="_blank" rel="noopener">
+          Site by The CB Creative
+        </a>
+      </span>
+    </p>
+
+    <p class="footer-nap">
+      <a href={business.phoneHref}>{business.phone}</a>
+      <Separator />
+      <a href={business.mapsUrl} target="_blank" rel="noopener">
+        {business.address.street}, {business.address.locality}, {business.address.region}
+      </a>
+    </p>
+
+    <nav class="footer-links" aria-label="Footer">
+      {footerLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>

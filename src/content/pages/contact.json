@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../.astro/collections/contactPage.schema.json",
+  "meta": {
+    "title": "Contact — Cascade Aesthetics",
+    "description": "Address, hours, and phone and email details for Cascade Aesthetics, plus the best way to get a quick reply.",
+    "ogImage": "/images/landscape-forest-mist.webp"
+  },
+  "banner": {
+    "image": {
+      "src": "/images/landscape-forest-mist.webp",
+      "alt": "Evergreen forest ridges layered in low morning fog"
+    },
+    "title": "Contact",
+    "lede": "Call, text, or email with questions or for help finding us. Whatever works for you works for us."
+  },
+  "content": {
+    "eyebrow": "Get in touch",
+    "headline": "We'd love to hear from you.",
+    "locationLabel": "Our Location",
+    "hoursLabel": "Our Hours",
+    "hoursLines": [
+      "By Appointment Only",
+      "Book online",
+      "or",
+      "Call/Text to Book"
+    ],
+    "optOutLabel": "Opt-Out",
+    "optOutBody": "To opt out of Cascade Aesthetics related messages, please contact us directly.",
+    "getInTouchLabel": "Get In Touch",
+    "followLabel": "Follow Us"
+  },
+  "cta": {
+    "headline": "Ready to book",
+    "body": "Online booking is open around the clock, so pick a time that suits you.",
+    "ctaLabel": "Book appointment",
+    "ctaHref": "#book-now"
+  }
+}

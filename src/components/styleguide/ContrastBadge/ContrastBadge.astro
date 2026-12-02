@@ -1,0 +1,19 @@
+---
+/* A measured contrast ratio and the WCAG AA level it earns. The level is spelled out, not color alone. */
+
+import { formatRatio, wcagLevel, type WcagLevel } from '../../../lib/design/contrast';
+import './ContrastBadge.css';
+
+export interface Props {
+  ratio: number;
+  labels: Record<WcagLevel, string>;
+}
+
+const { ratio, labels } = Astro.props;
+const level = wcagLevel(ratio);
+---
+
+<span class:list={['contrast-badge', `contrast-badge--${level.toLowerCase()}`]}>
+  <span class="contrast-badge-ratio">{formatRatio(ratio)}</span>
+  <span class="contrast-badge-level">{labels[level]}</span>
+</span>

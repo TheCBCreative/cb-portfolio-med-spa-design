@@ -1,0 +1,150 @@
+/* Tile: shared themed card surface. */
+
+.tile {
+  --tile-ink: var(--text);
+  /* Sub-labels match the main ink: the muted tones measured under 4.5:1 on textures and photos. */
+  --tile-ink-soft: var(--tile-ink);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  color: var(--tile-ink);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lifted);
+}
+
+.tile.texture-layer::after,
+.tile--photo::after {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.tile.texture-layer:hover::after,
+.tile.texture-layer:focus-visible::after,
+.tile--photo:hover::after,
+.tile--photo:focus-visible::after {
+  transform: scale(1.05);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--focus-ring-strong);
+  outline-offset: 3px;
+}
+
+/* Photo tiles: the picture is the background. */
+.tile--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--tile-photo) center / cover;
+}
+
+/* Dark looks and photos: cream text. A deep pine base sits under a texture or photo, so the
+   cream label still reads if the image is slow to load (or fails). Solid fills keep their own color. */
+.tile--dark {
+  --tile-ink: var(--text-inverse);
+  --tile-ink-soft: var(--tile-ink);
+}
+
+.tile--dark.texture-layer,
+.tile--photo {
+  background-color: var(--bg-inverse);
+}
+
+.tile--veil::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tile-veil);
+}
+
+.tile--photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--scrim) 66%, transparent);
+}
+
+/* Shared text roles. */
+.tile-label {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 2.8vw, 2.75rem); /* 40 → 44 */
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+
+.tile-sub {
+  font-size: var(--type-body-lg);
+  letter-spacing: var(--tracking-cta);
+  color: var(--tile-ink-soft);
+}
+
+/* Optional extras for denser tiles (treatment tiles). */
+.tile-eyebrow {
+  font-size: var(--type-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tile-ink-soft);
+}
+
+.tile-body {
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-snug);
+}
+
+.tile-cue {
+  font-size: var(--type-body-sm);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Phones read tiles at arm's length: sub-labels and the cue step up a size. */
+@media (max-width: 639px) {
+  .tile-sub {
+    font-size: var(--type-lede);
+  }
+
+  .tile-cue {
+    font-size: var(--type-body-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile.texture-layer::after,
+  .tile--photo::after {
+    transition: none;
+  }
+
+  .tile:hover,
+  .tile:focus-visible {
+    transform: none;
+  }
+
+  .tile.texture-layer:hover::after,
+  .tile.texture-layer:focus-visible::after,
+  .tile--photo:hover::after,
+  .tile--photo:focus-visible::after {
+    transform: none;
+  }
+}

@@ -1,0 +1,53 @@
+---
+/* Spacing, radius and shadow tokens as compact visual rows. */
+
+import StyleguideGroup from '../StyleguideGroup/StyleguideGroup.astro';
+import { designSystem, sizeRange, tokensStartingWith } from '../../../lib/design/design-tokens';
+import './ShapeTokens.css';
+
+export interface Props {
+  headings: { spacing: string; radius: string; shadow: string };
+}
+
+const { headings } = Astro.props;
+const spacing = tokensStartingWith(designSystem, '--space-');
+const radii = tokensStartingWith(designSystem, '--radius');
+const shadows = tokensStartingWith(designSystem, '--shadow-');
+---
+
+<div class="shape-tokens">
+  <StyleguideGroup heading={headings.spacing}>
+    <ul class="shape-tokens-spacing">
+      {spacing.map((t) => (
+        <li class="shape-tokens-space">
+          <code class="shape-tokens-name">{t.name}</code>
+          <span class="shape-tokens-meta">{sizeRange(t.value)}</span>
+          <span class="shape-tokens-bar" style={`width: var(${t.name})`} aria-hidden="true" />
+        </li>
+      ))}
+    </ul>
+  </StyleguideGroup>
+
+  <StyleguideGroup heading={headings.radius}>
+    <ul class="shape-tokens-grid">
+      {radii.map((t) => (
+        <li class="shape-tokens-cell">
+          <span class="shape-tokens-radius" style={`border-radius: var(${t.name})`} aria-hidden="true" />
+          <code class="shape-tokens-name">{t.name}</code>
+          <span class="shape-tokens-meta">{sizeRange(t.value)}</span>
+        </li>
+      ))}
+    </ul>
+  </StyleguideGroup>
+
+  <StyleguideGroup heading={headings.shadow}>
+    <ul class="shape-tokens-grid shape-tokens-grid--wide">
+      {shadows.map((t) => (
+        <li class="shape-tokens-cell">
+          <span class="shape-tokens-shadow" style={`box-shadow: var(${t.name})`} aria-hidden="true" />
+          <code class="shape-tokens-name">{t.name}</code>
+        </li>
+      ))}
+    </ul>
+  </StyleguideGroup>
+</div>

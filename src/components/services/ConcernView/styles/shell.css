@@ -1,0 +1,280 @@
+/* ConcernView: a concern opens as a modal over the services page, in place. */
+
+.concern-view {
+  display: none;
+}
+
+.service-page:not(.concern-view-ready) .concern-view:target,
+.service-page:not(.concern-view-ready) .concern-view:has(.concern-view-panel:target),
+.concern-view.is-active {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay); /* under the site header, over the page */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  animation: concern-view-fade var(--duration-base) var(--ease-out) both;
+}
+/* Backdrop: the page's crackled marble, softly blurred and dimmed a touch, so it reads as cream behind any theme. */
+.concern-view.is-active::before,
+.service-page:not(.concern-view-ready) .concern-view:target::before {
+  content: '';
+  position: fixed;
+  inset: calc(-1 * var(--space-lg)); /* reaches past the edges so the blur has no soft rim */
+  z-index: -1;
+  background:
+    linear-gradient(color-mix(in srgb, var(--text) 14%, transparent), color-mix(in srgb, var(--text) 14%, transparent)),
+    url('/images/textures/crackled-marble-page-mobile.webp') center / cover no-repeat;
+  filter: blur(16px);
+}
+
+@media (min-width: 768px) {
+  .concern-view.is-active::before,
+  .service-page:not(.concern-view-ready) .concern-view:target::before {
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--text) 14%, transparent),
+        color-mix(in srgb, var(--text) 14%, transparent)
+      ),
+      url('/images/textures/crackled-marble-page-desktop.webp');
+  }
+}
+
+html:has(.concern-view.is-active),
+html:has(.service-page:not(.concern-view-ready) .concern-view:target) {
+  overflow: hidden;
+}
+
+.concern-view.is-active .concern-view-card,
+.service-page:not(.concern-view-ready) .concern-view:target .concern-view-card {
+  animation: concern-view-rise var(--duration-base) var(--ease-out) both;
+}
+
+/* A treatment panel opening: its contents ease in. */
+.concern-view-panel:not([hidden]) .concern-view-panel-inner {
+  animation: concern-view-panel-in var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes concern-view-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--travel));
+  }
+}
+
+@keyframes concern-view-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes concern-view-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--travel));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concern-view.is-active,
+  .service-page:not(.concern-view-ready) .concern-view:target,
+  .concern-view.is-active .concern-view-card,
+  .service-page:not(.concern-view-ready) .concern-view:target .concern-view-card {
+    animation: none;
+  }
+}
+
+.concern-view-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + var(--space-md)) clamp(0px, 2vw, var(--space-lg)) var(--space-2xl);
+  overflow: hidden;
+}
+
+.concern-view-card {
+  --concern-view-pad: clamp(var(--gutter), 4vw, var(--space-2xl));
+  position: relative;
+  max-width: 1296px; /* just over --max-w: the card, not its content, sets this edge */
+  margin: 0 auto;
+  padding: 0 var(--concern-view-pad) var(--space-xl);
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow-lifted);
+}
+
+.concern-view-hero {
+  position: relative;
+  margin-inline: calc(var(--concern-view-pad) * -1);
+  padding: 0 var(--concern-view-pad) var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.concern-view-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 92%);
+  mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 92%);
+}
+
+.concern-view-banner.texture-layer::after {
+  z-index: 0;
+}
+
+/* A cream wash calms the texture so the headline and intro read without a shadow. */
+.concern-view-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+}
+
+.concern-view-top,
+.concern-view-head,
+.concern-view-tabs,
+.concern-view-group {
+  position: relative;
+  z-index: 1;
+}
+
+.concern-view-top {
+  padding-right: calc(var(--tap-size) + var(--space-xs)); /* clears the close button */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-top: var(--space-md);
+}
+
+.concern-view-x {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 2;
+}
+
+.concern-view-back {
+  font-size: var(--type-body);
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+}
+
+.concern-view-back:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.concern-view-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-body-xs);
+  /* Sits on the textured band, where the muted tone fell under 4.5:1. */
+  color: var(--text);
+}
+
+.concern-view-crumbs li + li::before {
+  content: '›';
+  margin-right: var(--space-2xs);
+}
+
+.concern-view-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.concern-view-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.concern-view-head {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md) 0 var(--space-xl);
+}
+/* Desktop: trim the vertical space so the first row of treatments sits in view on a laptop screen. */
+@media (min-width: 1024px) {
+  .concern-view-page {
+    padding-top: calc(var(--nav-h-condensed) + var(--space-xs));
+  }
+  .concern-view-top {
+    padding-top: var(--space-sm);
+  }
+  .concern-view-head {
+    padding-bottom: var(--space-md);
+  }
+  .concern-view-lede {
+    max-width: 80ch;
+  }
+}
+
+/* Desktop: headline and its button on the left; the lede on the right. */
+@media (min-width: 1024px) {
+  .concern-view-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: var(--space-xl);
+    row-gap: var(--space-md);
+    padding-top: var(--space-md);
+  }
+  .concern-view-head-text {
+    display: contents;
+  }
+  .concern-view-title {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  .concern-view-lede {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: 52ch;
+    padding-top: var(--space-xs);
+  }
+  .concern-view-head-cta {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+
+.concern-view-title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--type-display-md);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  outline: none;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .concern-view-title {
+    font-size: var(--type-display-lg);
+  }
+}
+
+.concern-view-title-accent {
+  color: var(--accent-strong);
+}
+
+.concern-view-lede {
+  max-width: 60ch;
+  margin: 0;
+  font-size: var(--type-lede);
+  line-height: 1.65;
+  color: var(--text);
+}

@@ -1,0 +1,136 @@
+---
+/* The rendered body of a blog post. */
+import { getEntry } from 'astro:content';
+import type { Post } from '../../../lib/content/posts';
+import { formatPostDate, postPath, tagLabel } from '../../../lib/content/posts';
+import { getReadingTime } from '../../../lib/text/reading-time';
+import { requireEntry } from '../../../lib/content/content-collections';
+import BreadcrumbsBand from '../../ui/BreadcrumbsBand/BreadcrumbsBand.astro';
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import PhotoPlaceholder from '../../ui/PhotoPlaceholder/PhotoPlaceholder.astro';
+import Separator from '../../ui/Separator/Separator.astro';
+import BlogPostCard from '../BlogPostCard/BlogPostCard.astro';
+import './PostArticle.css';
+
+interface ArticleView {
+  headline: string;
+  subheadline?: string;
+  body: string;
+  authorName: string;
+  tags: string[];
+  featuredImage?: { url: string; alt: string };
+  date: Date;
+}
+
+export interface Props {
+  post: ArticleView;
+  /* Resolved service entries. */
+  relatedServices?: Array<{ id: string; data: { name: string } }>;
+  related?: Post[];
+  prev?: Post | null;
+  next?: Post | null;
+}
+
+const { post, relatedServices = [], related = [], prev = null, next = null } = Astro.props;
+
+const blog = requireEntry(await getEntry('blogPage', 'blog'), 'blogPage', 'blog').data;
+const copy = blog.post;
+const readingTime = getReadingTime(post.body);
+const primaryTag = post.tags[0];
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: blog.banner.title, href: '/blog/' }, { label: post.headline }];
+---
+
+<article class="post-article">
+  <header class="post-article-header">
+    <BreadcrumbsBand items={crumbs} />
+
+    <div class="post-article-header-copy reveal">
+      {primaryTag && <p class="eyebrow-ridge eyebrow-ridge--title">{tagLabel(primaryTag)}</p>}
+      <h1>{post.headline}</h1>
+      {post.subheadline && <p class="post-article-subheadline">{post.subheadline}</p>}
+
+      <p class="post-article-meta">
+        <time datetime={post.date.toISOString()}>{formatPostDate(post.date)}</time>
+        <Separator />
+        {readingTime} {blog.card.minRead}
+        <Separator />
+        {post.authorName}
+      </p>
+    </div>
+  </header>
+
+  <div class="post-article-media">
+    {post.featuredImage ? (
+      <ResponsiveImage
+        src={post.featuredImage.url}
+        sizes="min(100vw, 1160px)"
+        alt={post.featuredImage.alt}
+        class="post-article-hero"
+        loading="eager"
+      />
+    ) : (
+      <PhotoPlaceholder subject={`${post.headline} — featured photo`} ratio="2:1" />
+    )}
+  </div>
+
+  <div class="post-article-main">
+    <div class="post-article-columns">
+      {/* Post bodies are trusted HTML written in src/lib/content/post-store.ts. */}
+      <div class="post-article-body" set:html={post.body} />
+
+      {relatedServices.length > 0 && (
+        <aside class="post-article-related-services">
+          <h2>{copy.relatedServicesHeading}</h2>
+          <ul>
+            {relatedServices.map((s) => (
+              <li>
+                <a href={`/services/${s.id}/`}>{s.data.name}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+
+    {related.length > 0 && (
+      <section class="post-article-related-posts" aria-labelledby="keep-reading-heading">
+        <div class="reveal">
+          <p class="eyebrow-ridge">{copy.relatedEyebrow}</p>
+          <h2 id="keep-reading-heading">{copy.relatedHeadline}</h2>
+        </div>
+        <ul class="post-article-related-posts-grid reveal-row">
+          {related.map((p) => (
+            <BlogPostCard post={p} variant="mini" headingLevel="h3" />
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {(prev || next) && (
+      <nav class="post-article-nav reveal" aria-label={copy.navLabel}>
+        <div class="post-article-nav-divider" aria-hidden="true" />
+        <div class="post-article-nav-links">
+          {prev ? (
+            <a class="post-article-nav-link" href={postPath(prev)} rel="prev">
+              <span class="post-article-nav-label">
+                <span aria-hidden="true">←</span> {copy.previousPost}
+              </span>
+              <span class="post-article-nav-title">{prev.headline}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a class="post-article-nav-link post-article-nav-link-next" href={postPath(next)} rel="next">
+              <span class="post-article-nav-label">
+                {copy.nextPost} <span aria-hidden="true">→</span>
+              </span>
+              <span class="post-article-nav-title">{next.headline}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )}
+  </div>
+</article>

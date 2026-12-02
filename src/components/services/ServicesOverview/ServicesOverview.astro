@@ -1,0 +1,113 @@
+---
+/* Services overview: title, service tabs, treatment search, concern tiles. */
+import Cta from '../../ui/Cta/Cta.astro';
+import './ServicesOverview.css';
+import PageHeader from '../../sections/PageHeader/PageHeader.astro';
+import Tile from '../../ui/Tile/Tile.astro';
+import Separator from '../../ui/Separator/Separator.astro';
+import SharedConcernModal from '../SharedConcernModal/SharedConcernModal.astro';
+import ServiceSearch from '../ServiceSearch/ServiceSearch.astro';
+import type { ConcernTile, SearchEntry, ServiceTab } from '../../../lib/services/service-index';
+
+export interface Props {
+  lede: string;
+  help: { body: string; ctaLabel: string; ctaHref: string };
+  tabsLabel: string;
+  allLabel: string;
+  tabs: ServiceTab[];
+  search: {
+    placeholder: string;
+    hint: string;
+    noMatches: string;
+    noMatchesCtaLabel: string;
+    noMatchesCtaHref: string;
+  };
+  concernsEyebrow: string;
+  tiles: ConcernTile[];
+  index: SearchEntry[];
+  /* Concerns that more than one page treats; each opens as a dialog from its tile or search result. */
+  sharedConcernModals: Array<Parameters<typeof SharedConcernModal>[0]>;
+}
+
+const { lede, help, tabsLabel, allLabel, tabs, search, concernsEyebrow, tiles, index, sharedConcernModals } =
+  Astro.props;
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services' }];
+---
+
+<section class="services-overview has-marble" data-services-overview>
+  <PageHeader title="Services" {lede} {crumbs}>
+    <div class="services-overview-help">
+      <p class="services-overview-help-body">{help.body}</p>
+      <Cta class="services-overview-help-cta" href={help.ctaHref} label={help.ctaLabel} />
+    </div>
+  </PageHeader>
+
+  <div class="services-overview-sticky" data-services-overview-sticky>
+    <nav class="services-overview-tabs" aria-label={tabsLabel} data-services-overview-tabs>
+      <p class="services-overview-label">{tabsLabel}</p>
+      <div class="services-overview-tab-row ink-tabs" data-services-overview-tab-row>
+        <button type="button" class="services-overview-tab" aria-pressed="true" data-services-overview-filter="all">
+          {allLabel}
+        </button>
+        {tabs.map((tab) => (
+          <button
+            type="button"
+            class="services-overview-tab"
+            aria-pressed="false"
+            data-services-overview-filter={tab.slug}
+          >
+            {tab.name}
+          </button>
+        ))}
+      </div>
+    </nav>
+
+    <div class="services-overview-intro" data-services-overview-intro hidden>
+      {tabs.map((tab) => (
+        <p class="services-overview-intro-text" data-services-overview-blurb={tab.slug} hidden>
+          {tab.blurb}
+        </p>
+      ))}
+      <a class="services-overview-tab-go sweep-btn" href="/services" data-services-overview-go data-label=""></a>
+    </div>
+
+    <ServiceSearch class="services-overview-search" search={search} index={index} />
+  </div>
+
+  <p class="eyebrow-ridge services-overview-eyebrow">{concernsEyebrow}</p>
+
+  <ul class="services-overview-tiles" data-services-overview-tiles>
+    {tiles.map((tile) => (
+      <li class="services-overview-tile-item" data-services-overview-group={tile.group} hidden={tile.group !== 'all'}>
+        <Tile
+          class="services-overview-tile"
+          data-services-overview-tile
+          theme={tile.theme}
+          photo={tile.image?.src}
+          href={tile.href}
+          data-shared-concern={tile.sharedConcern}
+        >
+          <span class="tile-label">{tile.label}</span>
+          <span class="tile-sub">
+            {tile.serviceNames
+              ? tile.serviceNames.map((name, i) => (
+                  <>
+                    {i > 0 && <Separator spoken=" and " />}
+                    {name}
+                  </>
+                ))
+              : tile.serviceName}
+          </span>
+        </Tile>
+      </li>
+    ))}
+  </ul>
+</section>
+
+{sharedConcernModals.map((sharedConcern) => (
+  <SharedConcernModal {...sharedConcern} />
+))}
+
+<script>
+  import './ServicesOverview.ts';
+</script>

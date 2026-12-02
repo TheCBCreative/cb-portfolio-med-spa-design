@@ -1,0 +1,272 @@
+/* SharedConcernModal: choose-a-page dialog. */
+
+.shared-concern-modal {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--vh-dynamic, 100dvh);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.shared-concern-modal[open] {
+  animation: shared-concern-modal-rise var(--duration-base) var(--ease-out) both;
+}
+
+/* Phones use the book-turn from SharedConcernModal.ts instead of the rise. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .shared-concern-modal[open] {
+    animation: none;
+  }
+}
+
+/* No page scroll behind an open shared-concern modal; the gutter stays reserved so the page does not shift. */
+html:has(dialog.shared-concern-modal[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.shared-concern-modal::backdrop {
+  background: color-mix(in srgb, var(--scrim) 50%, transparent);
+}
+
+/* The marble sits on the panel (.texture-layer), behind its content. */
+.shared-concern-modal-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-md) calc(var(--space-xl) + var(--safe-bottom, 0px));
+  padding-top: calc(var(--space-md) + var(--safe-top, 0px));
+}
+
+.shared-concern-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.shared-concern-modal-title {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--type-display-sm);
+  text-wrap: balance;
+}
+
+.shared-concern-modal-body {
+  margin: 0;
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+.shared-concern-modal-routes {
+  display: grid;
+  gap: var(--space-lg);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card: image on top, text below. */
+.tile.shared-concern-modal-card {
+  height: 100%;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.shared-concern-modal-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.shared-concern-modal-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shared-concern-modal-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+
+.shared-concern-modal-card-title {
+  font-family: var(--serif);
+  font-size: var(--type-display-xs);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-title);
+}
+
+.shared-concern-modal-card-link {
+  margin-top: auto; /* pins the link to the card's bottom so both cards line up */
+  padding-top: var(--space-xs);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.shared-concern-modal-consult {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-sm);
+}
+
+@keyframes shared-concern-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--travel));
+  }
+}
+
+@media (min-width: 768px) {
+  .shared-concern-modal {
+    margin: auto;
+    width: min(920px, calc(100% - var(--space-lg))); /* a roomy dialog that keeps a margin on tablets */
+    height: fit-content; /* a modal dialog is fixed to the viewport, so auto would stretch it to max-height past the panel */
+    max-height: min(92dvh, 860px); /* scrolls inside beyond this */
+    border-radius: var(--radius-tile);
+    box-shadow: var(--shadow-lifted);
+  }
+
+  .shared-concern-modal-panel {
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-xl);
+  }
+
+  /* Two tiles side by side. The photo keeps a real aspect ratio (not a thin strip set by
+     the viewport), and both tiles plus the consult button fit a laptop screen. */
+  .shared-concern-modal-routes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .shared-concern-modal-media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .shared-concern-modal-media img {
+    object-position: center 35%;
+  }
+
+  .shared-concern-modal-card-body {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .shared-concern-modal-consult {
+    margin-top: 0;
+  }
+}
+
+/* Short laptop screens: trim vertical padding so the dialog still fits without scrolling. */
+/* Laptop heights: a smaller title and tighter rows, so the consult button never needs a scroll. */
+@media (min-width: 768px) and (max-height: 920px) {
+  .shared-concern-modal-title {
+    font-size: var(--type-display-xs);
+  }
+
+  .shared-concern-modal-card-body {
+    padding-block: var(--space-sm);
+  }
+
+  .shared-concern-modal-media {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 800px) {
+  .shared-concern-modal-panel {
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+
+  .shared-concern-modal-routes {
+    gap: var(--space-sm);
+    margin-top: 0;
+  }
+
+  .shared-concern-modal-title {
+    margin-top: 0;
+  }
+
+  .shared-concern-modal-card-body {
+    gap: var(--space-3xs);
+  }
+
+  .shared-concern-modal-media {
+    aspect-ratio: 3 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shared-concern-modal[open] {
+    animation: none;
+  }
+}
+
+/* Scroll cue (same look as the concern view's): pinned to the dialog's bottom edge,
+   hidden once the bottom is in view. */
+.shared-concern-modal-hint {
+  position: sticky;
+  bottom: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.shared-concern-modal-hint::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--scroll-hint-h);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 90%, transparent));
+}
+
+.shared-concern-modal-hint svg {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--space-sm) + var(--safe-bottom, 0px));
+  margin-inline: auto;
+  color: var(--text);
+  /* A slow scroll-cue loop with its own beat, off the token scale. */
+  animation: shared-concern-modal-nudge 1.8s ease-in-out infinite;
+}
+
+.shared-concern-modal-hint.is-end {
+  opacity: 0;
+}
+
+@keyframes shared-concern-modal-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shared-concern-modal-hint svg {
+    animation: none;
+  }
+}

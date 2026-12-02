@@ -1,0 +1,178 @@
+/* AboutFounder: the founder beside her arch portrait, then a second team member mirrored below. */
+
+.about-founder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: center;
+  gap: var(--space-2xl);
+  padding: var(--space-2xl) var(--pad-x);
+  background: transparent;
+}
+
+.about-founder-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 740px; /* the bio's measure beside the portrait */
+}
+
+/* Tablet up: the column's gap also falls between eyebrow and name, so trim it to the eyebrow gap.
+   (Phones put the portrait between them.) */
+@media (min-width: 768px) {
+  .about-founder-eyebrow {
+    margin-bottom: calc(var(--eyebrow-gap) - var(--space-md));
+  }
+}
+
+.about-founder-headline {
+  font-size: var(--type-display-md);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+.about-founder-body {
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.about-founder-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  /* Extra room above so it still reads as its own moment. */
+  margin-top: var(--space-sm);
+  align-self: stretch;
+  max-width: none;
+  text-align: center;
+}
+
+.about-founder-quote blockquote {
+  margin: 0;
+}
+
+.about-founder-quote-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--type-quote);
+  line-height: var(--leading-snug);
+  color: var(--accent);
+}
+
+.about-founder-quote-attr {
+  align-self: center;
+  text-align: center;
+  font-size: var(--type-body-xs);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.about-founder-media {
+  align-self: stretch;
+  display: flex;
+  /* The arch from the homepage's "why us" photo. */
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+
+.about-founder-media img {
+  width: 100%;
+  height: 100%;
+  /* A portrait that matches the bio's height without towering over it. */
+  max-height: 30rem;
+  min-height: 420px;
+  object-fit: cover;
+}
+
+/* Second person: the same two-column section, mirrored, with the photo on the left. */
+/* The owner section follows the page intro closely, so it doesn't need the full section gap above it. */
+.about-founder:not(.about-founder-flip) {
+  padding-top: var(--space-xl);
+}
+
+.about-founder-flip {
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  padding-top: 0;
+}
+
+.about-founder-flip .about-founder-text {
+  max-width: 740px; /* as above */
+}
+
+.about-founder-colleague-photo {
+  object-position: center 20%;
+}
+
+.about-founder-colleague-bio p {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .about-founder {
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-lg);
+    padding: var(--space-2xl) var(--pad-x);
+  }
+
+  .about-founder-flip {
+    grid-template-columns: 2fr 3fr;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-founder {
+    grid-template-columns: 1fr;
+    padding: var(--space-2xl) var(--gutter);
+    row-gap: var(--space-md);
+  }
+
+  .about-founder-text {
+    display: contents;
+  }
+
+  .about-founder-text > * {
+    order: 3;
+  }
+
+  .about-founder-text > .about-founder-eyebrow {
+    order: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Eyebrow and name center under the portrait; the bio stays left-aligned to read. */
+  .about-founder-headline {
+    text-align: center;
+  }
+
+  /* Portrait, so the arch reads as an arch rather than a pill. */
+  .about-founder-media {
+    order: 2;
+    aspect-ratio: 4 / 5;
+    width: min(100%, 24rem); /* phone portrait, capped so it stays an arch */
+    justify-self: center;
+  }
+
+  .about-founder-body {
+    font-size: var(--type-body);
+    line-height: 1.5;
+  }
+
+  .about-founder-quote {
+    align-items: center;
+    text-align: center;
+    align-self: center;
+  }
+
+  .about-founder-quote-attr {
+    align-self: center;
+    text-align: center;
+  }
+
+  .about-founder-media img {
+    min-height: 0;
+    object-position: center 20%;
+  }
+}

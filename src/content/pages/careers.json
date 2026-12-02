@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../.astro/collections/careersPage.schema.json",
+  "meta": {
+    "title": "Careers — Cascade Aesthetics",
+    "description": "Working at Cascade Aesthetics: no open roles at the moment, but we welcome introductions from skilled people.",
+    "ogImage": "/images/people-team.webp"
+  },
+  "banner": {
+    "image": {
+      "src": "/images/landscape-forest-mist.webp",
+      "alt": "Evergreen forest ridges layered in low morning fog"
+    },
+    "title": "Careers",
+    "lede": "Grow your career with a small, caring team."
+  },
+  "content": {
+    "headline": "No openings today — but we're always glad to say hello.",
+    "body": "Good providers and front-desk pros are hard to find, so we like to know who's out there. If you care about thoughtful, safe aesthetic care and a calm client experience, send your resume our way. We'll hold onto it and get in touch when a position fits.",
+    "ctaLabel": "Email your resume"
+  }
+}

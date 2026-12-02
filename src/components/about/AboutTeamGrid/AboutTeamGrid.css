@@ -1,0 +1,436 @@
+/* AboutTeamGrid: team photo panels with a hover/focus bio, or a tap-to-open bio below desktop. */
+
+.about-team-grid {
+  /* Pine deepened toward charcoal (cream text 10:1+ on it). */
+  --team-bio-bg: color-mix(in srgb, var(--pine) 45%, var(--charcoal));
+
+  position: relative;
+}
+
+.about-team-grid-strip {
+  display: grid;
+  grid-template-columns: repeat(var(--panels, 4), 1fr);
+  gap: var(--space-sm);
+}
+
+.about-team-grid-panel {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+}
+
+/* Keeps the focus ring inside the rounded panel (outranks the sitewide [tabindex]:focus-visible offset). */
+.about-team-grid-panel:focus-visible {
+  outline-offset: -4px;
+}
+
+.about-team-grid-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The always-visible name/role, sitting on a bottom scrim. */
+/* Quiet "DETAILS +" label under the role: small, spaced capitals, light weight, so the name and title lead. */
+.about-team-grid-more {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--type-label);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-inverse);
+  opacity: 0.75;
+}
+
+.about-team-grid-more-plus {
+  display: inline-block;
+  margin-left: 0.35em;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.about-team-grid-more-plus::before {
+  content: '+';
+}
+
+.about-team-grid-panel:hover .about-team-grid-more-plus,
+.about-team-grid-panel:focus-visible .about-team-grid-more-plus {
+  transform: rotate(90deg);
+}
+
+.about-team-grid-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  /* No fixed or minimum height — the box hugs its own content instead. */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Kept snug so the caption suits the shorter, wider tablet panels. */
+  padding: var(--space-sm) var(--space-sm) var(--space-xs);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--hero-scrim) 15%, transparent) 0%,
+    color-mix(in srgb, var(--hero-scrim) 65%, transparent) 55%,
+    color-mix(in srgb, var(--hero-scrim) 94%, transparent) 100%
+  );
+  transition: opacity var(--duration-quick) var(--ease-out);
+}
+
+.about-team-grid-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--serif);
+  font-size: var(--type-name-lg);
+  color: var(--text-inverse);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 65%, transparent);
+}
+
+.about-team-grid-role {
+  margin-top: var(--space-2xs);
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-inverse-soft);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 65%, transparent);
+}
+
+/* Hover/focus reveal (desktop primary, mobile keyboard-fallback) */
+.about-team-grid-hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  text-align: left;
+  /* A gradient up from the foot, so the portrait stays visible above the bio. */
+  background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--hero-scrim) 92%, transparent) 78%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-quick) var(--ease-out);
+}
+
+.about-team-grid-hover-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--serif);
+  font-size: var(--type-display-xs);
+  color: var(--text-inverse);
+}
+
+.about-team-grid-hover-role {
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-inverse-soft);
+}
+
+.about-team-grid-hover-bio {
+  font-size: var(--type-body-xs);
+  line-height: 1.6;
+  color: var(--text-muted-inverse);
+}
+
+.about-team-grid-hover-bio p {
+  margin: 0;
+}
+
+.about-team-grid-panel:focus-visible .about-team-grid-hover,
+.about-team-grid-panel:focus-visible .about-team-grid-caption {
+  outline: none;
+}
+
+.about-team-grid-panel.is-open .about-team-grid-hover {
+  opacity: 1;
+  visibility: visible;
+}
+
+.about-team-grid-panel.is-open .about-team-grid-caption {
+  opacity: 0;
+}
+
+@media (min-width: 1024px) {
+  .about-team-grid-strip {
+    display: flex;
+    container-type: inline-size;
+  }
+
+  .about-team-grid-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: auto;
+    height: clamp(28rem, 36vw, 36rem); /* the panel row's own height, scaled with the screen */
+    transition:
+      flex-grow var(--duration-slow) var(--ease-in-out),
+      opacity var(--duration-entrance) var(--ease-out),
+      transform var(--duration-entrance) var(--ease-out);
+  }
+
+  .about-team-grid-panel.is-hovered,
+  .about-team-grid-panel:focus-visible {
+    flex-grow: 2;
+  }
+
+  .about-team-grid-hover > * {
+    width: calc(50cqw - var(--space-sm) - 2 * var(--space-md));
+    max-width: none;
+  }
+
+  .about-team-grid-hover {
+    transition:
+      opacity var(--duration-quick) var(--ease-in-out),
+      visibility 0s linear var(--duration-quick);
+  }
+
+  .about-team-grid-panel.is-hovered .about-team-grid-hover,
+  .about-team-grid-panel:focus-visible .about-team-grid-hover {
+    transition:
+      opacity var(--duration-slow) var(--ease-in-out) calc(var(--duration-slow) / 2),
+      visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-team-grid-panel,
+    .about-team-grid-hover {
+      transition: none;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .about-team-grid-panel.is-hovered .about-team-grid-hover,
+  .about-team-grid-panel:focus-visible .about-team-grid-hover {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .about-team-grid-panel.is-hovered .about-team-grid-caption,
+  .about-team-grid-panel:focus-visible .about-team-grid-caption {
+    opacity: 0;
+  }
+}
+
+/* Full-grid bio overlay (2-column tier, click/tap only) */
+.about-team-grid-overlay {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .about-team-grid-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* An odd count leaves the last panel alone in its row, so it spans both columns. */
+  .about-team-grid-panel:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 9 / 4;
+  }
+
+  /* Tablets and small desktops have room for the whole team in one row (still
+     tap-to-open, as below); two across is kept for phones. */
+  @media (min-width: 768px) {
+    .about-team-grid-strip {
+      grid-template-columns: repeat(var(--panels, 3), 1fr);
+    }
+
+    /* .about-team-grid-strip prefix: outranks the 9/8 panel ratio set further down this block. */
+    .about-team-grid-strip .about-team-grid-panel,
+    .about-team-grid-strip .about-team-grid-panel:last-child:nth-child(odd) {
+      grid-column: auto;
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  .about-team-grid-panel {
+    aspect-ratio: 9 / 8;
+  }
+
+  /* The click/tap-to-open overlay (see the script — click-only at this tier, no hover
+     trigger). It shares the strip's grid cell, so an open bio stretches the section to
+     fit its text instead of scrolling inside the row. */
+  .about-team-grid {
+    display: grid;
+  }
+
+  .about-team-grid-strip,
+  .about-team-grid-overlay {
+    grid-area: 1 / 1;
+  }
+
+  .about-team-grid-overlay {
+    display: none;
+    flex-direction: column;
+    position: relative;
+    z-index: 5;
+    background: color-mix(in srgb, var(--team-bio-bg) 97%, transparent);
+    padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+  }
+
+  .about-team-grid-overlay.is-open {
+    display: flex;
+    animation: about-team-grid-overlay-in var(--duration-quick) var(--ease-out);
+  }
+
+  @keyframes about-team-grid-overlay-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Same two-bar button as .header-toggle (layout/Header): 1.5px lines, cream on dark. */
+  .about-team-grid-overlay-close {
+    position: sticky;
+    top: 0;
+    align-self: flex-end;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--icon-bar-gap);
+    width: var(--tap-size);
+    height: var(--tap-size);
+    margin: 0 calc(var(--space-2xs) * -1) 0 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .about-team-grid-overlay-close span {
+    display: block;
+    height: 1.5px;
+    width: var(--icon-bar-w);
+    margin-inline: auto;
+    background: var(--text-inverse);
+  }
+
+  .about-team-grid-overlay-close span:first-child {
+    transform: translateY(calc((var(--icon-bar-gap) + 1.5px) / 2)) rotate(45deg);
+  }
+
+  .about-team-grid-overlay-close span:last-child {
+    transform: translateY(calc((var(--icon-bar-gap) + 1.5px) / -2)) rotate(-45deg);
+  }
+
+  .about-team-grid-overlay-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+    text-align: center;
+    padding-bottom: var(--space-lg);
+  }
+
+  .about-team-grid-overlay-name {
+    font-family: var(--serif);
+    font-size: 1.5rem; /* 24 */
+    color: var(--text-inverse);
+  }
+
+  .about-team-grid-overlay-role {
+    font-size: var(--type-body-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-inverse-soft);
+  }
+
+  .about-team-grid-overlay-rule {
+    width: 24px; /* short rule under the name */
+    height: 1px;
+    margin: var(--space-2xs) 0;
+    background: var(--text-muted-inverse);
+  }
+
+  .about-team-grid-overlay-bio {
+    max-width: 52ch; /* tablet: wide, short block so the open bio stays close to the row's height */
+    font-size: var(--type-body-lg);
+    line-height: 1.7;
+    color: var(--text-muted-inverse);
+  }
+
+  .about-team-grid-overlay-bio p {
+    margin: 0 0 var(--space-sm);
+  }
+
+  .about-team-grid-overlay-bio p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  /* True phone widths — one column's worth of space even inside the 2-column grid. */
+  .about-team-grid-strip {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phones: the bio opens as a full-screen sheet above the nav (page scroll is locked
+     while it's open; see the script). */
+  .about-team-grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--team-bio-bg);
+    padding: max(var(--space-md), var(--safe-top, 0px)) var(--gutter) max(var(--space-lg), var(--safe-bottom, 0px));
+  }
+
+  .about-team-grid-overlay-content {
+    padding-bottom: 0;
+  }
+
+  .about-team-grid-overlay-bio {
+    max-width: 34ch;
+    line-height: 1.6;
+  }
+
+  .about-team-grid-panel,
+  .about-team-grid-panel:last-child:nth-child(odd) {
+    aspect-ratio: 4 / 5;
+    grid-column: auto;
+  }
+
+  .about-team-grid-caption {
+    /* No floor here either, same reasoning as the desktop rule. */
+    padding: var(--space-sm) var(--space-sm) var(--space-2xs);
+  }
+
+  .about-team-grid-name {
+    font-size: var(--type-card-title);
+  }
+
+  .about-team-grid-role {
+    font-size: var(--type-body);
+    letter-spacing: 0.04em;
+    /* On phones the role is translucent cream rather than stone. */
+    color: color-mix(in srgb, var(--text-inverse) 75%, transparent);
+  }
+
+  .about-team-grid-hover {
+    gap: var(--space-2xs);
+  }
+
+  .about-team-grid-hover-name {
+    font-size: var(--type-lede);
+  }
+
+  .about-team-grid-hover-role {
+    font-size: var(--type-label);
+    letter-spacing: 0.04em;
+  }
+
+  .about-team-grid-hover-bio {
+    font-size: var(--type-body-xs);
+  }
+}

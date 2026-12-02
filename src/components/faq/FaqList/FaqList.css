@@ -1,0 +1,223 @@
+/* FaqList: a sticky category sidebar beside the question accordion. */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding: var(--space-lg) var(--pad-x) var(--space-3xl);
+  background: transparent;
+}
+
+.faq-list-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-list-header h2 {
+  font-family: var(--serif);
+  font-size: var(--type-display-md);
+  color: var(--text);
+}
+
+.faq-list-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xl);
+}
+
+/* Sidebar */
+.faq-list-nav {
+  position: sticky;
+  top: calc(var(--nav-h-condensed) + var(--space-2xl)); /* under the solid header */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 220px; /* sidebar column: fits the longest category name */
+  flex-shrink: 0;
+}
+
+.faq-list-nav-label {
+  font-size: var(--type-body-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.faq-list-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  list-style: none;
+}
+
+.faq-list-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--type-body);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--duration-quick) var(--ease-in-out);
+}
+
+.faq-list-nav-link:hover {
+  color: var(--text);
+}
+
+.faq-list-nav-link.is-active {
+  color: var(--text);
+}
+
+.faq-list-nav-bar {
+  /* A short marker bar beside the active category. */
+  width: 3px;
+  height: 14px;
+  border-radius: var(--radius-sharp);
+  background: var(--border);
+  transition: background var(--duration-quick) var(--ease-in-out);
+}
+
+.faq-list-nav-link.is-active .faq-list-nav-bar {
+  background: var(--accent);
+}
+
+/* Category / item list */
+.faq-list-categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  width: 100%;
+  max-width: 876px; /* answers' measure beside the sidebar */
+}
+
+.faq-list-category {
+  scroll-margin-top: calc(var(--nav-h-condensed) + var(--space-lg));
+}
+
+.faq-list-category-label {
+  margin-bottom: var(--space-sm);
+  font-size: var(--type-body-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.faq-list-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-list-item {
+  border-top: 1px solid var(--border);
+  /* Keeps an opened question clear of the fixed nav (lib/answer-into-view). */
+  scroll-margin-top: calc(var(--nav-h-condensed) + var(--space-lg));
+}
+
+.faq-list-item summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-list-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list-item summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Question + mark, the always-visible clickable row inside <summary>. */
+.faq-list-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.faq-list-item-name {
+  font-size: var(--type-lede);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Quick answer — also inside <summary>, so it stays visible whether the item is open or closed. */
+.faq-list-item-quick {
+  font-size: var(--type-body-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.faq-list-item-mark {
+  position: relative;
+  flex-shrink: 0;
+  /* The plus/minus glyph, drawn with two 1.5px lines. */
+  width: 14px;
+  height: 14px;
+}
+
+.faq-list-item-mark::before,
+.faq-list-item-mark::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1.5px;
+  background: var(--accent);
+  transition: transform var(--duration-quick) var(--ease-out);
+}
+
+.faq-list-item-mark::after {
+  transform: rotate(90deg);
+}
+
+.faq-list-item[open] .faq-list-item-mark::after {
+  transform: rotate(0deg);
+}
+
+.faq-list-item-body {
+  padding-bottom: var(--space-md);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-list-item-mark::before,
+  .faq-list-item-mark::after {
+    transition: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .faq-list-nav {
+    width: 180px; /* narrower sidebar on tablets */
+  }
+
+  .faq-list-categories {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .faq-list {
+    gap: var(--space-xl);
+    padding: var(--space-2xl) var(--gutter);
+  }
+
+  /* No room for a sticky 220px column at this width. */
+  .faq-list-nav {
+    display: none;
+  }
+
+  .faq-list-body {
+    display: block;
+  }
+}

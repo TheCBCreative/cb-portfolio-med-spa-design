@@ -1,0 +1,79 @@
+/* Tabs: serif text links on a hairline, the active one underlined in pine. */
+.concern-view-tabs {
+  display: none;
+}
+
+.concern-view-ready .concern-view-tabs {
+  display: flex;
+  gap: var(--space-lg);
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-warm) 30%, transparent);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Fade whichever edge has more tabs past it (lib/tab-fade.ts). */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-l, 0px),
+    black calc(100% - var(--fade-r, 0px)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-l, 0px),
+    black calc(100% - var(--fade-r, 0px)),
+    transparent
+  );
+}
+
+@media (min-width: 1024px) {
+  .concern-view-ready .concern-view-tabs {
+    gap: var(--space-xl);
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+}
+
+.concern-view-tab {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  min-height: var(--tap-size);
+  margin-bottom: -1px;
+  padding: 0 0 var(--space-xs);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--serif);
+  font-size: var(--type-title-sm);
+  line-height: 1.2;
+  cursor: pointer;
+  letter-spacing: var(--tracking-title);
+}
+
+.concern-view-tab:hover {
+  color: var(--text);
+}
+
+.concern-view-tab[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.concern-view-tab-count {
+  font-family: var(--sans);
+  font-size: var(--type-label);
+  opacity: 0.7;
+}
+
+.concern-view-tab:focus-visible,
+.concern-view-back:focus-visible,
+.concern-view-panel-close:focus-visible {
+  outline: 3px solid var(--focus-ring-strong);
+  outline-offset: 2px;
+}

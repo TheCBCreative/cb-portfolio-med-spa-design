@@ -1,0 +1,45 @@
+---
+/* FAQ page. */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import FaqList from '../components/faq/FaqList/FaqList.astro';
+import { requireEntry } from '../lib/content/content-collections';
+import { medicalBusinessSchema, breadcrumbSchema, faqPageSchema, graph } from '../lib/content/seo';
+
+const faq = requireEntry(await getEntry('faqPage', 'faq'), 'faqPage', 'faq').data;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
+
+const qas = faq.categories.flatMap((category) =>
+  category.items.map((item) => ({ question: item.question, answer: item.detailedAnswer })),
+);
+
+const schema = graph(
+  medicalBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'FAQ', path: '/faq' },
+  ]),
+  faqPageSchema(qas),
+);
+---
+
+<BaseLayout
+  title={faq.meta.title}
+  description={faq.meta.description}
+  ogImage={faq.meta.ogImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PageHeader title={faq.banner.title} lede={faq.banner.lede} {crumbs} />
+
+  <FaqList
+    eyebrow={faq.content.eyebrow}
+    headline={faq.content.headline}
+    categories={faq.categories}
+    jumpTo={faq.content.jumpTo}
+  />
+</BaseLayout>

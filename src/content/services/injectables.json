@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../.astro/collections/services.schema.json",
+  "name": "Injectables",
+  "solid": "stone-solid",
+  "texture": "stone-plaster",
+  "title": "Injectables",
+  "order": 1,
+  "description": "Wrinkle relaxers, dermal fillers, and collagen-stimulating injectables to smooth lines and bring back lost volume while you still look like yourself.",
+  "hero": {
+    "lede": "Careful, measured injections planned around your face. Our injectors take a conservative approach, so you leave looking rested and like yourself, not like you had work done.",
+    "image": {
+      "src": "/images/treatment-face-assessment.webp",
+      "alt": "A provider in gloves gently examining a client’s cheek as she rests with her eyes closed"
+    }
+  },
+  "philosophy": {
+    "headline": "Naturally You, Just Refreshed.",
+    "body": [
+      "We use injectables to support the face you already have, not reshape it. Wrinkle relaxers, dermal fillers, biostimulators, and PRP/PRF ease lines, replace volume lost with age, and bring features back into balance so you look well-rested.",
+      "No two plans look the same. Your first visit is a conversation about how your face moves, what bothers you, and how much upkeep you want, and the plan we suggest grows out of that."
+    ],
+    "image": {
+      "src": "/images/treatment-injection.webp",
+      "alt": "A provider marking a client’s cheekbone with a white cosmetic pencil before treatment"
+    }
+  },
+  "faq": {
+    "category": "injectables"
+  },
+  "landing": {
+    "teaser": "Wrinkle relaxer, filler & biostimulators",
+    "description": "Wrinkle relaxers, fillers, and biostimulators, used with a light hand so results stay subtle.",
+    "rows": [
+      {
+        "label": "Wrinkle relaxers",
+        "section": "I"
+      },
+      {
+        "label": "Dermal filler",
+        "section": "II"
+      },
+      {
+        "label": "Collagen-stimulating injectables",
+        "section": "III"
+      },
+      {
+        "label": "Lip filler & lip flip",
+        "section": "I"
+      }
+    ],
+    "image": {
+      "src": "/images/treatment-injection.webp",
+      "alt": "A provider marking a client’s cheekbone with a white cosmetic pencil before treatment"
+    }
+  },
+  "concerns": [
+    {
+      "slug": "wrinkle-relaxers",
+      "layout": "side-list",
+      "headline": "Wrinkles & Fine Lines, Forehead to Neck",
+      "description": "Lines from smiling, squinting, and frowning build up over the years, from the forehead and between the brows to the eyes, mouth, chin, jaw, and neck. We carry several wrinkle relaxers. All are FDA-approved for the frown lines between the brows, and other areas are treated off-label. They vary mainly in how fast they kick in and how long they hold. Look through the choices below and we'll talk through which suits you at your consultation. About three weeks after treatment, come back for a no-charge check-in and any small touch-ups.",
+      "treatments": [
+        {
+          "name": "Wrinkle Relaxer",
+          "searchTerms": ["botox", "neurotoxin", "tox"],
+          "tagline": "Soften lines, keep your expression",
+          "description": "Placeholder description. Small injections that quiet the muscles causing frown lines, forehead creases, and crow's feet.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "15–30 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Long-Lasting Wrinkle Relaxer",
+          "searchTerms": ["botox", "neurotoxin", "tox"],
+          "tagline": "Fewer visits a year",
+          "description": "Placeholder description. A longer-lasting option for the same lines, for people who want less frequent appointments.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "15–30 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Lip Flip",
+          "tagline": "A subtle lift, no filler",
+          "description": "Placeholder description. A few units of wrinkle relaxer let the upper lip roll gently outward for a fuller look.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "15 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-injection.webp",
+        "alt": "A provider marking a client’s cheekbone with a white cosmetic pencil before treatment"
+      }
+    },
+    {
+      "slug": "lips",
+      "layout": "side-list",
+      "headline": "Lip Shape, Volume & Definition",
+      "description": "Whether you want a touch more fullness, a crisper outline, or just a lip flip, we keep lip work soft and in proportion. Come in and we'll sketch out options with you.",
+      "treatments": [
+        {
+          "name": "Lip Filler",
+          "tagline": "Shape and soft volume",
+          "description": "Placeholder description. Hyaluronic filler that adds balanced volume and definition, always tailored to your features.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "1–2 days of swelling"
+            }
+          ]
+        },
+        {
+          "name": "Lip Flip",
+          "tagline": "A subtle lift, no filler",
+          "description": "Placeholder description. A few units of wrinkle relaxer let the upper lip roll gently outward for a fuller look.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "15 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Filler Dissolving",
+          "tagline": "A clean slate",
+          "description": "Placeholder description. An enzyme treatment that breaks down unwanted or migrated filler.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/people-client-glow.webp",
+        "alt": "A woman with her eyes closed and a calm expression in soft side light"
+      }
+    },
+    {
+      "slug": "volume-loss",
+      "layout": "top-list",
+      "headline": "Volume Loss, Hollows & Facial Balance",
+      "description": "With age, the face loses fullness under the eyes, in the cheeks, and along the jaw, deepening smile lines and pulling the mouth down. Hyaluronic acid filler, PRP, and biostimulators can each help, and we'll decide together where and how much.",
+      "treatments": [
+        {
+          "name": "Cheek Filler",
+          "tagline": "Restore lift and contour",
+          "description": "Placeholder description. Filler placed along the cheekbones to restore volume lost with age.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Jawline & Chin Filler",
+          "tagline": "Definition from the side",
+          "description": "Placeholder description. Filler that sharpens the jawline and balances the chin profile.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45–60 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Biostimulator",
+          "tagline": "Gradual, natural-looking volume",
+          "description": "Placeholder description. An injectable that encourages your own collagen to rebuild volume over several months.",
+          "facts": [
+            {
+              "label": "Series",
+              "value": "2–3 sessions"
+            }
+          ]
+        },
+        {
+          "name": "Filler Dissolving",
+          "tagline": "A clean slate",
+          "description": "Placeholder description. An enzyme treatment that breaks down unwanted or migrated filler.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-face-assessment.webp",
+        "alt": "A provider in gloves gently examining a client’s cheek as she rests with her eyes closed"
+      }
+    },
+    {
+      "slug": "other-wrinkle-relaxer-uses",
+      "layout": "top-list",
+      "headline": "Jaw Tension, Migraines, Sweating & More",
+      "description": "The same injections used for lines can also help with a clenched jaw, tension headaches, heavy sweating, and in some cases redness or raised scars. A few of these are off-label, meaning the FDA hasn't approved them for that specific use, so we'll go over the details with you first.",
+      "treatments": [
+        {
+          "name": "Jaw Clenching Relief",
+          "tagline": "Ease tension, soften the jaw",
+          "description": "Placeholder description. Wrinkle relaxer placed in the jaw muscles to ease clenching and slim the lower face.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "15 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Excess Sweating Treatment",
+          "tagline": "Stay dry for months",
+          "description": "Placeholder description. Injections that reduce underarm sweating for several months at a time.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Tension Headache Treatment",
+          "tagline": "Fewer tension days",
+          "description": "Placeholder description. Wrinkle relaxer placed along common tension points, after a consultation with a provider.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/people-client-glow.webp",
+        "alt": "A woman with her eyes closed and a calm expression in soft side light"
+      }
+    }
+  ]
+}

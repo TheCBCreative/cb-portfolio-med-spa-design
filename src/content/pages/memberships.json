@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../.astro/collections/membershipsPage.schema.json",
+  "meta": {
+    "title": "Memberships — Cascade Aesthetics",
+    "description": "Monthly Evergreen and Foundations plans at Cascade Aesthetics include a treatment each month plus member pricing.",
+    "ogImage": "/images/product-facial-flat-lay.webp"
+  },
+  "banner": {
+    "image": {
+      "src": "/images/landscape-forest-mist.webp",
+      "alt": "Evergreen forest ridges layered in low morning fog"
+    },
+    "title": "Memberships",
+    "lede": "A monthly plan makes regular skin care simple and saves you money along the way. Pick the one that suits your routine, or send a gift card."
+  },
+  "content": {
+    "eyebrow": "Our plans",
+    "headline": "Two plans, evergreen results.",
+    "faqLabel": "Still deciding? Find more answers in the FAQ →",
+    "faqHref": "/faq"
+  },
+  "tiers": [
+    {
+      "style": "dark",
+      "name": "Evergreen",
+      "price": "$199",
+      "period": "/ month",
+      "commitmentNote": "Three-month minimum",
+      "servicesLabel": "Choice of 1 service per month",
+      "services": [
+        "Moisture-boost facial",
+        "Quick facial with dermaplaning",
+        "Signature facial with LED",
+        "One small-area laser hair removal session"
+      ],
+      "benefitsLabel": "Additional benefits",
+      "benefits": [
+        "Member pricing on retail",
+        "Member pricing on services",
+        "Savings on wrinkle relaxers",
+        "Savings on filler and collagen boosters",
+        "Members-only events"
+      ],
+      "ctaLabel": "Join Evergreen"
+    },
+    {
+      "style": "light",
+      "name": "Foundations",
+      "price": "$129",
+      "period": "/ month",
+      "commitmentNote": "Three-month minimum",
+      "servicesLabel": "Choice of 1 service per month",
+      "services": [
+        "Signature facial",
+        "Dermaplaning facial",
+        "Light chemical peel",
+        "Quick facial"
+      ],
+      "benefitsLabel": "Additional benefits",
+      "benefits": [
+        "Member pricing on retail",
+        "Member pricing on services",
+        "Savings on wrinkle relaxers",
+        "Savings on filler and collagen boosters"
+      ],
+      "ctaLabel": "Join Foundations"
+    }
+  ],
+  "giftCards": {
+    "eyebrow": "Gift Cards",
+    "headline": "Give a little forest calm.",
+    "body": "You can buy an e-gift card online in a few clicks. If you'd like a printed card to give in person, we have those at the studio too; just give us a call first, since we're appointment-only.",
+    "ctaLabel": "Buy a gift card",
+    "ctaHref": "#book-now"
+  },
+  "cta": {
+    "headline": "Ready to join?",
+    "body": "Pick a plan above and enroll online in minutes. If you'd like to talk it over first, we're happy to help.",
+    "ctaLabel": "Contact us",
+    "ctaHref": "/contact"
+  }
+}

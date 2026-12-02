@@ -1,0 +1,164 @@
+/* Animations. Timing comes from the motion tokens in design-system.css. */
+
+/* Scroll reveal: .reveal blocks, .reveal-row children (public/scripts/reveal.js) and
+   .rv tiles (lib/tile-reveal.ts) all rise and fade the same way. */
+.reveal,
+.reveal-row > *,
+.rv {
+  opacity: 0;
+  transform: translateY(var(--travel));
+  transition:
+    opacity var(--duration-entrance) var(--ease-out),
+    transform var(--duration-entrance) var(--ease-out);
+}
+.reveal.is-in-view,
+.reveal-row > .is-in-view,
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Side-by-side rows slide in from the left; stacked on phones they rise like the rest. */
+@media (min-width: 768px) {
+  .reveal-row > * {
+    transform: translateX(calc(var(--travel) * -1));
+  }
+}
+
+/* reveal.js staggers items that arrive together with an inline transition-delay,
+   then marks them settled so hover transitions are not delayed.
+   !important: must beat the inline delay and any component's own transition-delay. */
+.reveal-row > .is-settled {
+  transition-delay: 0s !important;
+}
+
+/* Page entrance: banners and the content in view on load settle in, in reading order.
+   .load-fade rises and fades; .load-fade-in only fades. .load-fade-2/-3 are the next
+   steps. Half a step of lead lets the first item be seen moving, not just landing.
+   Content below that uses .reveal follows on (reveal.js). */
+@keyframes load-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--travel));
+  }
+}
+
+@keyframes load-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.load-fade,
+.load-fade-in {
+  animation-duration: var(--duration-banner);
+  animation-timing-function: var(--ease-out);
+  animation-delay: calc((var(--enter-step, 0) + 0.5) * var(--stagger-banner));
+  animation-fill-mode: both;
+}
+.load-fade {
+  animation-name: load-fade-up;
+}
+.load-fade-in {
+  animation-name: load-fade-in;
+}
+.load-fade-2 {
+  --enter-step: 1;
+}
+.load-fade-3 {
+  --enter-step: 2;
+}
+
+/* Sweep button */
+.sweep-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: center;
+  /* Every CTA gets the same soft lift. */
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 22%, transparent);
+}
+
+.sweep-btn::after {
+  content: attr(data-label);
+  content: attr(data-label) / '';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sweep-fill);
+  color: var(--sweep-text);
+  clip-path: inset(0 100% 0 0);
+  /* A slow sweep rather than a snap: the fill crosses the whole button. */
+  transition: clip-path var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.sweep-btn:hover::after,
+.sweep-btn:focus-visible::after,
+.sweep-btn:active::after {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Static capture mode (?static=1) */
+.static-capture,
+.static-capture * {
+  scroll-behavior: auto !important;
+}
+
+.static-capture *,
+.static-capture *::before,
+.static-capture *::after {
+  transition: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+
+.static-capture .reveal,
+.static-capture .reveal-row > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Dev-only chrome that isn't part of the design. */
+.static-capture astro-dev-toolbar {
+  display: none !important;
+}
+
+/* Fixed nav would repeat down a stitched capture; pin it to the top instead. */
+.static-capture .header {
+  position: absolute !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Page-to-page (ClientRouter view transitions) */
+::view-transition-old(root) {
+  animation: var(--duration-base) var(--ease-out) both vt-out;
+}
+::view-transition-new(root) {
+  animation: var(--duration-slow) var(--ease-out) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,47 @@
+/* A white fill lifts the pill off cream backgrounds. */
+.review-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--scrim) 25%, transparent);
+}
+
+.review-badge-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Round mark that fits the badge's one line of text. */
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+}
+
+.review-badge-score {
+  font-weight: 600;
+  font-size: var(--type-body-lg);
+  color: var(--text);
+}
+
+.review-badge-divider {
+  width: 1px;
+  height: 20px; /* the height of the text beside it */
+  background: var(--border);
+}
+
+.review-badge-count {
+  font-size: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+@media (max-width: 639px) {
+  .review-badge-pill {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: var(--radius);
+  }
+}

@@ -1,0 +1,26 @@
+---
+/* One top-level style guide section: eyebrow, h2 and intro, then its groups. */
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import './StyleguideSection.css';
+
+export interface Props {
+  id: string;
+  eyebrow: string;
+  headline: string;
+  intro: string;
+}
+
+const { id, eyebrow, headline, intro } = Astro.props;
+---
+
+<section class="styleguide-section" id={id} aria-labelledby={`${id}-heading`}>
+  <div class="styleguide-section-head">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2 class="styleguide-section-title" id={`${id}-heading`}>
+      {headline}
+    </h2>
+    <p class="styleguide-section-intro">{intro}</p>
+  </div>
+  <slot />
+</section>

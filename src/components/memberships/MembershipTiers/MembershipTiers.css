@@ -1,0 +1,315 @@
+/* MembershipTiers: the two tier cards side by side, or one at a time behind tabs on phones. */
+
+.membership-tiers {
+  --membership-tiers-w: 464px; /* one tier card: its rule, rows and the phone tabs share it */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding: var(--space-lg) 0 var(--space-xs);
+  background: transparent;
+  text-align: center;
+}
+
+.membership-tiers-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.membership-tiers-eyebrow {
+  justify-content: center;
+}
+
+.membership-tiers-header h2 {
+  font-family: var(--serif);
+  font-size: var(--type-display-md);
+  color: var(--text);
+}
+
+.membership-tiers-tabs {
+  display: none;
+}
+
+/* The cards sit side by side inside the page gutters. */
+.membership-tiers-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: calc(var(--max-w) + var(--pad-x) * 2);
+  padding-inline: var(--pad-x);
+  gap: var(--space-md);
+}
+
+.membership-tiers-card {
+  position: relative;
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Kept compact so the cards don't read too tall and heavy at tablet widths. */
+  gap: var(--space-sm);
+  overflow: hidden;
+  padding: var(--space-lg);
+  text-align: left;
+  border-radius: var(--radius-photo);
+  box-shadow: var(--shadow-lifted);
+}
+
+/* Left card: pine satin, lightly deepened so cream type holds up. */
+.membership-tiers-card-dark {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--near-black) 12%, transparent),
+      color-mix(in srgb, var(--near-black) 12%, transparent)
+    ),
+    var(--bg-inverse) url('/images/textures/pine-satin-mobile.webp') center / cover no-repeat;
+}
+
+@media (min-width: 768px) {
+  .membership-tiers-card-dark {
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--near-black) 12%, transparent),
+        color-mix(in srgb, var(--near-black) 12%, transparent)
+      ),
+      url('/images/textures/pine-satin-desktop.webp');
+  }
+}
+
+/* Essentials: cream with a hairline edge and pine accents. */
+.membership-tiers-card-light {
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.membership-tiers-name {
+  position: relative;
+  font-family: var(--serif);
+  font-size: var(--type-card-title);
+  line-height: 1;
+}
+
+.membership-tiers-card-dark .membership-tiers-name {
+  color: var(--text-inverse);
+}
+
+.membership-tiers-card-light .membership-tiers-name {
+  color: var(--text);
+}
+
+.membership-tiers-price {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3xs);
+}
+
+.membership-tiers-price-amount {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 2rem + 1.4vw, 3.25rem); /* 40 → 52 */
+  line-height: 1;
+}
+
+.membership-tiers-card-dark .membership-tiers-price-amount {
+  color: var(--text-inverse);
+}
+
+.membership-tiers-card-light .membership-tiers-price-amount {
+  color: var(--accent);
+}
+
+.membership-tiers-price-period {
+  font-size: var(--type-body);
+}
+
+.membership-tiers-card-dark .membership-tiers-price-period {
+  color: var(--text-inverse);
+}
+
+.membership-tiers-card-light .membership-tiers-price-period {
+  color: var(--text-muted);
+}
+
+.membership-tiers-commitment {
+  position: relative;
+  font-size: var(--type-body-sm);
+}
+
+.membership-tiers-card-dark .membership-tiers-commitment {
+  color: var(--text-inverse);
+}
+
+.membership-tiers-card-light .membership-tiers-commitment {
+  color: var(--text-muted);
+}
+
+.membership-tiers-rule {
+  position: relative;
+  width: 100%;
+  max-width: var(--membership-tiers-w);
+  height: 1px;
+}
+
+.membership-tiers-card-dark .membership-tiers-rule {
+  background: color-mix(in srgb, var(--text-inverse) 40%, transparent);
+}
+
+.membership-tiers-card-light .membership-tiers-rule {
+  background: var(--border);
+}
+
+.membership-tiers-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  width: 100%;
+  max-width: var(--membership-tiers-w);
+}
+
+.membership-tiers-list-label {
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.membership-tiers-card-dark .membership-tiers-list-label {
+  color: var(--text-inverse);
+}
+
+.membership-tiers-card-light .membership-tiers-list-label {
+  color: var(--accent);
+}
+
+.membership-tiers-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  list-style: none;
+}
+
+.membership-tiers-list li {
+  position: relative;
+  padding-left: var(--space-sm);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+
+.membership-tiers-list li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+}
+
+.membership-tiers-card-dark .membership-tiers-list li {
+  color: var(--text-inverse);
+}
+
+.membership-tiers-card-dark .membership-tiers-list li::before {
+  color: var(--text-inverse);
+}
+
+.membership-tiers-card-light .membership-tiers-list li {
+  color: var(--text-muted);
+}
+
+.membership-tiers-card-light .membership-tiers-list li::before {
+  color: var(--accent);
+}
+
+.membership-tiers-card .membership-tiers-cta {
+  position: relative;
+  margin-top: auto;
+}
+
+.membership-tiers-faq {
+  font-weight: 600;
+  font-size: var(--type-body-lg);
+  color: var(--accent);
+  transition: color var(--duration-quick) var(--ease-in-out);
+}
+
+.membership-tiers-faq:hover {
+  color: var(--accent-strong);
+}
+
+@media (max-width: 767px) {
+  .membership-tiers {
+    gap: var(--space-lg);
+    padding: var(--space-lg) var(--gutter) var(--space-xs);
+  }
+
+  .membership-tiers-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    width: 100%;
+    max-width: var(--membership-tiers-w);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-warm) 30%, transparent);
+  }
+
+  .membership-tiers-tab {
+    flex: none;
+    min-height: var(--tap-size);
+    margin-bottom: -1px;
+    padding: 0 0 var(--space-xs);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--text-muted);
+    font-family: var(--serif);
+    font-size: var(--type-title-sm);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-title);
+    cursor: pointer;
+    transition:
+      color var(--duration-quick) var(--ease-in-out),
+      border-color var(--duration-quick) var(--ease-in-out);
+  }
+
+  .membership-tiers-tab:hover,
+  .membership-tiers-tab[aria-selected='true'] {
+    color: var(--text);
+  }
+
+  /* Row prefix: ties the shared .ink-tabs rule that clears this border, and wins by coming later. */
+  .membership-tiers-tabs .membership-tiers-tab[aria-selected='true'] {
+    border-bottom-color: var(--accent);
+  }
+
+  .membership-tiers-tab:focus-visible {
+    outline: 3px solid var(--focus-ring-strong);
+    outline-offset: 2px;
+  }
+
+  .membership-tiers-row {
+    width: 100%;
+    max-width: var(--membership-tiers-w);
+    padding-inline: 0;
+  }
+
+  .membership-tiers-card {
+    display: none;
+    box-shadow:
+      0 24px 32px color-mix(in srgb, var(--near-black) 14%, transparent),
+      0 8px 16px color-mix(in srgb, var(--near-black) 16%, transparent);
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    border-radius: var(--radius-photo);
+  }
+
+  .membership-tiers-card.is-active {
+    display: flex;
+  }
+
+  .membership-tiers-name {
+    font-size: var(--type-card-title);
+  }
+
+  .membership-tiers-faq {
+    padding: 0 var(--gutter);
+    font-size: var(--type-body);
+    text-align: center;
+  }
+}

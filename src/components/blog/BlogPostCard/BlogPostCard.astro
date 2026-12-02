@@ -1,0 +1,87 @@
+---
+import { getEntry } from 'astro:content';
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import PhotoPlaceholder from '../../ui/PhotoPlaceholder/PhotoPlaceholder.astro';
+import Separator from '../../ui/Separator/Separator.astro';
+import type { Post } from '../../../lib/content/posts';
+import { formatPostDate, postDate, postPath, tagLabel, getReadingTime } from '../../../lib/content/posts';
+import { requireEntry } from '../../../lib/content/content-collections';
+import './BlogPostCard.css';
+
+export interface Props {
+  post: Post;
+  variant?: 'grid' | 'featured' | 'mini';
+
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { post, variant = 'grid', headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+
+const href = postPath(post);
+const primaryTag = post.tags[0];
+const date = formatPostDate(postDate(post));
+const copy = requireEntry(await getEntry('blogPage', 'blog'), 'blogPage', 'blog').data.card;
+const readingTime = `${getReadingTime(post.body)} ${copy.minRead}`;
+const showExcerpt = variant !== 'mini';
+/* The featured card is the wide one at the top of the blog; the others are narrow cards. */
+const SIZES = variant === 'featured' ? '(min-width: 1024px) 700px, 100vw' : '(min-width: 1024px) 390px, 100vw';
+---
+
+{variant === 'featured' ? (
+  <li class="blog-post-card blog-post-card-featured">
+    <a class="blog-post-card-link" href={href}>
+      <div class="blog-post-card-media">
+        {post.featuredImage ? (
+          <ResponsiveImage src={post.featuredImage.url} sizes={SIZES} alt="" />
+        ) : (
+          <PhotoPlaceholder subject={`${post.headline} — featured photo`} fill decorative />
+        )}
+
+        <div class="blog-post-card-fade" aria-hidden="true" />
+      </div>
+
+      <div class="blog-post-card-body">
+        {primaryTag && <p class="blog-post-card-tag">{tagLabel(primaryTag)}</p>}
+        <Heading class="blog-post-card-title">{post.headline}</Heading>
+        {post.excerpt && <p class="blog-post-card-excerpt">{post.excerpt}</p>}
+        <p class="blog-post-card-meta">
+          {date}
+          <Separator />
+          {readingTime}
+        </p>
+        <span class="blog-post-card-more">
+          {copy.readMore} <span aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
+  </li>
+) : (
+  <li class:list={['blog-post-card', `blog-post-card-${variant}`]}>
+    <a class="blog-post-card-link" href={href}>
+      <div class="blog-post-card-media">
+        {post.featuredImage ? (
+          <ResponsiveImage src={post.featuredImage.url} sizes={SIZES} alt="" />
+        ) : (
+          <PhotoPlaceholder subject={`${post.headline} — featured photo`} fill decorative />
+        )}
+      </div>
+
+      <div class="blog-post-card-body">
+        {primaryTag && <p class="blog-post-card-tag">{tagLabel(primaryTag)}</p>}
+        <Heading class="blog-post-card-title">{post.headline}</Heading>
+        {showExcerpt && post.excerpt && <p class="blog-post-card-excerpt">{post.excerpt}</p>}
+        <p class="blog-post-card-meta">
+          {date}
+          <Separator />
+          {readingTime}
+        </p>
+        {showExcerpt && (
+          <span class="blog-post-card-more">
+            {copy.readMore} <span aria-hidden="true">→</span>
+          </span>
+        )}
+      </div>
+    </a>
+  </li>
+)}

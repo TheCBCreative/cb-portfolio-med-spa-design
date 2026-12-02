@@ -1,0 +1,74 @@
+/* BlogIndex: the featured post, the post grid and pagination. */
+
+.blog-index {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--pad-x) var(--space-lg);
+  background: transparent;
+}
+
+.blog-index-featured {
+  list-style: none;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0;
+  padding: 0;
+}
+
+.blog-index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0;
+  padding: 0;
+}
+
+.blog-index-empty {
+  color: var(--text-muted);
+  padding: var(--space-xl) 0;
+}
+
+.blog-index-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  font-size: var(--type-body-sm);
+}
+
+.blog-index-pagination a {
+  color: var(--accent);
+}
+
+.blog-index-pagination a:hover {
+  text-decoration: underline;
+}
+
+.blog-index-pagination-disabled {
+  color: var(--text-subtle);
+}
+
+.blog-index-page-count {
+  color: var(--text-muted);
+}
+
+@media (max-width: 1023px) {
+  .blog-index-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .blog-index {
+    padding: var(--space-md) var(--gutter) var(--space-md);
+    gap: var(--space-lg);
+  }
+
+  .blog-index-grid {
+    grid-template-columns: 1fr;
+  }
+}

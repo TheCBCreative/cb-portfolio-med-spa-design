@@ -1,0 +1,18 @@
+---
+/* Outline CTA button. */
+import './SectionCta.css';
+import type { CtaColors } from '../../../lib/design/background-themes';
+
+export interface Props {
+  label: string;
+  href: string;
+  colors: CtaColors;
+}
+const { label, href, colors } = Astro.props;
+const { borderColor, textColor, fillColor, hoverTextColor, bgColor } = colors;
+const style = `--cta-border: ${borderColor}; --cta-text: ${textColor}; --cta-fill: ${fillColor}; --cta-hover-text: ${hoverTextColor}; --cta-bg: ${bgColor ?? 'transparent'};`;
+---
+
+<a href={href} class="section-cta-cta-btn sweep-btn" style={style} data-label={label}>
+  <span class="cta-label">{label}</span>
+</a>

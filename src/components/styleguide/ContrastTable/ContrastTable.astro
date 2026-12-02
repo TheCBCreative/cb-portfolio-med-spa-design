@@ -1,0 +1,53 @@
+---
+/* Contrast of role pairs, calculated at build time from the hex values the roles resolve to. */
+
+import ContrastBadge from '../ContrastBadge/ContrastBadge.astro';
+import { hexContrast, type WcagLevel } from '../../../lib/design/contrast';
+import { designSystem, resolveColor } from '../../../lib/design/design-tokens';
+import './ContrastTable.css';
+
+export interface Props {
+  pairs: { text: string; bg: string; use: string }[];
+  labels: Record<WcagLevel, string>;
+  headers: { sample: string; text: string; surface: string; use: string; ratio: string };
+}
+
+const { pairs, labels, headers } = Astro.props;
+const rows = pairs.map((p) => ({
+  ...p,
+  ratio: hexContrast(resolveColor(designSystem, p.text), resolveColor(designSystem, p.bg)),
+}));
+---
+
+<table class="contrast-table">
+  <thead>
+    <tr>
+      <th scope="col">{headers.sample}</th>
+      <th scope="col">{headers.text}</th>
+      <th scope="col">{headers.surface}</th>
+      <th scope="col">{headers.use}</th>
+      <th scope="col">{headers.ratio}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr>
+        <td class="contrast-table-sample-cell">
+          <span class="contrast-table-sample" style={`color: var(${r.text}); background-color: var(${r.bg})`}>
+            Aa
+          </span>
+        </td>
+        <td data-label={headers.text}>
+          <code>{r.text}</code>
+        </td>
+        <td data-label={headers.surface}>
+          <code>{r.bg}</code>
+        </td>
+        <td class="contrast-table-use">{r.use}</td>
+        <td>
+          <ContrastBadge ratio={r.ratio} labels={labels} />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

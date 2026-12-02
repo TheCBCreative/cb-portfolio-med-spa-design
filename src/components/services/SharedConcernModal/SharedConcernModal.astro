@@ -1,0 +1,87 @@
+---
+/* Choose-a-page dialog for a concern that more than one service treats. */
+import { getEntry } from 'astro:content';
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import './SharedConcernModal.css';
+import CloseButton from '../../ui/CloseButton/CloseButton.astro';
+import SectionCta from '../../ui/SectionCta/SectionCta.astro';
+import Tile from '../../ui/Tile/Tile.astro';
+import { THEMES, PRIMARY_CTA, textureBackgroundStyle } from '../../../lib/design/background-themes';
+import { requireEntry } from '../../../lib/content/content-collections';
+
+export interface Props {
+  slug: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  routes: Array<{
+    eyebrow: string;
+    title: string;
+    description: string;
+    href: string;
+    image: { src: string; alt: string };
+  }>;
+  consult: { label: string; href: string };
+}
+
+const { slug, eyebrow, title, body, routes, consult } = Astro.props;
+const explore = requireEntry(await getEntry('servicesPageCopy', 'services'), 'servicesPageCopy', 'services').data.labels
+  .sharedConcernExplore;
+const id = `shared-concern-modal-${slug}`;
+const surface = textureBackgroundStyle(THEMES['cream-marble']);
+---
+
+<dialog class="shared-concern-modal" id={id} aria-labelledby={`${id}-title`} data-shared-concern-modal>
+  <div class="shared-concern-modal-panel texture-layer" style={surface}>
+    <div class="shared-concern-modal-head">
+      <p class="eyebrow-ridge shared-concern-modal-eyebrow">{eyebrow}</p>
+      <CloseButton class="shared-concern-modal-close" data-shared-concern-modal-close label="Close" />
+    </div>
+    <h2 class="shared-concern-modal-title" id={`${id}-title`}>
+      {title}
+    </h2>
+    <p class="shared-concern-modal-body">{body}</p>
+
+    <ul class="shared-concern-modal-routes">
+      {routes.map((route) => (
+        <li class="shared-concern-modal-route">
+          <Tile class="shared-concern-modal-card" theme="stone-solid" href={route.href}>
+            <span class="shared-concern-modal-media">
+              <ResponsiveImage src={route.image.src} sizes="(min-width: 768px) 440px, 100vw" alt={route.image.alt} />
+            </span>
+            <span class="shared-concern-modal-card-body">
+              <span class="tile-eyebrow">{route.eyebrow}</span>
+              <span class="shared-concern-modal-card-title">{route.title}</span>
+              <span class="tile-body">{route.description}</span>
+              <span class="shared-concern-modal-card-link">
+                {explore.replace('{name}', route.eyebrow)} <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </Tile>
+        </li>
+      ))}
+    </ul>
+
+    <div class="shared-concern-modal-consult">
+      <SectionCta label={consult.label} href={consult.href} colors={PRIMARY_CTA} />
+    </div>
+  </div>
+
+  {/* Scroll cue: a soft fade with a chevron while there is more below (SharedConcernModal.ts). */}
+  <div class="shared-concern-modal-hint is-end" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+      <path
+        d="m6 9 6 6 6-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  </div>
+</dialog>
+
+<script>
+  import './SharedConcernModal.ts';
+</script>

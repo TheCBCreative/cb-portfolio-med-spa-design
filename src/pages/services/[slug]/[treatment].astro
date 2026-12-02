@@ -1,0 +1,21 @@
+---
+/* /services/<service>/<treatment> for every treatment of every service. */
+import { getCollection } from 'astro:content';
+import ServicePage from '../../../components/services/ServicePage/ServicePage.astro';
+import { treatmentPages } from '../../../lib/services/service-pages';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.flatMap((service) =>
+    treatmentPages(service).map((t) => ({
+      params: { slug: service.id, treatment: t.slug },
+      props: { concern: t.concern.slug },
+    })),
+  );
+}
+
+const { slug, treatment } = Astro.params;
+const { concern } = Astro.props;
+---
+
+<ServicePage slug={slug!} view={{ concern, treatment: treatment! }} />

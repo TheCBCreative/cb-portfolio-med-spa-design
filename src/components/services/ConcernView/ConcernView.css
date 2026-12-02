@@ -1,0 +1,16 @@
+/*
+ * ConcernView styles, split by area. The order matters: later files override earlier ones,
+ * and responsive.css (desktop scaling, the mobile page flip, phones) comes last.
+ *   shell       the modal / full-page frame, header, title and lede
+ *   tabs        group tabs
+ *   tiles       group headings and the tile grid
+ *   panel       an opened treatment panel: facts, levels, FAQ, exits
+ *   scroll-cue  the scroll hint
+ *   responsive  tile scaling, flip hiding, phone layout
+ */
+@import './styles/shell.css';
+@import './styles/tabs.css';
+@import './styles/tiles.css';
+@import './styles/panel.css';
+@import './styles/scroll-cue.css';
+@import './styles/responsive.css';

@@ -1,0 +1,149 @@
+{
+  "$schema": "../../../.astro/collections/faqPage.schema.json",
+  "meta": {
+    "title": "FAQ — Cascade Aesthetics",
+    "description": "Frequently asked questions for Cascade Aesthetics, covering booking, fees, memberships, injectables, skin care, IV drips, and our hours.",
+    "ogImage": "/images/room-treatment-chair.webp"
+  },
+  "banner": {
+    "image": {
+      "src": "/images/landscape-forest-mist.webp",
+      "alt": "Evergreen forest ridges layered in low morning fog"
+    },
+    "title": "FAQ",
+    "lede": "Quick answers on booking, fees, policies, and your first visit, so you can plan with confidence."
+  },
+  "content": {
+    "eyebrow": "Common questions",
+    "headline": "Answers before you book.",
+    "jumpTo": {
+      "label": "Jump to",
+      "navLabel": "Jump to FAQ category"
+    }
+  },
+  "categories": [
+    {
+      "slug": "consultations",
+      "label": "Consultations",
+      "items": [
+        {
+          "question": "Is it possible to just come in for a consult first?",
+          "quickAnswer": "Of course. Consults are available on their own, for a small fee.",
+          "detailedAnswer": "Absolutely. A consult is a good first step if you're still deciding. We'll talk through your goals, explain the options that fit, cover the upsides and possible side effects, and answer anything on your mind. There is a fee for the consultation visit."
+        }
+      ]
+    },
+    {
+      "slug": "payment-policies",
+      "label": "Payment & Policies",
+      "items": [
+        {
+          "question": "Do you offer payment plans?",
+          "quickAnswer": "Yes, financing is available on qualifying purchases.",
+          "detailedAnswer": "We work with a third-party financing provider so you can spread the cost of larger treatments over time. A minimum purchase amount may apply, and the terms you're offered depend on your application. You can apply at checkout and see your options before you commit."
+        },
+        {
+          "question": "Do you offer gift cards?",
+          "quickAnswer": "Yes, both e-gift cards and printed cards.",
+          "detailedAnswer": "We do. E-gift cards can be bought any time through our online booking page. Printed cards are also on hand at the clinic if you'd rather give something in person — just give us a call first so we can have one ready for you."
+        },
+        {
+          "question": "What's your cancellation policy?",
+          "quickAnswer": "Please give advance notice; a fee may apply for late changes.",
+          "detailedAnswer": "If you need to cancel or move your appointment, please let us know as early as you can. Changes made on short notice, and missed appointments, may be subject to a cancellation fee. If you arrive late, we may need to rebook your visit, and the same fee may apply. Your booking confirmation lists the full policy."
+        },
+        {
+          "question": "Is a deposit required to book?",
+          "quickAnswer": "Usually, and it goes toward the cost of your visit.",
+          "detailedAnswer": "For most services we ask for a deposit when you book, and it counts toward your total on the day. Popular times go fast, so booking a little ahead is a good idea."
+        },
+        {
+          "question": "Can I return skincare products?",
+          "quickAnswer": "No — all product sales are final.",
+          "detailedAnswer": "Product purchases can't be returned or exchanged. If something isn't working for your skin, schedule a quick skincare check-in and we'll take a look and suggest what to try instead."
+        }
+      ]
+    },
+    {
+      "slug": "memberships",
+      "label": "Memberships",
+      "items": [
+        {
+          "question": "What does the Evergreen membership include?",
+          "quickAnswer": "$199/month for a monthly treatment and member pricing.",
+          "detailedAnswer": "The Evergreen plan is $199 a month with a minimum term. Each month you can pick one included treatment, such as a facial with an add-on, an LED session, or a laser hair removal visit. Members also get a discount on services and skincare products, reduced pricing on injectables, and invites to member events."
+        },
+        {
+          "question": "What does the Foundations membership include?",
+          "quickAnswer": "$129/month for a monthly treatment and member pricing.",
+          "detailedAnswer": "The Foundations plan is $129 a month with a minimum term. Each month you can pick one included treatment, such as a classic facial, a dermaplaning facial, or a light peel. Members also save on services and skincare products and get reduced pricing on injectables."
+        }
+      ]
+    },
+    {
+      "slug": "injectables",
+      "label": "Injectables",
+      "items": [
+        {
+          "question": "Are wrinkle relaxer injections safe for the face?",
+          "quickAnswer": "Yes, they are widely studied and commonly used.",
+          "detailedAnswer": "Yes. Neuromodulators have been studied for many years, and the small doses used in cosmetic treatment have a strong safety record. Besides smoothing lines on the forehead and around the eyes, they can also help with things like tension headaches, teeth grinding, and heavy sweating."
+        }
+      ]
+    },
+    {
+      "slug": "skin-treatments",
+      "label": "Skin Treatments",
+      "items": [
+        {
+          "question": "How do I get my skin ready for microneedling?",
+          "quickAnswer": "Start a prep routine weeks ahead and pause retinoids beforehand.",
+          "detailedAnswer": "For the best outcome, we suggest using a medical-grade skincare routine for several weeks before your appointment, since well-prepared skin tends to respond better. Stop using retinoids for several days beforehand. If you've recently taken an oral acne medication, talk with us first, as you may need to wait longer before microneedling or other intensive treatments."
+        },
+        {
+          "question": "How does a peel with no peeling work?",
+          "quickAnswer": "A peel that improves skin without noticeable shedding.",
+          "detailedAnswer": "It's a gentler style of chemical peel that brightens and refreshes the skin without the obvious peeling afterward, so you can get on with your day. Many people see a difference after one visit, and results build over a short series of treatments spaced about a week apart."
+        }
+      ]
+    },
+    {
+      "slug": "iv-vitamin-therapy",
+      "label": "IV & Vitamin Therapy",
+      "items": [
+        {
+          "question": "Do IV drips actually work, and are they safe?",
+          "quickAnswer": "Yes. The IV sends nutrients right into your blood, so they work fast.",
+          "detailedAnswer": "Yes. Because an IV goes directly into a vein, fluids and nutrients skip digestion and are available to your body right away. Our medical team screens you before each drip, and whatever your body doesn't use is simply cleared out naturally over the following day or so."
+        },
+        {
+          "question": "Why is my urine so yellow after an IV drip?",
+          "quickAnswer": "It's normal and caused by B vitamins.",
+          "detailedAnswer": "Nothing to worry about. B vitamins have a strong yellow color, and your kidneys filter out whatever your body doesn't need. It's common to notice darker or brighter urine for a day or so after a drip."
+        },
+        {
+          "question": "Is a vitamin injection a good substitute for an IV?",
+          "quickAnswer": "It's a helpful boost, but it does less than a full IV.",
+          "detailedAnswer": "A quick vitamin injection is a nice way to top up between drips, but it delivers a much smaller amount than an IV, which can carry fluids along with a wider mix of vitamins and minerals. Some vitamins, like D3, are only given as an injection because of how the body absorbs and stores them."
+        }
+      ]
+    },
+    {
+      "slug": "hours-scheduling",
+      "label": "Hours & Scheduling",
+      "items": [
+        {
+          "question": "Are you open on weekends?",
+          "quickAnswer": "Weekends are by special arrangement only.",
+          "detailedAnswer": "Our regular hours are on weekdays. For groups or special occasions, we can sometimes arrange a weekend visit for services like IV drips or injectables, with advance notice and sign-off from our medical provider. Reach out and we'll let you know what's possible."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "headline": "Still have questions?",
+    "body": "Didn't see your question here? Drop us a note and our team will reply soon.",
+    "ctaLabel": "Contact us",
+    "ctaHref": "/contact"
+  }
+}

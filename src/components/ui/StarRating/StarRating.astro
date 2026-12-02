@@ -1,0 +1,52 @@
+---
+/* Five-star rating display. */
+
+import './StarRating.css';
+
+export interface Props {
+  /* 0–5, halves supported. */
+  score?: number;
+  size?: number;
+  /* Omit the label when adjacent text already states the rating. */
+  decorative?: boolean;
+  class?: string;
+}
+
+const { score = 5, size = 16, decorative = false, class: className = '' } = Astro.props;
+
+const stars = [1, 2, 3, 4, 5].map((i) => {
+  if (score >= i) return 'full';
+  if (score >= i - 0.5) return 'half';
+  return 'empty';
+});
+
+const label = `Rated ${score} out of 5`;
+const STAR_PATH = 'M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z';
+---
+
+<span
+  class:list={['star-rating', className]}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
+  style={`--star-size: ${size}px;`}
+>
+  {stars.map((state, i) => (
+    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+      {state === 'half' && (
+        /* Clip the fill to the left half rather than shipping a second path. */
+        <clipPath id={`half-${i}-${size}`}>
+          <rect x="0" y="0" width="12" height="24" />
+        </clipPath>
+      )}
+
+      {/* Outline always present, so an empty star still reads as a star. */}
+      <path d={STAR_PATH} fill="none" stroke="currentColor" stroke-width="1.5" />
+
+      {state === 'full' && <path d={STAR_PATH} fill="currentColor" stroke="none" />}
+      {state === 'half' && (
+        <path d={STAR_PATH} fill="currentColor" stroke="none" clip-path={`url(#half-${i}-${size})`} />
+      )}
+    </svg>
+  ))}
+</span>

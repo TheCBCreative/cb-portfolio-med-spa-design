@@ -1,0 +1,85 @@
+/* HomeReasons: four numbered reasons over the marble page. */
+
+.home-reasons {
+  position: relative;
+  z-index: 0;
+  background: transparent;
+  padding: var(--space-3xl) var(--pad-x);
+}
+
+.home-reasons-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.home-reasons-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: var(--space-xl);
+}
+
+.home-reasons h2 {
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .home-reasons h2 {
+    text-wrap: pretty;
+  }
+}
+
+/* Reasons */
+.home-reasons-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xl) var(--space-lg);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-reasons-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+}
+
+.home-reasons-numeral {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--type-display-md);
+  line-height: 1;
+  color: var(--accent-warm);
+  margin-bottom: var(--space-2xs);
+}
+
+.home-reasons-title {
+  font-family: var(--sans);
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--text);
+}
+
+.home-reasons-body {
+  font-size: var(--type-body);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .home-reasons-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .home-reasons-list {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}

@@ -1,0 +1,41 @@
+/* ColorRoles: two columns of role rows on wide screens, one on phones. */
+
+.color-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0 var(--space-xl);
+  list-style: none;
+}
+
+.color-roles-item {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.color-roles-swatch {
+  /* Swatch sizes here and below are specimen sizes for the style guide only. */
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 50%;
+}
+
+.color-roles-text {
+  display: grid;
+  gap: 2px;
+  font-size: var(--type-body-xs);
+}
+
+.color-roles-name {
+  font-size: var(--type-body);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.color-roles-points {
+  color: var(--text-muted);
+}

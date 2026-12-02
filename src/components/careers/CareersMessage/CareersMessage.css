@@ -1,0 +1,16 @@
+/* CareersMessage: one centered message. */
+
+.careers-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--pad-x) var(--space-3xl);
+  background: transparent;
+}
+
+@media (max-width: 767px) {
+  .careers-message {
+    padding: var(--space-xl) var(--gutter) var(--space-2xl);
+  }
+}

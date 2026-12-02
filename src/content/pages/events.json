@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../.astro/collections/eventsPage.schema.json",
+  "meta": {
+    "title": "Events — Cascade Aesthetics",
+    "description": "Upcoming and past events at Cascade Aesthetics — open houses, launches, and community events.",
+    "ogImage": "/images/room-reception-desk.webp"
+  },
+  "banner": {
+    "image": {
+      "src": "/images/landscape-forest-mist.webp",
+      "alt": "Evergreen forest ridges layered in low morning fog"
+    },
+    "title": "Events",
+    "lede": "Stop by the studio for open houses, new-treatment previews, and local get-togethers."
+  },
+  "content": {
+    "upcomingEyebrow": "Upcoming events",
+    "upcomingHeadline": "What's coming up.",
+    "upcomingEmptyBody": "No events are scheduled yet. Follow us on social media to hear as soon as one is planned.",
+    "upcomingInfoLabels": {
+      "date": "Date",
+      "time": "Time",
+      "where": "Where"
+    },
+    "pastEyebrow": "Past events",
+    "pastHeadline": "Recent highlights.",
+    "pastIntro": "Some favorite gatherings from the past year at the studio.",
+    "pastEvents": [
+      {
+        "dateLabel": "Spring",
+        "title": "Spring open house",
+        "description": "Placeholder past event with mini consultations and a look around the studio."
+      },
+      {
+        "dateLabel": "Fall",
+        "title": "Skincare night",
+        "description": "Placeholder past event: a relaxed evening of skincare demos and Q&A."
+      },
+      {
+        "dateLabel": "Winter",
+        "title": "Member appreciation",
+        "description": "Placeholder past event thanking members with specials and refreshments."
+      }
+    ]
+  },
+  "cta": {
+    "headline": "Don't miss the next one",
+    "body": "Our social feeds get event news first, so follow along to stay in the loop.",
+    "ctaLabel": "Follow on Instagram",
+    "ctaHref": "#"
+  }
+}

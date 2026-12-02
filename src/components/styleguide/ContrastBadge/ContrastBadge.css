@@ -1,0 +1,41 @@
+/* ContrastBadge: ratio, then a level chip. Pass is solid, large-only is outlined, fail is warm. */
+
+.contrast-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--type-body-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.contrast-badge-ratio {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.contrast-badge-level {
+  padding: 2px var(--space-2xs);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sharp);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.contrast-badge--aa .contrast-badge-level {
+  background-color: var(--accent);
+  color: var(--text-inverse);
+}
+
+.contrast-badge--aa-large .contrast-badge-level {
+  color: var(--accent);
+}
+
+.contrast-badge--fail .contrast-badge-level {
+  border-color: var(--accent-warm);
+  background-color: var(--accent-warm);
+  color: var(--text-inverse);
+}

@@ -1,0 +1,316 @@
+/* Header: the fixed site bar (wordmark, Book button, menu toggle). State classes are set by Header.ts. */
+
+/* Shell */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: var(--nav-h);
+  /* The mark hangs into the space left of the content column, up to its own width plus gap, so the
+     wordmark keeps its place on wide screens; where there's no spare room it nudges the wordmark over. */
+  --header-mark-hang: min(var(--brand-mark) + var(--space-sm), max(0px, (100% - var(--max-w)) / 2));
+
+  padding: 0 var(--space-lg) 0 calc(max(0px, (100% - var(--max-w)) / 2) + var(--gutter-fluid) - var(--header-mark-hang));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition:
+    height var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-in-out),
+    background var(--duration-base) var(--ease-in-out);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--near-black) 60%, transparent) 0%,
+    color-mix(in srgb, var(--near-black) 15%, transparent) 70%,
+    transparent 100%
+  );
+  transition: opacity var(--duration-base) var(--ease-in-out);
+}
+
+/* Solid bar: opaque cream, dark text/icons — same surface the side panel already uses, not a bar-specific fill. */
+.header.is-solid {
+  background: var(--bg);
+  height: var(--nav-h-condensed);
+  /* Two layers, because that pair is what reads as lifted — one shadow at either radius just reads as a gray band. */
+  box-shadow:
+    0 2px 10px color-mix(in srgb, var(--near-black) 18%, transparent),
+    0 14px 32px -12px color-mix(in srgb, var(--near-black) 28%, transparent);
+}
+
+.header.is-menu-open.is-solid {
+  box-shadow: none;
+}
+
+/* Menu open: the bar steps back so the panel's glass runs to the top edge, with
+   no blurred band across it. The CTA and close X sit over the stone panel, so
+   they take the solid bar's dark-and-pine treatment. */
+.header.is-menu-open {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.header.is-menu-open::before {
+  opacity: 0;
+}
+
+.header.is-menu-open .header-actions .header-cta {
+  --sweep-fill: var(--accent);
+  --sweep-text: var(--text-inverse);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.header.is-menu-open .header-toggle span {
+  background: var(--text);
+}
+
+/* With the bar transparent the wordmark would float over page content (and over
+   the panel on phones); the panel carries the logo while it's open. */
+.header.is-menu-open .header-brand {
+  position: absolute; /* out of the row, so it doesn't squeeze the right group below */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The bar's right group spans the panel's content width, so the Book button lines
+   up with the menu links' left edge and the X stays at the right. The bar's right
+   padding equals the panel's (--nav-menu-pad). */
+.header.is-menu-open .header-actions {
+  flex-shrink: 0;
+  width: calc(var(--nav-menu-w) - 2 * var(--nav-menu-pad));
+  justify-content: space-between;
+}
+
+/* Phones: the menu fills the screen, so the bar keeps its closed layout over it: the wordmark on
+   the left, Book and the close button on the right. */
+@media (max-width: 767px) {
+  .header.is-menu-open .header-brand {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    color: var(--accent);
+  }
+
+  .header.is-menu-open .header-actions {
+    width: auto;
+    justify-content: flex-end;
+  }
+}
+
+.header.is-solid::before,
+.header.is-ink::before {
+  opacity: 0;
+}
+
+/* Brand */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-inverse);
+  flex-shrink: 0;
+  transition:
+    color var(--duration-base) var(--ease-in-out),
+    opacity var(--duration-base) var(--ease-in-out);
+}
+
+.header.is-solid .header-brand,
+.header.is-ink .header-brand {
+  color: var(--accent);
+}
+
+.header.is-over-mid .header-brand {
+  color: var(--text);
+}
+
+.header-wordmark {
+  font-family: var(--serif);
+  font-size: 2rem; /* 32 */
+  line-height: 1;
+  text-transform: uppercase; /* visual only: the accessible name stays in normal case */
+  letter-spacing: 0.02em; /* tight tracking on the all-caps wordmark */
+  white-space: nowrap;
+  transition:
+    opacity var(--duration-base) var(--ease-in-out),
+    max-width var(--duration-base) var(--ease-out);
+}
+
+/* The logo's peaks-and-ring mark (--mark-brand); it takes the brand color in every bar state. */
+.header-mark {
+  flex-shrink: 0;
+  width: var(--brand-mark);
+  height: var(--brand-mark);
+  background: currentColor;
+  -webkit-mask: var(--mark-brand) center / contain no-repeat;
+  mask: var(--mark-brand) center / contain no-repeat;
+}
+
+/* Bar right side: CTA + toggle */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-inline-start: auto;
+}
+
+.header-actions .header-cta {
+  flex-shrink: 0;
+  padding: var(--space-xs) var(--space-md);
+}
+
+.header.is-solid .header-actions .header-cta,
+.header.is-ink .header-actions .header-cta {
+  --sweep-fill: var(--accent);
+  --sweep-text: var(--text-inverse);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Menu toggle */
+/* Live at every breakpoint now — this used to be display:none above 1024px, swapping for an inline links row. */
+.header-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--icon-bar-gap);
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.header-toggle span {
+  display: block;
+  height: 1.5px;
+  width: var(--icon-bar-w);
+  margin-inline: auto;
+  background: var(--text-inverse);
+  transition:
+    transform var(--duration-quick) var(--ease-out),
+    background var(--duration-base) var(--ease-in-out);
+}
+
+.header.is-solid .header-toggle span,
+.header.is-ink .header-toggle span {
+  background: var(--text);
+}
+
+.header-toggle.is-open span:first-child {
+  transform: translateY(calc((var(--icon-bar-gap) + 1.5px) / 2)) rotate(45deg);
+}
+
+.header-toggle.is-open span:last-child {
+  transform: translateY(calc((var(--icon-bar-gap) + 1.5px) / -2)) rotate(-45deg);
+}
+
+/* Responsive */
+/* Bar proportions and gutter stay on the real mobile breakpoint. */
+@media (max-width: 767px) {
+  .header {
+    height: var(--nav-h-condensed);
+    /* Matches the page gutter the rest of the mobile layout uses. */
+    padding-inline: var(--gutter);
+    gap: var(--space-sm);
+  }
+
+  .header.is-solid {
+    height: var(--nav-h-compact);
+  }
+
+  /* Phones: no room beside the wordmark, Book and the menu button. */
+  .header-mark {
+    display: none;
+  }
+
+  .header-wordmark {
+    font-size: 1.6875rem; /* 27 */
+    letter-spacing: 0.02em; /* tighter than desktop so it still clears the Book button */
+  }
+
+  .header-actions .header-cta .cta-full {
+    display: none;
+  }
+
+  .header-actions .header-cta .cta-short {
+    display: inline;
+  }
+
+  /* The sweep's copy of the label follows the same short/full swap. */
+  .header-actions .header-cta::after {
+    content: attr(data-label-short);
+    content: attr(data-label-short) / '';
+  }
+
+  /* The wordmark now stays showing on every bar state, so the label stays short too. */
+
+  .header-actions .header-cta {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--type-label);
+    letter-spacing: 0.1em;
+  }
+
+  /* Narrowest phones (360 and under): a slightly smaller wordmark keeps the menu toggle inside the screen. */
+  @media (max-width: 380px) {
+    .header-wordmark {
+      font-size: 1.5rem; /* 24 */
+    }
+  }
+
+  /* 320px: stack the wordmark on two lines so the bar never scrolls sideways. */
+  @media (max-width: 340px) {
+    .header-wordmark {
+      max-width: 7.5rem; /* two lines of the wordmark */
+      font-size: 1.375rem; /* 22 */
+      line-height: 1;
+      white-space: normal;
+    }
+
+    .header-actions .header-cta {
+      padding-inline: var(--space-xs);
+    }
+  }
+
+  .header-actions {
+    gap: var(--space-2xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header::before,
+  .header-wordmark,
+  .header-toggle span,
+  .header-brand {
+    transition: none;
+  }
+}
+
+/* Home page: hidden while the hero's own booking button is on screen (Header.ts). It stays in the
+   bar while the menu is open, where it's the only booking button in view. */
+.header-cta {
+  transition:
+    opacity var(--duration-base) var(--ease-in-out),
+    visibility var(--duration-base);
+}
+
+.header.is-book-hidden:not(.is-menu-open) .header-actions .header-cta {
+  opacity: 0;
+  visibility: hidden;
+}

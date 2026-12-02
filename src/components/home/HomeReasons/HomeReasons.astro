@@ -1,0 +1,36 @@
+---
+/* "Four reasons our patients stay" — four numbered points over the marble page. */
+
+import { emphasize } from '../../../lib/text/emphasis';
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import type { CollectionEntry } from 'astro:content';
+import './HomeReasons.css';
+
+/* Typed off the schema in src/content.config.ts and src/schemas, which stay the one contract. */
+export interface Props {
+  copy: CollectionEntry<'homePage'>['data']['whyChooseUs'];
+}
+
+const { copy: w } = Astro.props;
+---
+
+<section class="home-reasons" aria-labelledby="home-reasons-heading">
+  <div class="home-reasons-inner">
+    <header class="home-reasons-head reveal">
+      <Eyebrow>{w.eyebrow}</Eyebrow>
+      <h2 id="home-reasons-heading" set:html={emphasize(w.headline)} />
+    </header>
+
+    <ol class="home-reasons-list reveal-row">
+      {w.reasons.map((reason) => (
+        <li class="home-reasons-item">
+          <p class="home-reasons-numeral" aria-hidden="true">
+            {reason.numeral}
+          </p>
+          <h3 class="home-reasons-title">{reason.title}</h3>
+          <p class="home-reasons-body">{reason.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

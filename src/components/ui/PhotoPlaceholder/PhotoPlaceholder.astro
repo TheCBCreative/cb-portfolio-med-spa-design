@@ -1,0 +1,38 @@
+---
+/* Image placeholder for slots awaiting real photography. */
+
+import './PhotoPlaceholder.css';
+
+export interface Props {
+  /* What belongs here, e.g. */
+  subject: string;
+  /* Aspect ratio as it appears in the shot list. */
+  ratio?: '16:9' | '4:5' | '1:1' | '4:3' | '3:2' | '2:1';
+  /* Fills its container instead of using the intrinsic ratio. */
+  fill?: boolean;
+  /* Hides this from assistive tech entirely. */
+  decorative?: boolean;
+  class?: string;
+}
+
+const { subject, ratio = '4:3', fill = false, decorative = false, class: className = '' } = Astro.props;
+
+const [w, h] = ratio.split(':').map(Number);
+---
+
+<div
+  class:list={['photo-placeholder', fill && 'photo-placeholder-fill', className]}
+  style={fill ? undefined : `aspect-ratio: ${w} / ${h};`}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : `Placeholder: ${subject}`}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  <svg class="photo-placeholder-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <!-- Mountain mark: reads as an image slot without needing an icon font. -->
+    <path d="M4 36 L18 16 L27 28 L33 21 L44 36 Z" fill="currentColor" opacity="0.22" />
+    <circle cx="34" cy="13" r="4" fill="currentColor" opacity="0.3" />
+  </svg>
+
+  <p class="photo-placeholder-subject">{subject}</p>
+  <p class="photo-placeholder-meta">{ratio}</p>
+</div>

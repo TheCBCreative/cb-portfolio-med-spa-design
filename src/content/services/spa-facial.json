@@ -1,0 +1,271 @@
+{
+  "$schema": "../../../.astro/collections/services.schema.json",
+  "name": "Spa Facials",
+  "solid": "walnut-solid",
+  "texture": "sage-plaster",
+  "title": "Spa Facials",
+  "order": 3,
+  "description": "Facials, dermaplaning, and small extras from licensed estheticians, adjusted to your skin each visit.",
+  "hero": {
+    "lede": "Facials, dermaplaning, and small extras from our licensed estheticians. Book them on their own or use them to keep skin happy between clinical treatments.",
+    "image": {
+      "src": "/images/treatment-facial-mask.webp",
+      "alt": "A client relaxing under a towel wrap while an esthetician brushes on a cream mask"
+    }
+  },
+  "philosophy": {
+    "headline": "Slow Down, *Breathe Deep.*",
+    "body": [
+      "A facial here is a chance to lie back while a licensed master esthetician cleans, exfoliates, clears pores, and moisturizes, using products picked for your skin type.",
+      "Some guests come in to keep their skin on track between laser or microneedling visits. Others just want an hour off their feet. Either way, tell us how much time you have and we'll suggest a facial, peel, or add-on."
+    ],
+    "ctaLabel": "Book an Appointment",
+    "image": {
+      "src": "/images/treatment-facial-massage.webp",
+      "alt": "An esthetician gently massaging a client’s temples during a facial"
+    }
+  },
+  "faq": {
+    "category": "spa-facial"
+  },
+  "landing": {
+    "teaser": "Hydrating facial & signature facials",
+    "description": "Cleansing, exfoliation, extractions, and moisture, tailored to you and paced for relaxing.",
+    "rows": [
+      {
+        "label": "Hydrating facial",
+        "section": "I"
+      },
+      {
+        "label": "Classic facials & acne care",
+        "section": "II"
+      },
+      {
+        "label": "Dermaplaning",
+        "section": "III"
+      },
+      {
+        "label": "Medical-grade skin care consults"
+      }
+    ],
+    "image": {
+      "src": "/images/treatment-facial-massage.webp",
+      "alt": "An esthetician gently massaging a client’s temples during a facial"
+    }
+  },
+  "concerns": [
+    {
+      "slug": "dull-dehydrated",
+      "layout": "side-list",
+      "headline": "Dull, Dehydrated or Congested Skin",
+      "description": "When skin looks flat, tight, or clogged, a hydrating facial covers it in one visit: deep cleansing, gentle exfoliation, extractions, and moisture, with no real downtime. Choose a shorter or longer version, or ask which makes sense.",
+      "treatments": [
+        {
+          "name": "Hydrating Facial",
+          "tagline": "Your grab-and-go glow",
+          "description": "Placeholder description. A multi-step facial that cleanses, exfoliates, extracts and hydrates, with no downtime.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–60 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Dermaplaning",
+          "tagline": "Smooth, makeup-ready skin",
+          "description": "Placeholder description. Gentle exfoliation that removes fine hair and dead skin for a smooth, even finish.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Express Facial",
+          "tagline": "Thirty minutes to refresh",
+          "description": "Placeholder description. A shorter version of the signature facial for busy days.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-facial-massage.webp",
+        "alt": "An esthetician gently massaging a client’s temples during a facial"
+      }
+    },
+    {
+      "slug": "texture-peach-fuzz",
+      "layout": "side-list",
+      "headline": "Rough Texture, Buildup & Peach Fuzz",
+      "description": "Using a fine blade, dermaplaning lifts off dull surface cells and soft facial hair so skin feels smooth and makeup sits better. Not sure it's for you? Ask at your visit.",
+      "treatments": [
+        {
+          "name": "Dermaplaning",
+          "tagline": "Smooth, makeup-ready skin",
+          "description": "Placeholder description. Gentle exfoliation that removes fine hair and dead skin for a smooth, even finish.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Hydrating Facial",
+          "tagline": "Your grab-and-go glow",
+          "description": "Placeholder description. A multi-step facial that cleanses, exfoliates, extracts and hydrates, with no downtime.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–60 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Chemical Peel",
+          "tagline": "Brighter, smoother skin",
+          "description": "Placeholder description. A professional peel that loosens dull surface cells to even out tone and texture. Strength is matched to your skin at your consultation.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "A few days of light peeling"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/product-facial-flat-lay.webp",
+        "alt": "Amber and green glass skincare bottles on a linen towel with eucalyptus and river stones"
+      }
+    },
+    {
+      "slug": "relaxation-glow",
+      "layout": "side-list",
+      "texture": "gel-swirl",
+      "headline": "Relaxation & Everyday Glow",
+      "description": "Some days call for a quick refresh, others for a full hour of massage and masks. Our facials come in both sizes and are always adjusted to your skin. Tell us what you're in the mood for and we'll take it from there.",
+      "treatments": [
+        {
+          "name": "Signature Facial",
+          "tagline": "An hour that's just for you",
+          "description": "Placeholder description. A relaxing, customized facial with massage, mask and finishing care matched to your skin.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "60 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Express Facial",
+          "tagline": "Thirty minutes to refresh",
+          "description": "Placeholder description. A shorter version of the signature facial for busy days.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            }
+          ]
+        },
+        {
+          "name": "LED Light Therapy",
+          "tagline": "Calm, clarify, recover",
+          "description": "Placeholder description. A soothing light session that supports clearer skin and faster recovery after treatments.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-facial-mask.webp",
+        "alt": "A client relaxing under a towel wrap while an esthetician brushes on a cream mask"
+      }
+    },
+    {
+      "slug": "teen-skin",
+      "layout": "side-list",
+      "headline": "Acne-Prone or Teen Skin",
+      "description": "For breakout-prone skin, including teens, we offer a teen facial and LED light sessions. Bring your questions and we’ll suggest where to start.",
+      "treatments": [
+        {
+          "name": "Teen Facial",
+          "tagline": "A gentle start for young skin",
+          "description": "Placeholder description. A shorter facial for teens with a deep cleanse, gentle extractions and simple homecare advice.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "LED Light Therapy",
+          "tagline": "Calm, clarify, recover",
+          "description": "Placeholder description. A soothing light session that supports clearer skin and faster recovery after treatments.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Hydrating Facial",
+          "tagline": "Your grab-and-go glow",
+          "description": "Placeholder description. A multi-step facial that cleanses, exfoliates, extracts and hydrates, with no downtime.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–60 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-facial-massage.webp",
+        "alt": "An esthetician gently massaging a client’s temples during a facial"
+      }
+    }
+  ]
+}

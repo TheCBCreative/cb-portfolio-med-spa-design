@@ -1,0 +1,40 @@
+---
+import './Tile.css';
+import { getImage } from 'astro:assets';
+import { THEMES, textureBackgroundStyle, tileSurface, type ThemeName } from '../../../lib/design/background-themes';
+import { photo as photoAsset } from '../../../lib/content/photos';
+
+export interface Props extends astroHTML.JSX.AnchorHTMLAttributes {
+  /* Named background from the theme registry (src/lib/design/background-themes.ts). */
+  theme: ThemeName;
+  /* Photo ("/images/<file>"): replaces the theme background and gets a dark scrim. */
+  photo?: string;
+}
+
+const { theme, photo, class: className, style, ...rest } = Astro.props;
+const def = THEMES[theme];
+const textured = def.background.kind === 'texture';
+const surface = tileSurface(def);
+const onDark = surface.onDark;
+const veil = !photo && surface.veil;
+/* A CSS background has no srcset, so one WebP sized for the largest tile on a phone screen. */
+const photoUrl = photo && (await getImage({ src: photoAsset(photo), width: 1200, format: 'webp' })).src;
+const themeStyle = photoUrl
+  ? `--tile-photo: url('${photoUrl}')`
+  : [textureBackgroundStyle(def, surface.filter), veil && `--tile-veil: ${veil}`].filter(Boolean).join('; ') ||
+    undefined;
+---
+
+<a
+  {...rest}
+  class:list={[
+    'tile',
+    photo ? 'tile--photo' : textured ? 'texture-layer' : def.background.class,
+    (photo || onDark) && 'tile--dark',
+    veil && 'tile--veil',
+    className,
+  ]}
+  style={[themeStyle, style].filter(Boolean).join('; ') || undefined}
+>
+  <slot />
+</a>

@@ -1,0 +1,14 @@
+---
+/* /services/<slug> for every file in src/content/services/. */
+import { getCollection } from 'astro:content';
+import ServicePage from '../../components/services/ServicePage/ServicePage.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.id } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<ServicePage slug={slug!} />

@@ -1,0 +1,98 @@
+/* HomeTeamTeaser: team photo beside copy on pine satin. */
+
+.home-team-teaser {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* Pine satin with a light dark wash (like the tile's brightness 0.88), so cream text clears 4.5:1. */
+  --team-wash: linear-gradient(
+    color-mix(in srgb, var(--near-black) 12%, transparent),
+    color-mix(in srgb, var(--near-black) 12%, transparent)
+  );
+  background:
+    var(--team-wash),
+    url('/images/textures/pine-satin-mobile.webp') center / cover no-repeat;
+  color: var(--text-inverse);
+  --ey-color: var(--text-inverse);
+  --ey-shadow: none;
+}
+
+/* The team photo is a wide group shot: its box stays close to the photo's own shape so nobody at the edge is cropped out. */
+.home-team-teaser-photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.home-team-teaser-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.home-team-teaser-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-2xl) var(--pad-x);
+}
+
+.home-team-teaser-copy h2 {
+  font-size: var(--type-display-md);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text-inverse);
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .home-team-teaser-copy h2 {
+    text-wrap: pretty;
+  }
+}
+
+.home-team-teaser-copy h2 em {
+  font-style: italic;
+}
+
+.home-team-teaser-para {
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-normal);
+  color: var(--text-inverse);
+  max-width: var(--measure-short);
+}
+
+/* Stacked on tablets and small laptops: a 16:9 frame trims only sky and floor, never a person. */
+@media (min-width: 768px) {
+  .home-team-teaser {
+    background-image: var(--team-wash), url('/images/textures/pine-satin-desktop.webp');
+  }
+
+  .home-team-teaser-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Side by side only once the photo column is wide enough to keep all four people in frame;
+   the photo takes the wider column and the copy sets the height. */
+@media (min-width: 1280px) {
+  .home-team-teaser {
+    grid-template-columns: 3fr 2fr;
+    align-items: stretch;
+  }
+
+  .home-team-teaser-photo {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .home-team-teaser-copy {
+    justify-content: center;
+    padding: var(--space-2xl) var(--pad-x) var(--space-2xl) var(--space-2xl);
+  }
+
+  .home-team-teaser-para {
+    font-size: var(--type-lede);
+  }
+}

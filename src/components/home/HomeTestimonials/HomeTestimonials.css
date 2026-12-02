@@ -1,0 +1,178 @@
+/* HomeTestimonials: Google review badge and the testimonial carousel. */
+
+.home-testimonials {
+  background: transparent;
+  padding: var(--space-2xl) var(--pad-x);
+}
+
+.home-testimonials-inner {
+  max-width: 960px; /* a centered quote: wide enough for one, short enough to read */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+}
+
+.home-testimonials-heading .ey {
+  justify-content: center;
+}
+
+/* Carousel */
+.home-testimonials-carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+.home-testimonials-slides {
+  display: grid;
+  width: 100%;
+}
+
+.home-testimonials-slide {
+  grid-area: 1 / 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-base) var(--ease-in-out),
+    visibility var(--duration-base);
+}
+
+.home-testimonials-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-testimonials-slide {
+    transition: none;
+  }
+}
+
+.home-testimonials h2 {
+  font-size: var(--type-display-md);
+}
+
+.home-testimonials-quote {
+  font-size: var(--type-title-sm);
+  line-height: var(--leading-snug);
+  max-width: 44ch;
+  text-wrap: balance;
+}
+
+/* Markdown wraps the body in <p>; inherit rather than fight it. */
+.home-testimonials-quote p {
+  font: inherit;
+  color: inherit;
+}
+
+.home-testimonials-quote-name {
+  font-size: var(--type-body-xs);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Controls */
+/* Chevrons sit either side of the dots as one control cluster: ‹ • • • ›. */
+.home-testimonials-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.home-testimonials-dots {
+  display: flex;
+}
+
+/* Round, outlined and fully opaque so they read as controls; fills pine on hover. */
+.home-testimonials-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-in-out),
+    color var(--duration-quick) var(--ease-in-out);
+}
+
+.home-testimonials-arrow:hover,
+.home-testimonials-arrow:focus-visible {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.home-testimonials-arrow svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* 8px dot inside a 24px hit area (WCAG 2.5.8), grown to the full tap size by ::after. */
+.home-testimonials-dot {
+  position: relative;
+  box-sizing: content-box;
+  width: 8px;
+  height: 8px;
+  padding: var(--space-2xs);
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  background-clip: content-box;
+  opacity: 0.3;
+  cursor: pointer;
+  transition: opacity var(--duration-quick) var(--ease-in-out);
+}
+
+.home-testimonials-dot[aria-selected='true'] {
+  opacity: 1;
+}
+
+.home-testimonials-dot:hover {
+  opacity: 0.7;
+}
+
+.home-testimonials-dot::after {
+  content: '';
+  position: absolute;
+  inset: calc((100% - var(--tap-size)) / 2);
+}
+
+/* Phones: tighter padding, and the review pill wraps rather than overflowing its column. */
+@media (max-width: 639px) {
+  .home-testimonials {
+    padding: var(--space-xl) var(--pad-x);
+  }
+
+  /* Header, rating, quote and controls are all centered on phones. */
+  .home-testimonials-inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Controls sit under the quote; tighter above and below than on desktop. */
+  .home-testimonials-carousel {
+    margin-top: var(--space-sm);
+  }
+
+  .home-testimonials-controls {
+    gap: var(--space-xs);
+    align-self: center;
+    margin-top: var(--space-sm);
+  }
+}

@@ -1,0 +1,82 @@
+---
+/* Style guide. Not in the nav, footer or sitemap; the README links to it. Every value it shows
+   is read from the source at build time (lib/design-tokens.ts, lib/background-themes.ts). */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import StyleguideNav from '../components/styleguide/StyleguideNav/StyleguideNav.astro';
+import StyleguideSection from '../components/styleguide/StyleguideSection/StyleguideSection.astro';
+import StyleguideGroup from '../components/styleguide/StyleguideGroup/StyleguideGroup.astro';
+import ColorPalette from '../components/styleguide/ColorPalette/ColorPalette.astro';
+import ColorRoles from '../components/styleguide/ColorRoles/ColorRoles.astro';
+import ContrastTable from '../components/styleguide/ContrastTable/ContrastTable.astro';
+import TypeScale from '../components/styleguide/TypeScale/TypeScale.astro';
+import ShapeTokens from '../components/styleguide/ShapeTokens/ShapeTokens.astro';
+import ButtonGallery from '../components/styleguide/ButtonGallery/ButtonGallery.astro';
+import ThemeGallery from '../components/styleguide/ThemeGallery/ThemeGallery.astro';
+import { requireEntry } from '../lib/content/content-collections';
+
+const copy = requireEntry(await getEntry('styleguidePage', 'styleguide'), 'styleguidePage', 'styleguide').data;
+const { color, type, shape, buttons, backgrounds, contrastLabels } = copy;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: copy.banner.title }];
+const sections = [
+  { id: 'color', label: color.headline },
+  { id: 'typography', label: type.headline },
+  { id: 'shape', label: shape.headline },
+  { id: 'buttons', label: buttons.headline },
+  { id: 'backgrounds', label: backgrounds.headline },
+];
+---
+
+<BaseLayout title={copy.meta.title} description={copy.meta.description} heroless noindex footerCta={false}>
+  <PageHeader title={copy.banner.title} lede={copy.banner.lede} {crumbs} />
+  <StyleguideNav label={copy.navLabel} links={sections.map((s) => ({ href: `#${s.id}`, label: s.label }))} />
+
+  <StyleguideSection id="color" eyebrow={color.eyebrow} headline={color.headline} intro={color.intro}>
+    <StyleguideGroup heading={color.palette.heading} intro={color.palette.intro}>
+      <ColorPalette />
+    </StyleguideGroup>
+    <StyleguideGroup heading={color.roles.heading} intro={color.roles.intro}>
+      <ColorRoles />
+    </StyleguideGroup>
+    <StyleguideGroup heading={color.contrast.heading} intro={color.contrast.intro}>
+      <ContrastTable pairs={color.pairs} labels={contrastLabels} headers={color.contrast.headers} />
+    </StyleguideGroup>
+  </StyleguideSection>
+
+  <StyleguideSection id="typography" eyebrow={type.eyebrow} headline={type.headline} intro={type.intro}>
+    <TypeScale
+      fontsHeading={type.fonts.heading}
+      scaleHeading={type.scale.heading}
+      scaleIntro={type.scale.intro}
+      sample={type.sample}
+      phoneLabel={type.phoneLabel}
+    />
+  </StyleguideSection>
+
+  <StyleguideSection id="shape" eyebrow={shape.eyebrow} headline={shape.headline} intro={shape.intro}>
+    <ShapeTokens
+      headings={{ spacing: shape.spacing.heading, radius: shape.radius.heading, shadow: shape.shadow.heading }}
+    />
+  </StyleguideSection>
+
+  <StyleguideSection id="buttons" eyebrow={buttons.eyebrow} headline={buttons.headline} intro={buttons.intro}>
+    <ButtonGallery variants={buttons.variants} notes={buttons.notes} />
+  </StyleguideSection>
+
+  <StyleguideSection
+    id="backgrounds"
+    eyebrow={backgrounds.eyebrow}
+    headline={backgrounds.headline}
+    intro={backgrounds.intro}
+  >
+    <ThemeGallery
+      method={backgrounds.method}
+      sample={backgrounds.sample}
+      labels={backgrounds.labels}
+      contrastLabels={contrastLabels}
+    />
+  </StyleguideSection>
+</BaseLayout>

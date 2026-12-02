@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../.astro/collections/aboutPage.schema.json",
+  "meta": {
+    "title": "Our Story — Cascade Aesthetics",
+    "description": "Meet Jordan Ellis, NP-C, founder of Cascade Aesthetics, and the team behind a small aesthetics and wellness studio.",
+    "ogImage": "/images/people-team.webp"
+  },
+  "banner": {
+    "title": "Our Story",
+    "lede": "Inspired by misty mornings, moss-covered stone and quiet trails, Cascade Aesthetics is a place to slow down, feel like yourself again and meet the people behind your care."
+  },
+  "founder": {
+    "eyebrow": "Meet the owner",
+    "headline": "Jordan Ellis, NP-C",
+    "body": [
+      "Placeholder bio. Jordan is the fictional founder of this concept med spa. A real bio here would cover training, clinical background and why they opened the practice.",
+      "Placeholder paragraph about their approach: take time with each client, explain the options honestly, and never push a treatment."
+    ],
+    "quote": {
+      "text": "“Placeholder quote. I wanted a place where every visit feels calm, personal and honest.”",
+      "attribution": "— Jordan"
+    },
+    "image": {
+      "src": "/images/founder.webp",
+      "alt": "Jordan Ellis, founder of Cascade Aesthetics"
+    }
+  },
+  "team": {
+    "eyebrow": "The team",
+    "headline": "The people who *tend your care.*",
+    "detailsLabel": "Details"
+  },
+  "gallery": {
+    "eyebrow": "Inside the studio",
+    "headline": "A quiet room *among the trees.*",
+    "photos": [
+      {
+        "src": "/images/room-reception-desk.webp",
+        "alt": "The reception desk, in pale stone with a walnut front"
+      },
+      {
+        "src": "/images/room-lounge.webp",
+        "alt": "The waiting area, with a linen sofa and a window onto the trees"
+      },
+      {
+        "src": "/images/product-towel-shelf.webp",
+        "alt": "Folded towels and skincare bottles on an open walnut shelf"
+      },
+      {
+        "src": "/images/room-treatment-bed.webp",
+        "alt": "A treatment room seen through its doorway"
+      },
+      {
+        "src": "/images/room-hallway.webp",
+        "alt": "A hallway with framed botanical prints and wall sconces"
+      },
+      {
+        "src": "/images/product-jade-rollers.webp",
+        "alt": "Jade rollers and gua sha stones on a ceramic tray"
+      }
+    ]
+  },
+  "mission": {
+    "eyebrow": "Our mission",
+    "headline": "Rooted",
+    "body": "We believe great care grows from honest conversations and a real relationship over time. Our mission is natural-looking results, realistic expectations and a plan that grows with you, season after season."
+  }
+}

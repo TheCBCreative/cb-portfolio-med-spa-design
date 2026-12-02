@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../.astro/collections/notFoundPage.schema.json",
+  "meta": {
+    "title": "Page not found — Cascade Aesthetics",
+    "description": "That page doesn't exist. Browse our services or get in touch."
+  },
+  "title": "Page not found",
+  "lede": "That page doesn't exist, or it may have moved. Here are a few good places to pick back up.",
+  "linksLabel": "Helpful links",
+  "links": [
+    { "label": "Home", "href": "/" },
+    { "label": "Services", "href": "/services/" },
+    { "label": "Our story", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ]
+}

@@ -1,0 +1,78 @@
+---
+/* One card per theme in the registry, drawn by ui/Tile exactly as the service grids draw it,
+   with the contrast of its text measured at build time (lib/theme-contrast.ts). */
+
+import Tile from '../../ui/Tile/Tile.astro';
+import ContrastBadge from '../ContrastBadge/ContrastBadge.astro';
+import { THEMES, THEME_NAMES, tileSurface } from '../../../lib/design/background-themes';
+import type { WcagLevel } from '../../../lib/design/contrast';
+import { designSystem } from '../../../lib/design/design-tokens';
+import { themeContrast } from '../../../lib/design/theme-contrast';
+import './ThemeGallery.css';
+
+export interface Props {
+  /* How the ratios are measured, shown above the cards. */
+  method: string;
+  sample: { eyebrow: string; heading: string; body: string };
+  labels: Record<'surface' | 'texture' | 'solid' | 'ink' | 'filter' | 'veil' | 'contrast' | 'none', string>;
+  contrastLabels: Record<WcagLevel, string>;
+}
+
+const { method, sample, labels, contrastLabels } = Astro.props;
+
+const themes = await Promise.all(
+  THEME_NAMES.map(async (name) => {
+    const def = THEMES[name];
+    const surface = tileSurface(def);
+    return { name, kind: def.background.kind, ...surface, ...(await themeContrast(designSystem, name)) };
+  }),
+);
+---
+
+<div class="theme-gallery">
+  <p class="theme-gallery-method">{method}</p>
+  <ul class="theme-gallery-list">
+    {themes.map((t) => (
+      <li class="theme-gallery-item">
+        <Tile theme={t.name} class="theme-gallery-tile">
+          <span class="tile-eyebrow">{sample.eyebrow}</span>
+          <span class="tile-label">{sample.heading}</span>
+          <span class="tile-body">{sample.body}</span>
+        </Tile>
+        <div class="theme-gallery-info">
+          <h3 class="theme-gallery-name">{t.name}</h3>
+          <dl class="theme-gallery-specs">
+            <div>
+              <dt>{labels.surface}</dt>
+              <dd>{t.kind === 'texture' ? labels.texture : labels.solid}</dd>
+            </div>
+            <div>
+              <dt>{labels.ink}</dt>
+              <dd>
+                <code>{t.ink}</code>
+              </dd>
+            </div>
+            <div>
+              <dt>{labels.filter}</dt>
+              <dd>
+                <code>{t.filter ?? labels.none}</code>
+              </dd>
+            </div>
+            <div>
+              <dt>{labels.veil}</dt>
+              <dd>
+                <code>{t.veil ?? labels.none}</code>
+              </dd>
+            </div>
+            <div>
+              <dt>{labels.contrast}</dt>
+              <dd>
+                <ContrastBadge ratio={t.ratio} labels={contrastLabels} />
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>

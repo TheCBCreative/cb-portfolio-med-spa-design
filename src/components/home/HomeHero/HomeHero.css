@@ -1,0 +1,436 @@
+/* HomeHero: homepage photo slideshow with the headline and calls to action.
+   The slide, zoom and dot @keyframes are generated in HomeHero.astro from the slide timing. */
+
+/* Hero shell */
+.home-hero {
+  position: relative;
+  /* Kept short (600px at most) so the next section peeks in above the fold. */
+  min-height: calc(min(600px, 74svh) + var(--hero-home-foot));
+  /* Same space under the header bar as above the info strip, so the content sits centered between them. */
+  padding: calc(var(--nav-h) + var(--space-lg)) var(--pad-x)
+    calc(var(--hero-home-strip) + var(--space-lg) + var(--hero-home-foot));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Left-aligned at every width. */
+  align-items: flex-start;
+  text-align: left;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg-inverse);
+  /* Dissolve the foot zone into the marble page behind it, so there's no hard
+     edge where the hero ends. Starts exactly at the info strip's bottom edge
+     (the strip ends --hero-home-foot above the hero's), so no strip row fades. */
+  -webkit-mask-image: linear-gradient(180deg, black calc(100% - var(--hero-home-foot)), transparent 100%);
+  mask-image: linear-gradient(180deg, black calc(100% - var(--hero-home-foot)), transparent 100%);
+}
+
+/* Media + vignette */
+.home-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.home-hero-slide {
+  position: absolute;
+  inset: 0;
+  /* Hidden until this slide's delay elapses. */
+  opacity: 0;
+  animation-name: home-hero-fade;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  /* Cycle length and per-slide delay come from the real slide count: --slide-cycle on .home-hero, --slide-delay per slide. */
+  animation-duration: var(--slide-cycle);
+  animation-delay: var(--slide-delay, 0s);
+}
+
+.home-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Softens the brightest highlights (lamps, windows, white linens) so the overlay can stay light. */
+  filter: brightness(0.9) saturate(0.95);
+  transition: opacity var(--duration-slow) var(--ease-out); /* the late-photo fade-up below */
+}
+
+/* Phones get a portrait crop already centred on the subject; wider screens show the full photo,
+   so it is positioned on the same focus point (set per slide in the content). */
+@media (min-width: 640px) {
+  .home-hero-slide img {
+    object-position: var(--focus, 50%) 50%;
+  }
+}
+
+/* A slow push-in on each photo, like a camera moving into the scene. Same clock as the fade. */
+.home-hero-slide:not(.home-hero-slide-static) img {
+  animation: home-hero-zoom var(--slide-cycle) linear var(--slide-delay, 0s) infinite;
+  will-change: transform;
+}
+
+/* A later slide whose photo is still downloading when its turn comes (HomeHero.ts): it fades up
+   once it arrives rather than popping in over the slide below. */
+.home-hero-slide img.is-loading {
+  opacity: 0;
+}
+
+/* A different focal point and drift per slide, so it reads like a slow camera move
+   rather than the same zoom four times. */
+.home-hero-slide:nth-child(4n + 1) img {
+  transform-origin: 55% 50%;
+  --pan-x: -2.5%;
+  --pan-y: -1%;
+}
+
+.home-hero-slide:nth-child(4n + 2) img {
+  transform-origin: 30% 40%;
+  --pan-x: 2%;
+  --pan-y: 1%;
+}
+
+.home-hero-slide:nth-child(4n + 3) img {
+  transform-origin: 70% 55%;
+  --pan-x: -2%;
+  --pan-y: 0%;
+}
+
+.home-hero-slide:nth-child(4n + 4) img {
+  transform-origin: 50% 70%;
+  --pan-x: 1.5%;
+  --pan-y: -1.5%;
+}
+
+.home-hero-slide-static {
+  opacity: 1;
+  animation: none;
+}
+
+/* Darkens the image so the headline has guaranteed contrast regardless of which slide is showing. */
+/* Above every slide: the crossfade lifts slides to z-index 1–2, so the scrim needs its own layer. */
+/* Kept light so the photo reads as calm and natural: a soft wash over the whole photo,
+   a deeper but still gentle tone behind the left text column, and more weight only at the
+   info strip. Measured 4.5:1 or better behind every slide's text (see the PR notes). */
+.home-hero-vignette {
+  --wash-top: 16%;
+  --wash-mid: 22%;
+  --wash-strip: 64%;
+  --side-in: 46%;
+  --side-mid: 18%;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    /* Cream fade in the foot zone only (below the info strip), so the hero hands off to the page below. */
+    linear-gradient(
+      180deg,
+      transparent calc(100% - var(--hero-home-foot)),
+      color-mix(in srgb, var(--bg) 82%, transparent) 100%
+    ),
+    /* Behind the text column on the left, clear by the right third. */
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--hero-scrim) var(--side-in), transparent) 0%,
+        color-mix(in srgb, var(--hero-scrim) var(--side-mid), transparent) 45%,
+        transparent 70%
+      ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--hero-scrim) var(--wash-top), transparent) 0%,
+      color-mix(in srgb, var(--hero-scrim) var(--wash-mid), transparent) 50%,
+      color-mix(in srgb, var(--hero-scrim) var(--wash-strip), transparent) calc(100% - var(--hero-home-foot)),
+      color-mix(in srgb, var(--hero-scrim) var(--wash-strip), transparent) 100%
+    );
+}
+
+/* Phones: the text runs the full width (the side shading can't reach it) and the info strip
+   stacks two rows deep, so the wash is a little deeper there. */
+@media (max-width: 767px) {
+  .home-hero-vignette {
+    --wash-mid: 32%;
+    --wash-strip: 72%;
+    --side-in: 34%;
+    --side-mid: 26%;
+  }
+}
+
+/* Content */
+/* Two columns — headline on the left, supporting body/CTAs on the right. */
+.home-hero-inner {
+  position: relative;
+  width: 100%;
+  max-width: 940px; /* two columns that still read as one block */
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: var(--space-xl);
+  text-align: left;
+}
+
+/* No gap: the eyebrow's margin (--eyebrow-gap-title) sets the space to the headline. */
+.home-hero-heading-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero-support-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+/* Tablet and up: one left-aligned column (headline, then intro and buttons).
+   It used to switch to two columns at 768 and back to one at 1024. */
+@media (min-width: 768px) {
+  .home-hero {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Scaling rhythm: headline → intro 32–48px, intro → buttons 24–32px. Kept tight so the hero stays short. */
+  .home-hero .home-hero-inner {
+    max-width: none;
+    grid-template-columns: 1fr;
+    gap: clamp(var(--space-lg), 2.5vw, var(--space-xl));
+  }
+
+  .home-hero .home-hero-support-col {
+    margin-top: 0;
+    gap: clamp(var(--space-md), 2vw, var(--space-lg));
+  }
+
+  .home-hero .home-hero-heading-col h1 {
+    font-size: clamp(3.5rem, 6vw, 5.25rem); /* 56 → 84 */
+    width: min(62rem, 100%); /* wide enough for each headline line to stay whole */
+    max-width: none;
+  }
+
+  .home-hero .home-hero-body {
+    align-self: flex-start;
+    text-align: left;
+    max-width: 35rem; /* lede measure at the larger lede size */
+    font-size: var(--type-lede);
+  }
+}
+
+/* Phones: sized from the width available, so the italic second line ("Refreshed by nature.",
+   about 7.4× the font size wide) always fits on one line: two lines in all, as on desktop. */
+.home-hero h1 {
+  font-size: clamp(2.25rem, calc((100vw - 2 * var(--pad-x)) / 7.6), 3.75rem);
+  line-height: 1.15; /* a little more air than the display default between the two lines */
+  color: var(--text-inverse);
+  text-wrap: balance;
+  text-shadow: 0 4px 20px color-mix(in srgb, var(--near-black) 45%, transparent);
+}
+
+/* The emphasized words in the headline, on their own line. */
+.home-hero h1 em {
+  display: block;
+  font-style: italic;
+}
+
+@keyframes home-hero-wipe {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(12px);
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Negative margins keep the mask's padding out of the layout at the sides and below. Not above:
+   there it would eat into the eyebrow's gap, which is measured to this box. */
+.home-hero-wipe {
+  padding: 0.2em 0.5em;
+  margin: 0 -0.5em -0.2em;
+  /* 2.5x wide with a soft edge: the reveal moves at an even pace across the line. */
+  -webkit-mask-image: linear-gradient(90deg, black 0%, black 40%, transparent 58%, transparent 100%);
+  mask-image: linear-gradient(90deg, black 0%, black 40%, transparent 58%, transparent 100%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation-name: home-hero-wipe;
+  animation-duration: var(--wipe-duration);
+  animation-delay: var(--wipe-delay);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+
+.home-hero-body {
+  /* A step down from body-lg — at 16px over a photo it competed with the headline instead of supporting it. */
+  font-size: var(--type-body);
+  line-height: var(--leading-normal);
+  color: var(--text-inverse-soft);
+  max-width: 46ch;
+  /* Left-aligned like the eyebrow and headline above it, at every width. */
+  align-self: flex-start;
+  text-align: left;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-xs);
+  justify-content: flex-start;
+  margin-top: var(--space-2xs);
+}
+
+/* Secondary action is a quiet underlined link, not a button. */
+.home-hero-link {
+  /* align-self: .home-hero-actions stretches its children, which would push the underline to the row's foot. */
+  align-self: center;
+  padding: 0 0 var(--space-3xs);
+  line-height: 1.2;
+  margin-left: var(--space-sm);
+  color: var(--text-inverse);
+  border-bottom: 1px solid var(--text-inverse);
+  white-space: nowrap;
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 65%, transparent);
+}
+
+.home-hero-actions .cta {
+  white-space: nowrap;
+}
+
+/* Carousel indicators */
+/* A small vertical indicator at the right edge of the hero content, out of the text column, so the
+   info strip can sit higher. */
+.home-hero-dots {
+  position: absolute;
+  top: 50%;
+  right: 0; /* the text block's right edge, in line with the info strip's */
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  transform: translateY(-50%);
+}
+
+.home-hero-dots span {
+  /* Slim vertical ticks, one per slide. */
+  width: 2px;
+  height: 20px;
+  background: color-mix(in srgb, var(--text-inverse) 35%, transparent);
+  animation-name: home-hero-dot;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease;
+  animation-duration: var(--slide-cycle);
+  animation-delay: var(--slide-delay, 0s);
+}
+
+/* The hero keeps its own clock: each fade follows the headline wipe, with its delay set
+   inline in HomeHero.astro, rather than the sitewide entrance steps. */
+.home-hero .load-fade-in {
+  animation-duration: 1s;
+  animation-delay: var(--fade-delay, 0s);
+}
+
+/* Responsive */
+/* Mobile */
+
+@media (max-width: 1023px) {
+  .home-hero {
+    padding-top: calc(var(--nav-h) + var(--space-md));
+    padding-bottom: calc(var(--hero-home-strip) + var(--space-md) + var(--hero-home-foot));
+  }
+}
+
+@media (max-width: 767px) {
+  .home-hero {
+    min-height: 583px; /* the shortest hero that still fits the two-line headline and both buttons */
+    /* The eyebrow sits a standard gap under the phone header, rather than floating lower. */
+    padding: calc(var(--nav-h-condensed) + var(--space-md)) var(--pad-x)
+      calc(var(--hero-home-strip) + var(--space-md) + var(--hero-home-foot));
+  }
+
+  /* Breathing room under the headline. Its reveal mask pulls it 0.2em into this gap
+     (.home-hero-wipe), so the gap is a step larger than it looks. */
+  .home-hero-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .home-hero h1 {
+    line-height: 1.22;
+  }
+
+  .home-hero-actions {
+    margin-top: var(--space-sm);
+  }
+}
+
+@media (max-width: 639px) {
+  .home-hero {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .home-hero-inner {
+    align-items: flex-start;
+  }
+
+  .home-hero h1 {
+    max-width: none;
+  }
+
+  .home-hero-dots {
+    align-self: flex-start;
+  }
+
+  /* Full-width stacked CTAs — a phone pattern, not a tablet one. */
+  .home-hero-actions {
+    flex-direction: column;
+    align-self: stretch;
+    gap: var(--space-2xs);
+  }
+
+  /* .cta is inline-flex and defaults to flex-start, so the label would sit hard left in a stretched button. */
+  .home-hero-actions .cta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .home-hero-link {
+    margin-left: 0;
+    align-self: center;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-wipe {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Show one slide only, with no zoom. (Matches the zoom rule's selector so it wins.) */
+  .home-hero-slide,
+  .home-hero-slide:not(.home-hero-slide-static) img {
+    animation: none;
+  }
+
+  .home-hero-slide {
+    opacity: 0;
+  }
+
+  .home-hero-slide:first-child {
+    opacity: 1;
+  }
+
+  .home-hero-dots {
+    display: none;
+  }
+}

@@ -1,0 +1,44 @@
+---
+import './Cta.css';
+
+export interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'outline' | 'cream' | 'light' | 'ghost';
+  target?: string;
+  rel?: string;
+  class?: string;
+  style?: string;
+  /* Visually hidden suffix for screen readers, e.g. */
+  srText?: string;
+  /* Narrow-screen label; the full label is kept as the accessible name. */
+  shortLabel?: string;
+}
+
+const { href, label, variant = 'primary', target, rel, class: cls, style, srText, shortLabel } = Astro.props;
+---
+
+<a
+  class:list={['cta', `cta--${variant}`, 'sweep-btn', cls]}
+  href={href}
+  target={target}
+  rel={rel}
+  style={style}
+  aria-label={shortLabel ? label : undefined}
+  data-label={label}
+  data-label-short={shortLabel}
+>
+  {shortLabel ? (
+    <>
+      <span class="cta-full" aria-hidden="true">
+        {label}
+      </span>
+      <span class="cta-short" aria-hidden="true">
+        {shortLabel}
+      </span>
+    </>
+  ) : (
+    label
+  )}
+  {srText && <span class="sr-only">{srText}</span>}
+</a>

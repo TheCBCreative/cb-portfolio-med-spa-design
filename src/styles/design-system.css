@@ -1,0 +1,514 @@
+/* Design system: every token, plus a few shared classes.
+
+   Colors come in two layers:
+   1. Palette: raw named colors. Re-theme by changing these values.
+   2. Roles: what a color is for (--bg, --text, --accent, --focus-ring …), each pointing at the palette.
+   Components use roles, never palette names, so a role can move to another color in one place.
+   The exceptions are the .bg-stone / .bg-walnut / .bg-pine theme fills below, which are named for their color.
+
+   Type: a small shared scale lives here. A size only one component uses stays in that component.
+
+   Contrast ratios for every role pair and background theme are measured at build time and shown on
+   /styleguide/, so they aren't repeated in comments here. */
+
+:root {
+  /* Palette */
+  --cream: #f4f2ee;
+  --white: #faf9f6; /* only the fade at the top of the full-page treatment view */
+  --stone: #e5e1d9;
+  --sand: #d2ccc1;
+  --warm-gray: #5d5850;
+  --warm-gray-light: #625d55;
+  --charcoal: #211c18;
+  --pine: #2f4a3c;
+  --pine-deep: #1c2e25;
+  --moss: #4f7461; /* primary button hover */
+  --walnut: #5e3f2b;
+  /* Darks used only as translucent overlays, written color-mix(in srgb, var(--x) 30%, transparent). */
+  --near-black: #121a16; /* shadows and the nav scrim */
+  --scrim: #18201b; /* photo overlays */
+  --hero-scrim: #2b2620; /* hero overlays: a soft warm umber */
+
+  /* Roles: surfaces */
+  --bg: var(--cream); /* page, cards, panels, inputs */
+  --bg-alt: var(--stone); /* quieter bands and hovered rows */
+  --bg-band: var(--pine); /* call-to-action bands */
+  --bg-inverse: var(--pine-deep);
+
+  /* Roles: text */
+  --text: var(--charcoal); /* also the ink for translucent dividers and shadows on light surfaces */
+  --text-muted: var(--warm-gray);
+  --text-subtle: var(--warm-gray-light);
+  --text-inverse: var(--cream); /* text, lines and marks on dark surfaces and photos */
+  --text-inverse-soft: var(--stone); /* secondary text on dark surfaces and photos */
+  --text-muted-inverse: var(--sand); /* muted text on dark surfaces */
+
+  /* Roles: lines, accents, buttons, focus */
+  --border: var(--sand); /* hairlines, dividers, card outlines */
+  --accent: var(--pine); /* links, icons, active tabs, outline buttons */
+  --accent-strong: var(--pine-deep); /* hover and emphasis */
+  --accent-warm: var(--walnut); /* eyebrows, numerals, warm rules */
+  --button-primary-bg: var(--pine);
+  --button-primary-hover: var(--moss);
+  --focus-ring: var(--pine);
+  --focus-ring-strong: var(--pine-deep); /* 3px rings on tabs, tiles and close buttons */
+  --focus-ring-inverse: var(--cream); /* on dark surfaces */
+
+  /* Fonts */
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --font-eyebrow: 'Work Sans', var(--sans);
+
+  /* Type scale (font-size). Fluid sizes run phone → desktop. */
+  --type-hero: clamp(3.75rem, 7vw, 6.25rem); /* 60 → 100 page heroes */
+  --type-display-xl: clamp(3.75rem, 6.2vw, 5.5rem); /* 60 → 88 h1 */
+  --type-display-lg: clamp(3.25rem, 5.4vw, 4.75rem); /* 52 → 76 major h2 */
+  --type-display-md: clamp(3rem, 4.4vw, 3.75rem); /* 48 → 60 minor h2 */
+  --type-display-sm: clamp(2.5rem, 3.4vw, 3rem); /* 40 → 48 small h2, h3, stats */
+  --type-display-xs: clamp(2.125rem, 2.4vw, 2.375rem); /* 34 → 38 h4, card titles */
+  --type-card-title: clamp(1.75rem, 1.4rem + 0.9vw, 2.125rem); /* 28 → 34 card, tier and retailer titles */
+  --type-title-sm: clamp(1.75rem, 2vw, 2rem); /* 28 → 32 tab labels, featured quote */
+  --type-name-lg: clamp(1.375rem, 1rem + 1.2vw, 1.875rem); /* 22 → 30 team and post card names */
+  --type-quote: clamp(1.125rem, 1.6vw, 1.375rem); /* 18 → 22 pull quotes; 21 on phones */
+  --type-lede: 18px; /* 20 on phones */
+  --type-body-lg: 1.0625rem; /* 17 */
+  --type-body: 1rem; /* 16 */
+  --type-body-xs: 0.875rem; /* 14 breadcrumbs, notes, small UI labels */
+  --type-body-sm: 0.8125rem; /* 13 */
+  --type-eyebrow: 1.0625rem; /* 17 section eyebrows; 18 on phones */
+  --type-label: 0.6875rem; /* 11 small caps labels: tags, meta, counts; 12 on phones */
+
+  /* Line heights */
+  --leading-tight: 1.1; /* display */
+  --leading-snug: 1.35; /* subheads, quotes */
+  --leading-normal: 1.65; /* body */
+
+  /* Tracking (letter-spacing) */
+  --tracking-display: 0.005em; /* hero, philosophy, concern-view titles */
+  --tracking-title: 0.025em; /* card/tile titles, tabs, FAQ questions, h3/h4 */
+  --tracking-eyebrow: 0.24em; /* 0.18em on phones, so the larger caps still fit one line */
+  --tracking-cta: 0.04em;
+
+  /* Spacing */
+  --tap-size: 44px; /* minimum touch target: close buttons, links, icon buttons */
+  --tap-size-min: 24px; /* WCAG 2.5.8 floor for small inline targets: footer, breadcrumb and sub-menu links */
+  --space-3xs: 0.25rem; /* 4 */
+  --space-2xs: 0.5rem; /* 8 */
+  --space-xs: 0.75rem; /* 12 */
+  --space-sm: 1rem; /* 16 */
+  --space-md: 1.5rem; /* 24 */
+  --space-lg: 2rem; /* 32 */
+  --space-xl: 3rem; /* 48 */
+  --space-2xl: 4rem; /* 64 — section padding, and the page gutter above 1280 via --pad-x */
+  --space-3xl: 6rem; /* 96 */
+  --eyebrow-gap: var(--space-md); /* eyebrow → section heading (h2/h3) */
+  --eyebrow-gap-title: var(--space-lg); /* eyebrow → page or hero title (.eyebrow-ridge--title) */
+
+  /* Radii */
+  --radius-sharp: 2px;
+  --radius: 4px;
+  --radius-tile: 8px;
+  --radius-photo: 0.75rem; /* soft corners on photography (About team and gallery) */
+  --radius-pill: 20px;
+
+  /* Shadows */
+  --shadow-elevated: 0 4px 4px color-mix(in srgb, var(--near-black) 25%, transparent);
+  --shadow-card:
+    0 16px 32px color-mix(in srgb, var(--near-black) 10%, transparent),
+    0 8px 16px color-mix(in srgb, var(--near-black) 14%, transparent);
+  --shadow-lifted:
+    0 48px 40px color-mix(in srgb, var(--near-black) 15%, transparent),
+    0 24px 24px color-mix(in srgb, var(--near-black) 35%, transparent);
+
+  /* Icons */
+  --icon-sm: 18px; /* line icons: social links, carousel arrows */
+  --icon-button: 40px; /* round social link buttons */
+  --icon-bar-w: 26px; /* the two-line menu and close icons */
+  --icon-bar-gap: 6px; /* space between those two lines */
+  --brand-mark: 44px; /* the peaks-and-ring mark beside the header wordmark */
+
+  /* Brand marks, drawn from the logo (public/icons/cascade-logo.svg) without its lettering. Used as
+     masks over currentColor, so each takes the color of the text around it. */
+  --mark-peaks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 30 52 30'%3E%3Cpath d='M70 30 82 56H58Z'/%3E%3Cpath d='M54 40 64 60H44ZM86 40 96 60H76Z' fill-opacity='.75'/%3E%3C/svg%3E"); /* the three peaks: every eyebrow */
+  --mark-brand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='70' cy='70' r='66' stroke-width='4'/%3E%3Ccircle cx='70' cy='70' r='58' stroke-width='1.75'/%3E%3C/g%3E%3Cg transform='translate(70 73) scale(1.85) translate(-70 -45)'%3E%3Cpath d='M70 30 82 56H58Z'/%3E%3Cpath d='M54 40 64 60H44ZM86 40 96 60H76Z' fill-opacity='.75'/%3E%3C/g%3E%3C/svg%3E"); /* the peaks in the double ring: the header */
+
+  /* Layout */
+  --max-w: 1280px; /* content width: header, heroes and section inners line up on it */
+  --measure: 44rem; /* reading width for a block of text */
+  --measure-intro: 680px; /* a centered heading with its intro */
+  --measure-short: 38rem; /* one paragraph of large body text */
+  --tile-min-h: 15rem; /* services and concern tiles on phones, so long titles fit */
+  --tile-h: 18.75rem; /* services and concern tiles from 1024 */
+  --scroll-hint-h: 56px; /* the fade behind the scroll cue at the foot of dialogs and treatment views */
+  --gutter: 1.5rem; /* 24 — mobile page edge */
+  --gutter-fluid: clamp(
+    var(--gutter),
+    4vw,
+    2rem
+  ); /* page edge that widens to 32 on larger screens (header, service pages) */
+  /* Resolves to --gutter below 1280, grows with viewport above it. */
+  --pad-x: max(var(--gutter), calc((100vw - var(--max-w)) / 2 + var(--space-2xl)));
+  /* <main> offsets by these on solid-header pages (nav is fixed). */
+  --nav-h: 96px;
+  --nav-h-condensed: 72px;
+  --nav-h-compact: 64px; /* the phone header once it turns solid */
+  /* Side menu panel: shared by SiteMenu (the panel) and Header (lines the Book button up with its links). */
+  --nav-menu-w: min(400px, 86vw);
+  --nav-menu-pad: var(--space-lg);
+  --hero-home-foot: 7rem; /* homepage hero: fade zone under the info strip */
+  --hero-home-strip: 7rem; /* homepage info strip, laid over the hero's foot (two rows below 1024) */
+  --footer-fade: 56px; /* the footer's soft fade, laid over the bottom of the section above */
+
+  /* Viewport + safe areas */
+  --vh-dynamic: 100vh;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Motion. Entrances ease out; state changes (open, close, widen) ease in and out.
+     Special loops (the home hero slideshow, scroll cues) keep their own timing locally. */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-quick: 0.25s; /* hover and focus feedback */
+  --duration-base: 0.4s; /* state changes: menu, dialogs, tabs, the header */
+  --duration-slow: 0.8s; /* large surfaces: page crossfade, photo zoom, a card widening */
+  --duration-entrance: 1.4s; /* scroll reveals */
+  --duration-banner: 2s; /* page-load entrance of banners and above-the-fold content */
+  --stagger-banner: 0.25s; /* between steps of the page-load entrance */
+  --stagger-row: 90ms; /* between items revealed together (reveal.js and lib/tile-reveal.ts cap the run) */
+  --travel: 16px; /* how far entering content rises */
+
+  /* Stacking. Layers inside a single component stay as small literals (1–6). */
+  --z-sticky: 20;
+  --z-overlay: 90;
+  --z-overlay-top: 95;
+  --z-nav-scrim: 98;
+  --z-nav-menu: 99;
+  --z-header: 100;
+  --z-modal: 110;
+  --z-top: 9999;
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  :root {
+    --type-quote: 1.3125rem; /* 21 */
+    --type-lede: 1.25rem; /* 20 */
+    --type-eyebrow: 1.125rem; /* 18 */
+    --type-label: 0.75rem; /* 12 */
+    --tracking-eyebrow: 0.18em;
+    --nav-menu-w: min(360px, 88vw);
+    --nav-menu-pad: var(--gutter);
+    --travel: 10px;
+  }
+}
+
+/* Below 1024 the homepage info strip wraps to two rows. */
+@media (max-width: 1023px) {
+  :root {
+    --hero-home-strip: 11rem;
+  }
+}
+
+@supports (height: 100svh) {
+  :root {
+    --vh-dynamic: 100dvh;
+  }
+}
+
+/* Theme textures */
+.texture-bg,
+.texture-layer::after {
+  background-image: var(--texture-mobile);
+  background-size: cover;
+  background-position: center;
+  filter: var(--texture-filter, none);
+}
+.texture-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+@media (min-width: 768px) {
+  .texture-bg,
+  .texture-layer::after {
+    background-image: var(--texture-desktop);
+  }
+}
+
+/* Typography base */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--text);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-title);
+}
+
+h1,
+h2 {
+  letter-spacing: var(--tracking-display);
+}
+
+h1 {
+  font-size: var(--type-display-xl);
+}
+h2 {
+  font-size: var(--type-display-lg);
+}
+h3 {
+  font-size: var(--type-display-sm);
+}
+h4 {
+  font-size: var(--type-display-xs);
+  line-height: var(--leading-snug);
+}
+
+@media (max-width: 767px) {
+  h2 {
+    font-size: var(--type-display-sm);
+  }
+}
+
+/* One eyebrow for every section label: the logo's three peaks + wide-tracked caps. */
+.eyebrow-ridge {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0;
+  font-family: var(--font-eyebrow, var(--sans));
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--accent-warm);
+}
+/* The eyebrow owns the space to the heading below it, so containers add no gap between the two
+   (where a container's gap would, the pair sits in an <hgroup>). */
+.eyebrow-ridge:has(+ :is(h1, h2, h3, h4, h5, h6)) {
+  margin-block-end: var(--eyebrow-gap);
+}
+/* Above a page or hero title, including one rendered as a <p>. */
+.eyebrow-ridge.eyebrow-ridge--title {
+  margin-block-end: var(--eyebrow-gap-title);
+}
+/* On a photo: lighter and a touch smaller, in softened cream. */
+.eyebrow-ridge--photo {
+  font-size: clamp(0.75rem, 0.9vw, 0.8125rem);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text-inverse) 85%, transparent);
+  text-shadow: var(--shadow-elevated);
+}
+.eyebrow-ridge::before {
+  content: '';
+  flex: none;
+  width: 1.5em;
+  height: 0.87em; /* the peaks' own 52:30 proportion */
+  background: currentColor;
+  -webkit-mask: var(--mark-peaks) center / contain no-repeat;
+  mask: var(--mark-peaks) center / contain no-repeat;
+}
+
+/* Crackled marble page background for the services pages. */
+.has-marble::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg) url('/images/textures/crackled-marble-page-mobile.webp') center / cover no-repeat;
+}
+@media (min-width: 768px) {
+  .has-marble::before {
+    background-image: url('/images/textures/crackled-marble-page-desktop.webp');
+  }
+}
+
+/* Shared section utilities */
+
+/* Solid theme fills, named in lib/background-themes.ts (stone-solid, walnut-solid,
+   pine-solid) and applied to tiles and sections. */
+.bg-stone {
+  background-color: var(--stone);
+}
+
+.bg-walnut {
+  background-color: var(--walnut);
+}
+
+.bg-pine {
+  background-color: var(--pine);
+}
+
+/* Separator between inline items (concern lists, contact line, post meta): a short
+   rule instead of a middle dot. Rendered by ui/Separator/Separator.astro, and by ServiceSearch.ts. */
+.sep {
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin: 0 0.75em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* Drop shadow for text sitting on a photo or texture (headlines, eyebrows, modality tags). */
+.text-elevated {
+  text-shadow: var(--shadow-elevated);
+}
+
+/* Scrolling tab rows: the masked edge fades only where more tabs are hidden (lib/tab-fade.ts). */
+[data-fade-start] {
+  --fade-l: 2rem;
+}
+
+[data-fade-end] {
+  --fade-r: 2rem;
+}
+
+/* Sliding tab underline */
+.ink-tabs {
+  position: relative;
+}
+
+.ink-tabs[data-ink]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: var(--ink-bottom, -1px);
+  width: var(--ink-w, 0);
+  height: var(--ink-h, 2px);
+  background: var(--accent);
+  transform: translateX(var(--ink-x, 0));
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    width var(--duration-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.ink-tabs[data-ink] [aria-selected='true'],
+.ink-tabs[data-ink] [aria-pressed='true'] {
+  border-bottom-color: transparent;
+}
+
+/* Scrollbar (the standard scrollbar-color is set on html under Base, below) */
+html::-webkit-scrollbar {
+  width: 10px;
+}
+html::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+html::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--text);
+}
+
+/* Base / reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--accent) var(--bg);
+}
+
+body {
+  overflow-anchor: none;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  overflow-x: clip;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-top);
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text selection */
+::selection {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+/* Focus styles */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Fixed-nav offset */
+.has-fixed-nav {
+  padding-top: var(--nav-h-condensed);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-sm);
+  z-index: var(--z-top);
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  padding: var(--space-2xs) var(--space-md);
+  font-size: var(--type-body);
+  font-family: var(--sans);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: top var(--duration-quick);
+}
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

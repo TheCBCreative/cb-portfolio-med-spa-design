@@ -1,0 +1,45 @@
+---
+import Cta from '../../ui/Cta/Cta.astro';
+import './ServicePhilosophy.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  body: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { eyebrow, headline, body, ctaLabel, ctaHref } = Astro.props;
+
+const marked = headline.match(/^(.*?)\s*\*(.+)\*\s*$/);
+const parts = headline.split(',');
+const split = !marked && parts.length === 2;
+---
+
+<section class="service-philosophy" aria-label={eyebrow}>
+  <div class="service-philosophy-inner reveal">
+    <h2 class="service-philosophy-headline">
+      {marked ? (
+        <>
+          {marked[1]} <br />
+          <em>{marked[2]}</em>
+        </>
+      ) : split ? (
+        <>
+          {parts[0]}, <br />
+          <em>{parts[1].trim()}</em>
+        </>
+      ) : (
+        headline
+      )}
+    </h2>
+
+    <div class="service-philosophy-copy">
+      {body.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+      <Cta class="service-philosophy-cta" href={ctaHref} label={ctaLabel} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+/* ButtonGallery: one surface panel per variant, its name and use underneath. */
+
+.button-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-xl) var(--space-md);
+  list-style: none;
+}
+
+.button-gallery-item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3xs);
+}
+
+.button-gallery-surface {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 9rem; /* room for the surface's texture to show around the button */
+  margin-bottom: var(--space-xs);
+  padding: var(--space-md);
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+}
+
+.button-gallery-surface--page {
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.button-gallery-name {
+  font-size: var(--type-body-xs);
+  font-weight: 600;
+}
+
+.button-gallery-use {
+  font-size: var(--type-body-xs);
+  color: var(--text-muted);
+}
+
+.button-gallery-notes {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: var(--measure);
+  padding-left: var(--space-md);
+  color: var(--text-muted);
+}

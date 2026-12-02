@@ -1,0 +1,88 @@
+---
+/* Slide-in site menu: the dimmed scrim and the side panel. Opened and closed by Header.ts through the data-nav-* hooks. */
+
+import { getCollection } from 'astro:content';
+import Separator from '../../ui/Separator/Separator.astro';
+import { business } from '../../../lib/content/business';
+import { navLinks, footerLinks } from '../../../lib/content/navigation';
+import './SiteMenu.css';
+
+const currentPath = Astro.url.pathname;
+
+const serviceLinks = (await getCollection('services'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((service) => ({ label: service.data.name, href: `/services/${service.id}` }));
+
+/* Trailing-slash-insensitive, so /about and /about/ both mark Our Story. */
+const isCurrent = (href: string) => {
+  const a = currentPath.replace(/\/+$/, '') || '/';
+  const b = href.replace(/\/+$/, '') || '/';
+  return a === b;
+};
+
+/* The small links skip anything already in the main list (Contact), so nothing appears twice. */
+const mainHrefs = new Set(navLinks.map((link) => link.href.replace(/\/+$/, '')));
+const moreLinks = footerLinks.filter((link) => !mainHrefs.has(link.href.replace(/\/+$/, '')));
+/* Four or fewer fit on one row; more split in half. */
+const firstRowCount = moreLinks.length <= 4 ? moreLinks.length : Math.ceil(moreLinks.length / 2);
+---
+
+<div class="site-menu-scrim" data-nav-scrim aria-hidden="true"></div>
+
+<aside class="site-menu" id="site-menu" data-nav-menu aria-label="Site menu" aria-hidden="true" inert>
+  <nav class="site-menu-links" aria-label="Main">
+    {navLinks.map((link) =>
+      link.href === '/services' ? (
+        <div class="site-menu-group">
+          {/* Services is always expanded — no accordion toggle. */}
+          <div class="site-menu-group-row">
+            <span class="site-menu-group-label">{link.label}</span>
+          </div>
+
+          <div class="site-menu-sublinks-wrap is-open">
+            <ul class="site-menu-sublinks">
+              <li>
+                <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                  All services
+                </a>
+              </li>
+              {serviceLinks.map((service) => (
+                <li>
+                  <a href={service.href} aria-current={isCurrent(service.href) ? 'page' : undefined}>
+                    {service.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : (
+        <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ),
+    )}
+  </nav>
+
+  <div class="site-menu-bottom">
+    <div class="site-menu-footer-divider" aria-hidden="true" />
+    <nav class="site-menu-footer-links" aria-label="More">
+      {moreLinks.map((link, i) => (
+        <>
+          {/* Row break after the first half, so the links sit 3 / 2 rather than 4 / 1;
+              the site's thin rule separates links within a row. */}
+          {i === firstRowCount && <span class="site-menu-footer-break" aria-hidden="true" />}
+          {i > 0 && i !== firstRowCount && <Separator />}
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        </>
+      ))}
+    </nav>
+
+    {/* Full-color artwork on the light cream panel. */}
+    <a class="site-menu-brand" href="/" aria-label={`${business.name} — home`}>
+      <img src={business.logo} alt="" width="64" height="64" />
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,284 @@
+/* SiteMenu: the slide-in panel and the scrim behind it. */
+
+/* Scrim */
+/* Sits behind the panel, dims the rest of the page, and is the "click outside to close" target. */
+.site-menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-nav-scrim);
+  /* Light dim (was 0.5) so the open menu keeps the airy, hero-overlay feel rather than blacking out the page. */
+  background: color-mix(in srgb, var(--near-black) 20%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-base) var(--ease-in-out),
+    visibility var(--duration-base);
+}
+
+.site-menu-scrim.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Side panel */
+/* Overlaps page content rather than pushing it — position:fixed against the viewport, not a layout column. */
+.site-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-nav-menu);
+  width: var(--nav-menu-w);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-md);
+  /* Clears the header bar; on short screens the bar's height is what the content has to give up. */
+  padding: calc(min(var(--nav-h), 10dvh) + var(--space-xs)) var(--nav-menu-pad) var(--space-md);
+  /* Solid cream: the site's own surface (same as the solid header). Fully opaque so
+     nothing on the page ghosts through the links; pine marks hover and the current page. */
+  background: var(--bg);
+  border-left: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: -24px 0 48px color-mix(in srgb, var(--near-black) 25%, transparent);
+  /* The nested services can push this past viewport height on a short phone. */
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    opacity var(--duration-base) var(--ease-in-out),
+    transform var(--duration-base) var(--ease-in-out),
+    visibility var(--duration-base);
+  /* Pine for hover and the current page (5.3:1 on cream). */
+  --menu-accent: var(--accent);
+}
+
+.site-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.site-menu-brand {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  /* .site-menu-bottom's own gap already spaces this from the footer links above it — no extra margin needed on top. */
+}
+
+.site-menu-brand img {
+  /* Logo mark, smaller on short screens. */
+  width: min(72px, 7.5dvh);
+  height: min(72px, 7.5dvh);
+  object-fit: contain;
+}
+
+.site-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: min(var(--space-xs), 0.9dvh);
+}
+
+.site-menu-links > a,
+.site-menu-group-label {
+  font-family: var(--serif);
+  font-size: min(var(--type-display-xs), 3.7dvh);
+  line-height: var(--leading-tight);
+  color: var(--text);
+  text-align: left;
+  transition:
+    color var(--duration-quick) var(--ease-in-out),
+    transform var(--duration-quick) var(--ease-out);
+}
+
+/* Hover: the link turns pine and nudges right. The current page wears the pine with an underline. */
+.site-menu-links > a,
+.site-menu-sublinks a {
+  width: fit-content;
+}
+
+.site-menu-links > a:hover,
+.site-menu-links > a:focus-visible {
+  color: var(--menu-accent);
+  transform: translateX(6px);
+}
+
+.site-menu-links a[aria-current='page'],
+.site-menu-sublinks a[aria-current='page'] {
+  color: var(--menu-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.site-menu-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left-aligned with the rest of the list. */
+.site-menu-group-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.site-menu-sublinks-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-in-out),
+    visibility var(--duration-base);
+}
+
+.site-menu-sublinks-wrap.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* Body-sized and indented, so they read as children of Services rather than as nine more top-level destinations. */
+.site-menu-sublinks {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: var(--space-sm);
+  margin-top: var(--space-2xs);
+  border-left: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Minimum-target rows keep each sub-link a full touch target even when the text scales down on short phones. */
+.site-menu-sublinks a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-size-min);
+  font-size: min(var(--type-body), 2.1dvh);
+  line-height: 1.35;
+  color: var(--text-muted);
+  transition:
+    color var(--duration-quick) var(--ease-in-out),
+    transform var(--duration-quick) var(--ease-out);
+}
+
+.site-menu-sublinks a:hover,
+.site-menu-sublinks a:focus-visible {
+  color: var(--menu-accent);
+  transform: translateX(4px);
+}
+
+/* Footer links + panel mark */
+
+.site-menu-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.site-menu-footer-divider {
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  flex-shrink: 0;
+}
+
+/* One centered row under the divider, lined up with the logo: Gift Cards | Events | Careers | Policies. */
+.site-menu-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--type-body-sm);
+}
+
+.site-menu-footer-break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+/* 28px-tall rows keep each link a comfortable tap target. */
+.site-menu-footer-links a {
+  display: flex;
+  align-items: center;
+  min-height: 28px; /* a step above the 24px floor: these sit in a tight list */
+  width: fit-content;
+  white-space: nowrap;
+  color: var(--text-muted);
+  transition: color var(--duration-quick) var(--ease-in-out);
+}
+
+.site-menu-footer-links a:hover,
+.site-menu-footer-links a:focus-visible {
+  color: var(--menu-accent);
+}
+
+.site-menu-footer-links a[aria-current='page'] {
+  color: var(--menu-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Phones: the menu takes the whole screen, and its type and spacing scale with the screen's height,
+   so a tall phone has no dead space and a short one still fits without scrolling. */
+@media (max-width: 767px) {
+  .site-menu {
+    width: 100%;
+    border-left: 0;
+    box-shadow: none;
+    gap: clamp(var(--space-2xs), 2dvh, var(--space-md));
+    /* The phone header is the condensed height, not the desktop one. */
+    padding: calc(var(--nav-h-condensed) + var(--space-xs)) var(--nav-menu-pad) var(--space-md);
+  }
+
+  .site-menu-links {
+    gap: clamp(var(--space-3xs), 0.8dvh, var(--space-2xs));
+  }
+
+  .site-menu-links > a,
+  .site-menu-group-label {
+    font-size: clamp(1.5rem, 4.1dvh, 2.5rem);
+  }
+
+  .site-menu-sublinks {
+    margin-block: clamp(var(--space-3xs), 1dvh, var(--space-xs)) 0;
+  }
+
+  .site-menu-sublinks a {
+    min-height: clamp(var(--tap-size-min), 3.5dvh, 34px); /* rows grow with the screen, up to 34px */
+    font-size: clamp(0.875rem, 2.2dvh, 1.125rem);
+  }
+}
+
+/* Short screens: tighter spacing at the bottom so the whole menu fits without scrolling. */
+@media (max-height: 700px) {
+  .site-menu {
+    padding-bottom: var(--space-sm);
+  }
+
+  .site-menu-bottom {
+    gap: var(--space-2xs);
+  }
+}
+
+/* Very short phones (iPhone SE class): close up the section gap and drop the small
+   logo, so the links never need scrolling there. */
+@media (max-height: 660px) {
+  .site-menu {
+    gap: var(--space-sm);
+  }
+
+  .site-menu-brand {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-scrim,
+  .site-menu,
+  .site-menu-sublinks-wrap {
+    transition: none;
+  }
+}

@@ -1,0 +1,122 @@
+/* ConsultationBand: pine call-to-action band. */
+
+.consultation-band {
+  padding: var(--space-xl) var(--pad-x);
+}
+
+.consultation-band-inner {
+  display: grid;
+  gap: var(--space-md);
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+  background: var(--bg-band);
+  color: var(--text-inverse);
+  border-radius: var(--radius);
+}
+
+.consultation-band-eyebrow {
+  margin: 0 0 var(--eyebrow-gap);
+  font-family: var(--font-eyebrow, var(--sans));
+  font-size: var(--type-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  /* Cream, not the muted tone: the muted one measured 3.2:1 on the pine band. */
+  color: var(--text-inverse);
+}
+
+.consultation-band-headline {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--type-display-sm);
+  line-height: var(--leading-tight);
+  /* Cream like the rest of the band: the global heading color is charcoal, which is too dark on pine. */
+  color: var(--text-inverse);
+}
+
+.consultation-band-body {
+  margin: 0;
+  max-width: var(--measure-short);
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-normal);
+}
+
+.consultation-band-cta {
+  justify-self: start;
+}
+
+.consultation-band-cta:focus-visible {
+  outline-color: var(--focus-ring-inverse);
+}
+
+/* Marble tone: no panel; centered dark type straight on the page's marble. It closes a page,
+   so the bottom adds the footer's fade height to keep the space under the button even. */
+.consultation-band--marble {
+  padding-block: var(--space-sm) calc(var(--space-lg) + var(--footer-fade));
+}
+
+.consultation-band--marble .consultation-band-inner {
+  padding-block: var(--space-sm);
+  background: transparent;
+  color: var(--text);
+  justify-items: center;
+  text-align: center;
+}
+
+.consultation-band--marble .consultation-band-headline {
+  color: var(--text);
+}
+
+.consultation-band--marble .consultation-band-body {
+  margin-inline: auto;
+}
+
+.consultation-band--marble .consultation-band-cta {
+  justify-self: center;
+}
+
+.consultation-band--marble .consultation-band-cta:focus-visible {
+  outline-color: var(--focus-ring-strong);
+}
+
+/* Stone tone: a pale panel, so it doesn't repeat a pine card beside it. */
+.consultation-band--stone .consultation-band-inner {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+.consultation-band--stone .consultation-band-eyebrow {
+  color: var(--accent-warm);
+}
+
+.consultation-band--stone .consultation-band-headline {
+  color: var(--text);
+}
+
+.consultation-band--stone .consultation-band-cta:focus-visible {
+  outline-color: var(--focus-ring-strong);
+}
+
+@media (min-width: 768px) {
+  .consultation-band-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--space-2xl);
+  }
+
+  .consultation-band-cta {
+    justify-self: end;
+  }
+
+  .consultation-band--marble .consultation-band-inner {
+    padding-block: var(--space-sm);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  .consultation-band--marble .consultation-band-cta {
+    justify-self: center;
+  }
+}

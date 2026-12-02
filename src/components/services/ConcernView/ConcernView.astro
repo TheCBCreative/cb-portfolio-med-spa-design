@@ -1,0 +1,432 @@
+---
+import { getEntry } from 'astro:content';
+import './ConcernView.css';
+import SectionCta from '../../ui/SectionCta/SectionCta.astro';
+import CloseButton from '../../ui/CloseButton/CloseButton.astro';
+import Tile from '../../ui/Tile/Tile.astro';
+import RegisteredMark from '../../ui/RegisteredMark/RegisteredMark.astro';
+import { tileLooks } from '../../../lib/design/tile-looks';
+import { THEMES, textureBackgroundStyle, PRIMARY_CTA, type ThemeName } from '../../../lib/design/background-themes';
+import type { ConcernGroup, ConcernItem } from '../../../lib/services/concern-types';
+import { slugify } from '../../../lib/text/slug';
+import { requireEntry } from '../../../lib/content/content-collections';
+import { concernPath, treatmentPath, docTitle } from '../../../lib/services/service-pages';
+
+export interface Props {
+  anchor: string;
+  /* The service's url slug, which the concern and treatment urls are built from. */
+  serviceSlug: string;
+  /* 'feature' concerns show their one treatment open on the concern page, so it has no url of its own. */
+  layout?: 'side-list' | 'top-list' | 'feature';
+
+  initial?: string;
+  serviceName: string;
+  serviceHref: string;
+  headline: string;
+  headlineAccent?: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+  /* The service's flat color and optional texture: the family its treatment tiles are drawn from. */
+  solid: ThemeName;
+  texture?: ThemeName;
+
+  photoPool?: { src: string; alt: string }[];
+  items: ConcernItem[];
+  groups?: ConcernGroup[];
+}
+
+const {
+  anchor,
+  serviceSlug,
+  layout,
+  initial,
+  serviceName,
+  serviceHref,
+  headline,
+  headlineAccent,
+  description,
+  ctaLabel,
+  ctaHref,
+  solid,
+  texture,
+  items,
+  groups = [],
+  photoPool = [],
+} = Astro.props;
+
+const grouped = groups.length > 0;
+const sections = grouped
+  ? groups.map((g) => ({ name: g.name, intro: g.intro, items: items.filter((i) => i.group === g.name) }))
+  : [{ name: '', intro: undefined as string | undefined, items }];
+
+const bandTheme: ThemeName = texture ?? solid;
+const bandDef = THEMES[bandTheme];
+const bandTextured = bandDef.background.kind === 'texture';
+const tileSolid: ThemeName = THEMES[solid].onDark ? 'cream-marble' : solid;
+const looksByGroup = sections.map((g) => {
+  const pool = [...photoPool];
+  const raw = tileLooks(
+    g.items.map((_, k) => ({ solid: tileSolid, photo: { src: '', alt: '' }, photoKey: `#${k}` })),
+    3,
+    bandTextured ? [bandTheme] : [],
+  );
+  // Photo slots take the next unused placeholder; with none left the tile shows the texture or color.
+  return raw.map((look) => {
+    if (!look.photo) return { theme: look.theme };
+    const photo = pool.shift();
+    return photo ? { theme: look.theme, photo } : { theme: tileSolid };
+  });
+});
+
+/* One CTA style for every panel, the same as the old detail modal. */
+
+const labels = requireEntry(await getEntry('servicesPageCopy', 'services'), 'servicesPageCopy', 'services').data.labels
+  .concernView;
+const KIND: Record<NonNullable<ConcernItem['modality']>, string> = labels.modalities;
+
+const rowId = (item: ConcernItem) => `${anchor}-${slugify(item.name)}`;
+const titleOf = (item: ConcernItem) => item.detailTitle ?? item.name;
+const viewPath = concernPath(serviceSlug, anchor);
+/* Each treatment has one url per service; a feature concern's treatment lives on the concern page. */
+const itemPath = (item: ConcernItem) => (layout === 'feature' ? viewPath : treatmentPath(serviceSlug, item.name));
+/* One h1 per page: the concern's title on a concern page, the treatment's own title on a treatment page. */
+const panelIsPage = !!initial && initial !== anchor;
+const viewIsPage = initial === anchor;
+const Title = viewIsPage ? 'h1' : panelIsPage ? 'div' : 'h2';
+const MARKS = ['*', '†', '‡'];
+const headingId = `${anchor}-heading`;
+/* Names this view's breadcrumb, so it never repeats the page's own "Breadcrumb" landmark. */
+const fullHeadline = headlineAccent ? `${headline} ${headlineAccent}` : headline;
+const byName = new Map(items.map((i) => [i.name, i]));
+---
+
+<section
+  id={anchor}
+  class:list={['concern-view', initial && 'is-active']}
+  data-concern-view-path={viewPath}
+  data-concern-view-doc-title={docTitle(headline)}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={headingId}
+  data-concern-view
+  data-concern-view-service={serviceHref}
+>
+  <div class="concern-view-page">
+    <div class="concern-view-card">
+      <CloseButton
+        class="concern-view-x"
+        data-concern-view-dismiss
+        label={`Close and return to all ${serviceName} concerns`}
+      />
+
+      <div class="concern-view-hero">
+        {/* The service's texture (or flat color) fills this header band only; it fades into the cream below. */}
+        {!bandDef.onDark && (
+          <div
+            class:list={[
+              'concern-view-banner',
+              bandTextured ? 'texture-layer' : bandDef.background.kind === 'solid' && bandDef.background.class,
+            ]}
+            style={textureBackgroundStyle(bandDef)}
+            aria-hidden="true"
+          ></div>
+        )}
+        <div class="concern-view-top">
+          <p class="concern-view-top-title" aria-hidden="true">
+            {headline}
+            {headlineAccent && <> {headlineAccent}</>}
+          </p>
+          <nav class="concern-view-crumbs" aria-label={`Breadcrumb: ${fullHeadline}`}>
+            <ol>
+              <li>
+                <a href="/">Home</a>
+              </li>
+              <li>
+                <a href="/services">Services</a>
+              </li>
+              <li>
+                <a href={serviceHref}>{serviceName}</a>
+              </li>
+            </ol>
+          </nav>
+          <div class="concern-view-exits">
+            <a class="concern-view-back" href={serviceHref} data-concern-view-back>
+              <span aria-hidden="true">←</span> All {serviceName} concerns
+            </a>
+            <a class="concern-view-back" href="/services">
+              All services
+            </a>
+          </div>
+        </div>
+
+        <header class="concern-view-head">
+          <div class="concern-view-head-text">
+            <Title class="concern-view-title" id={headingId} tabindex="-1" data-concern-view-title>
+              {headline}
+              {headlineAccent && (
+                <>
+                  {' '}
+                  <span class="concern-view-title-accent">{headlineAccent}</span>
+                </>
+              )}
+            </Title>
+            <p class="concern-view-lede">{description}</p>
+          </div>
+          <div class="concern-view-head-cta">
+            <SectionCta label={ctaLabel} href={ctaHref} colors={PRIMARY_CTA} />
+          </div>
+        </header>
+      </div>
+
+      {grouped && (
+        <div
+          class="concern-view-tabs ink-tabs"
+          role="tablist"
+          aria-label={`${headline}: treatment types`}
+          data-concern-view-tabs
+        >
+          {sections.map((g, i) => (
+            <button
+              type="button"
+              class="concern-view-tab"
+              role="tab"
+              id={`${anchor}-tab-${i}`}
+              aria-controls={`${anchor}-group-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-concern-view-tab={i}
+            >
+              <span class="concern-view-tab-name">{g.name}</span>{' '}
+              <span class="concern-view-tab-count">{g.items.length}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            class="concern-view-tab"
+            role="tab"
+            id={`${anchor}-tab-all`}
+            aria-selected="false"
+            tabindex="-1"
+            data-concern-view-tab="all"
+          >
+            <span class="concern-view-tab-name">{labels.allTab}</span>{' '}
+            <span class="concern-view-tab-count">{items.length}</span>
+          </button>
+        </div>
+      )}
+
+      {sections.map((g, i) => (
+        <div
+          class="concern-view-group"
+          id={`${anchor}-group-${i}`}
+          role={grouped ? 'tabpanel' : undefined}
+          aria-labelledby={grouped ? `${anchor}-tab-${i}` : undefined}
+          data-concern-view-group={i}
+        >
+          {grouped && <h3 class="concern-view-group-title">{g.name}</h3>}
+          {g.intro && (
+            <p class:list={['concern-view-group-intro', g.items.length < 3 && 'concern-view-group-intro--center']}>
+              {g.intro}
+            </p>
+          )}
+
+          <ul class="concern-view-tiles" data-concern-view-tiles>
+            {g.items.map((item, ti) => (
+              <li class="concern-view-tile-item">
+                <Tile
+                  class="concern-view-tile"
+                  theme={looksByGroup[i][ti].theme}
+                  photo={looksByGroup[i][ti].photo?.src}
+                  href={itemPath(item)}
+                  aria-expanded={initial === rowId(item) ? 'true' : 'false'}
+                  aria-controls={`${rowId(item)}-panel`}
+                  data-concern-view-open={rowId(item)}
+                >
+                  <span class="concern-view-tile-text">
+                    {!grouped && item.modality && <span class="tile-eyebrow">{KIND[item.modality]}</span>}
+                    <span class="tile-label">
+                      <RegisteredMark text={item.name} />
+                    </span>
+                    {item.tagline && (
+                      <span class="tile-body">
+                        <RegisteredMark text={item.tagline} />
+                      </span>
+                    )}
+                  </span>
+                  <span class="tile-cue" aria-hidden="true">
+                    <span data-concern-view-cue data-cue-open={labels.detailsOpen} data-cue-close={labels.detailsClose}>
+                      {labels.detailsOpen}
+                    </span>
+                  </span>
+                </Tile>
+              </li>
+            ))}
+
+            {g.items.map((item) => {
+              const tagline = item.detailTagline ?? item.tagline;
+              const eyebrow = item.group ?? (item.modality ? KIND[item.modality] : headline);
+              const related = item.related ? byName.get(item.related.name) : undefined;
+              const notes = (item.facts ?? []).filter((f) => f.note);
+              const PanelTitle = panelIsPage && initial === rowId(item) ? 'h1' : grouped ? 'h4' : 'h3';
+              return (
+                <li
+                  class="concern-view-panel"
+                  id={rowId(item)}
+                  data-concern-view-path={itemPath(item)}
+                  data-concern-view-doc-title={docTitle(titleOf(item))}
+                  data-concern-view-panel
+                  hidden={initial !== rowId(item)}
+                >
+                  <article
+                    class:list={[
+                      'concern-view-panel-inner',
+                      !(item.facts?.length || item.levels) && 'concern-view-panel-inner--solo',
+                    ]}
+                    aria-labelledby={`${rowId(item)}-panel-title`}
+                    id={`${rowId(item)}-panel`}
+                  >
+                    <div class="concern-view-panel-main">
+                      <a
+                        class="concern-view-panel-close"
+                        href={viewPath}
+                        data-concern-view-close
+                        aria-label={labels.closeDetails}
+                      >
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                          <path
+                            d="M5 5l14 14M19 5 5 19"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                          ></path>
+                        </svg>
+                      </a>
+                      <p class="eyebrow-ridge eyebrow-ridge--title concern-view-panel-eyebrow">{eyebrow}</p>
+                      <PanelTitle class="concern-view-panel-title" id={`${rowId(item)}-panel-title`} tabindex="-1">
+                        <RegisteredMark text={titleOf(item)} />
+                      </PanelTitle>
+                      {tagline && (
+                        <p class="concern-view-panel-tag">
+                          <RegisteredMark text={tagline} />
+                        </p>
+                      )}
+                      <p class="concern-view-panel-copy">
+                        <RegisteredMark text={item.description} />
+                      </p>
+                      {related && item.related && (
+                        <p class="concern-view-panel-related">
+                          {item.related.label}:{' '}
+                          <a href={itemPath(related)} data-concern-view-open={rowId(related)}>
+                            <RegisteredMark text={titleOf(related)} /> <span aria-hidden="true">→</span>
+                          </a>
+                        </p>
+                      )}
+                      <div class="concern-view-panel-cta">
+                        <SectionCta label={ctaLabel} href={ctaHref} colors={PRIMARY_CTA} />
+                      </div>
+                      {item.faq && (
+                        <aside class="concern-view-faq">
+                          <p class="concern-view-faq-q">{item.faq.label}</p>
+                          {item.faq.answer && <p class="concern-view-faq-a">{item.faq.answer}</p>}
+                          <a class="concern-view-faq-link" href={item.faq.href}>
+                            {labels.faqLink} <span aria-hidden="true">→</span>
+                          </a>
+                        </aside>
+                      )}
+                    </div>
+
+                    {(item.facts?.length || item.levels) && (
+                      <div class="concern-view-panel-side">
+                        {item.facts && item.facts.length > 0 && (
+                          <div class="concern-view-box">
+                            <dl class="concern-view-facts">
+                              {item.facts.map((f) => (
+                                <div>
+                                  <dt>{f.label}</dt>
+                                  <dd>
+                                    {f.value}
+                                    {f.note && <sup class="concern-view-mark">{MARKS[notes.indexOf(f)] ?? '*'}</sup>}
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                            {notes.length > 0 && (
+                              <ul class="concern-view-notes">
+                                {notes.map((f, n) => (
+                                  <li>
+                                    <span aria-hidden="true">{MARKS[n] ?? '*'}</span> {f.note}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        )}
+
+                        {item.levels && (
+                          <div class="concern-view-box">
+                            <p class="concern-view-box-label">{item.levels.title}</p>
+                            <dl class="concern-view-levels">
+                              {item.levels.rows.map((r) => (
+                                <div>
+                                  <dt>{r.name}</dt>
+                                  <dd>{r.description}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Phones: the FAQ note closes the page, after the quick facts. */}
+                    {item.faq && (
+                      <aside class="concern-view-faq concern-view-faq--end">
+                        <p class="concern-view-faq-q">{item.faq.label}</p>
+                        {item.faq.answer && <p class="concern-view-faq-a">{item.faq.answer}</p>}
+                        <a class="concern-view-faq-link" href={item.faq.href}>
+                          {labels.faqLink} <span aria-hidden="true">→</span>
+                        </a>
+                      </aside>
+                    )}
+                  </article>
+                  <div class="concern-view-hint concern-view-panel-hint is-end" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+                      <path
+                        d="m6 9 6 6 6-6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                    </svg>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {/* Scroll cue: a soft fade with a chevron, shown while there is more below (see ConcernView.ts). */}
+  <div class="concern-view-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+      <path
+        d="m6 9 6 6 6-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  </div>
+</section>
+
+<script>
+  import './ConcernView.ts';
+</script>

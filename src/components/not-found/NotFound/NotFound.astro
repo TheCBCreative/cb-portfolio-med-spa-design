@@ -1,0 +1,24 @@
+---
+/* The 404 message, with links to good places to pick back up. */
+
+import { getEntry } from 'astro:content';
+import Cta from '../../ui/Cta/Cta.astro';
+import { requireEntry } from '../../../lib/content/content-collections';
+import './NotFound.css';
+
+const { title, lede, linksLabel, links } = requireEntry(
+  await getEntry('notFoundPage', 'not-found'),
+  'notFoundPage',
+  'not-found',
+).data;
+---
+
+<section class="not-found">
+  <h1 class="not-found-title load-fade">{title}</h1>
+  <p class="not-found-lede load-fade load-fade-2">{lede}</p>
+  <nav class="not-found-links load-fade load-fade-3" aria-label={linksLabel}>
+    {links.map((link, i) => (
+      <Cta variant={i === 0 ? 'primary' : 'outline'} href={link.href} label={link.label} />
+    ))}
+  </nav>
+</section>

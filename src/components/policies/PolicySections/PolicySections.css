@@ -1,0 +1,52 @@
+/* PolicySections: the policy text in one readable column. */
+
+.policy-sections {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding: var(--space-lg) var(--pad-x) var(--space-3xl);
+  background: transparent;
+}
+
+.policy-sections-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  max-width: 800px; /* policy text measure */
+  width: 100%;
+}
+
+.policy-sections-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.policy-sections-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.policy-sections-subhead {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.policy-sections-text {
+  font-size: var(--type-body-lg);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .policy-sections {
+    padding: var(--space-xl) var(--gutter) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+
+  .policy-sections-column {
+    gap: var(--space-xl);
+  }
+}

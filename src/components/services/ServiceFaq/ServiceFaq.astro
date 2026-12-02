@@ -1,0 +1,50 @@
+---
+/* On-page FAQ, closing out a treatment page before the footer's CTA. */
+import { getEntry } from 'astro:content';
+import './ServiceFaq.css';
+import Disclosure from '../../ui/Disclosure/Disclosure.astro';
+import { requireEntry } from '../../../lib/content/content-collections';
+
+interface FaqItem {
+  question: string;
+  quickAnswer: string;
+  detailedAnswer: string;
+}
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  items: FaqItem[];
+  ids: string[];
+}
+
+const labels = requireEntry(await getEntry('servicesPageCopy', 'services'), 'servicesPageCopy', 'services').data.labels
+  .serviceFaq;
+const { eyebrow = labels.eyebrow, headline, items, ids } = Astro.props;
+---
+
+<section class="service-faq" aria-labelledby="service-faq-heading">
+  <div class="service-faq-inner reveal">
+    <div class="service-faq-header-col">
+      <p class="eyebrow-ridge service-faq-eyebrow">{eyebrow}</p>
+      <h2 id="service-faq-heading" class="service-faq-headline">
+        {headline}
+      </h2>
+    </div>
+
+    <div class="service-faq-items-col">
+      {items.map((item, i) => (
+        <Disclosure id={ids[i]} align="start">
+          <span slot="summary" class="service-faq-summary">
+            <h3 class="service-faq-name">{item.question}</h3>
+            <span class="service-faq-quick">{item.quickAnswer}</span>
+          </span>
+          <p>{item.detailedAnswer}</p>
+        </Disclosure>
+      ))}
+      <a class="service-faq-all" href="/faq">
+        {labels.allLink} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

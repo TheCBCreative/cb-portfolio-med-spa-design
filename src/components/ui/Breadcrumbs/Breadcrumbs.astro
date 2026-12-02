@@ -1,0 +1,25 @@
+---
+/* Bare breadcrumb nav — no wrapping section, no padding, no background. */
+
+import './Breadcrumbs.css';
+
+export interface Crumb {
+  label: string;
+  /* Omit on the final item — the current page isn't a link to itself. */
+  href?: string;
+}
+
+export interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {items.map((crumb) => (
+      <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>
+    ))}
+  </ol>
+</nav>

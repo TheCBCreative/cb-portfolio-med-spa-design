@@ -1,0 +1,256 @@
+/* Desktop: tiles scale with the screen height (after the base rule so it wins). */
+@media (min-width: 1024px) {
+  .tile.concern-view-tile {
+    min-height: clamp(220px, 34svh, 300px); /* tiles shrink on short laptop screens */
+  }
+}
+
+/* Mobile: a tile turns like a page and its details open as a full page (ConcernView.ts). */
+/* The tile that flipped away keeps its place in the layout, so the page doesn't jump when the details open. */
+.concern-view-tile-item.is-flip-hidden {
+  visibility: hidden;
+}
+
+.concern-view-panel[data-flip] .concern-view-panel-inner {
+  animation: none;
+}
+
+/* Phones: a concern opens as a full page, not a floating card. */
+@media (max-width: 767px) {
+  .concern-view.is-active,
+  .service-page:not(.concern-view-ready) .concern-view:target,
+  .concern-view:has(.concern-view-panel:target) {
+    background: var(--bg);
+    animation: none;
+  }
+
+  .concern-view.is-active::before,
+  .service-page:not(.concern-view-ready) .concern-view:target::before {
+    display: none;
+  }
+
+  .concern-view.is-active .concern-view-card,
+  .service-page:not(.concern-view-ready) .concern-view:target .concern-view-card {
+    animation: none;
+  }
+
+  /* The full page sits over the site nav, so there is no strip between the nav and the page. */
+  .concern-view.is-active,
+  .service-page:not(.concern-view-ready) .concern-view:target {
+    z-index: var(--z-modal);
+  }
+
+  .concern-view-page {
+    padding: env(safe-area-inset-top, 0px) 0 0;
+  }
+
+  .concern-view-card {
+    min-height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .concern-view-panel {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sticky);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+  }
+
+  .concern-view-panel-close {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + var(--space-xs));
+    right: var(--space-sm);
+    z-index: 3;
+  }
+
+  /* Soft white fade so text scrolling up never collides with the X. */
+  .concern-view-panel::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(env(safe-area-inset-top, 0px) + 64px); /* the X's row, plus a soft edge */
+    background: linear-gradient(var(--bg) 55%, transparent);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* clip (not hidden) so these boxes do not become scroll containers and the bar can stick to the view. */
+  .concern-view-page,
+  .concern-view-card {
+    overflow: clip;
+  }
+
+  .concern-view-hero {
+    display: contents;
+  }
+
+  .concern-view-banner {
+    inset: 0 0 auto 0;
+    height: 560px; /* the textured band behind the title, faded out by its mask */
+  }
+
+  .concern-view-top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-inline: calc(var(--concern-view-pad) * -1);
+    padding-inline: var(--concern-view-pad) calc(var(--concern-view-pad) + var(--tap-size));
+    padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-sm));
+    padding-bottom: var(--space-xs);
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .concern-view-top-title {
+    display: none;
+    flex: 1 0 100%;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--type-lede);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-title);
+    color: var(--text);
+  }
+
+  .concern-view.is-titled .concern-view-top-title {
+    display: block;
+  }
+
+  .concern-view.is-titled .concern-view-crumbs {
+    display: none;
+  }
+
+  /* A treatment page is open on top: only its own X shows. */
+  .concern-view:has(.concern-view-panel:not([hidden])) .concern-view-top,
+  .concern-view:has(.concern-view-panel:not([hidden])) .concern-view-x {
+    visibility: hidden;
+  }
+
+  .concern-view.is-scrolled .concern-view-top {
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent);
+  }
+
+  .concern-view-x {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + var(--space-xs));
+    right: var(--space-sm);
+    z-index: 6;
+  }
+
+  /* The eyebrow sits up in the close button's row; the rest (title down to the facts) is centered
+     in the height left below it, and simply scrolls when it's taller than the screen. The main
+     column's box steps aside so its pieces and the facts share one column. */
+  .concern-view-panel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* spacing comes from each piece's own margins, as in the main column */
+    min-height: 100%;
+    padding: calc(env(safe-area-inset-top, 0px) + var(--space-xs)) clamp(var(--space-sm), 6vw, var(--space-lg))
+      calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .concern-view-panel-main {
+    display: contents;
+  }
+
+  /* Level with the close button (same top, same height), clear of it on the right, above the top
+     fade (z-index 2, for text scrolling up under the X), and ordered ahead of the top spacer below
+     so it stays in the button's row. Two classes, to outrank .eyebrow-ridge--title's margin. */
+  .concern-view-panel-eyebrow.eyebrow-ridge--title {
+    position: relative;
+    z-index: 3;
+    order: -2;
+    min-height: var(--tap-size);
+    padding-inline-end: var(--tap-size);
+    margin-block-end: var(--space-xl);
+  }
+
+  /* Two spacers share the spare height, twice as much above the title as below the last block, so
+     the content sits a little below center (dead center reads as high on a tall phone). */
+
+  .concern-view-panel-inner::before {
+    content: '';
+    order: -1;
+    flex-grow: 2;
+  }
+
+  .concern-view-panel-inner::after {
+    content: '';
+    flex-grow: 1;
+  }
+
+  .concern-view-panel-side,
+  .concern-view-faq--end {
+    margin-block-start: var(--space-xl);
+  }
+}
+
+/* A tile flipped to get here: hold the page back until its opening turn begins (see page-flip.ts). */
+html[data-page-flip-arrive] .concern-view {
+  visibility: hidden;
+}
+
+/* The FAQ note sits under the description from tablet up, and at the very end of the page on phones. */
+.concern-view-panel-main .concern-view-faq {
+  display: none;
+}
+
+.concern-view-faq--end {
+  margin-block: 0;
+}
+
+@media (min-width: 768px) {
+  .concern-view-panel-main .concern-view-faq {
+    display: block;
+  }
+
+  .concern-view-faq--end {
+    display: none;
+  }
+}
+
+/* Pinned-title line is a phone-only device (see the phone block above). */
+.concern-view-top-title {
+  display: none;
+}
+
+/* Phones: the treatment page scrolls on its own, so it gets the same cue. */
+.concern-view-panel-hint {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .concern-view-panel-hint {
+    display: block;
+  }
+
+  .concern-view-panel-hint::before {
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--white) 95%, transparent));
+  }
+}
+
+html[data-page-flip-open]::before,
+html[data-page-flip-leave]::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay-top);
+  background: url('/images/textures/crackled-marble-page-mobile.webp') center / cover no-repeat;
+}
+
+html[data-page-flip-leave] .header {
+  visibility: hidden;
+}

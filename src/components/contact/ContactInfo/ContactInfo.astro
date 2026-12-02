@@ -1,0 +1,108 @@
+---
+/* Contact page's main section — embedded map plus two info columns. */
+
+import { business } from '../../../lib/content/business';
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import './ContactInfo.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  locationLabel: string;
+  hoursLabel: string;
+  hoursLines: string[];
+  optOutLabel: string;
+  optOutBody: string;
+  getInTouchLabel: string;
+  followLabel: string;
+}
+
+const {
+  eyebrow,
+  headline,
+  locationLabel,
+  hoursLabel,
+  hoursLines,
+  optOutLabel,
+  optOutBody,
+  getInTouchLabel,
+  followLabel,
+} = Astro.props;
+---
+
+<section class="contact-info">
+  <div class="contact-info-header reveal">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2>{headline}</h2>
+  </div>
+
+  <div class="contact-info-grid reveal-row">
+    <div class="contact-info-block contact-info-block-contact">
+      <p class="contact-info-label">{getInTouchLabel}</p>
+      <p class="contact-info-value">
+        <a href={business.phoneHref}>{business.phone}</a>
+      </p>
+      <p class="contact-info-value contact-info-value-email">
+        <a href={business.emailHref}>{business.email}</a>
+      </p>
+    </div>
+
+    <div class="contact-info-block contact-info-block-location">
+      <p class="contact-info-label">{locationLabel}</p>
+      <p class="contact-info-value">
+        <a href={business.mapsUrl} target="_blank" rel="noopener">
+          {business.address.street}
+          <br />
+          {business.address.locality}, {business.address.region} {business.address.postalCode}
+        </a>
+      </p>
+    </div>
+
+    <div class="contact-info-block contact-info-block-hours">
+      <p class="contact-info-label">{hoursLabel}</p>
+      <p class="contact-info-value">
+        {hoursLines.map((line, i) => (
+          <Fragment>
+            {line}
+            {i < hoursLines.length - 1 && <br />}
+          </Fragment>
+        ))}
+      </p>
+    </div>
+
+    <div class="contact-info-map">
+      {/* Concept demo: no real location, so a placeholder stands in for the map embed. */}
+      <ResponsiveImage src="/images/landscape-forest-mist.webp" sizes="470px" alt="" />
+    </div>
+
+    <div class="contact-info-block contact-info-block-optout">
+      <p class="contact-info-label">{optOutLabel}</p>
+      <p class="contact-info-value contact-info-value-sm">{optOutBody}</p>
+    </div>
+
+    <div class="contact-info-block contact-info-block-follow">
+      <p class="contact-info-label">{followLabel}</p>
+      <div class="contact-info-social">
+        <a
+          href={business.socials.instagram}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${business.name} on Instagram`}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a href={business.socials.facebook} target="_blank" rel="noopener" aria-label={`${business.name} on Facebook`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M14.5 21v-8h2.7l.4-3.3h-3.1V7.6c0-.96.27-1.6 1.66-1.6h1.77V3c-.3-.04-1.35-.13-2.56-.13-2.53 0-4.27 1.54-4.27 4.37v2.44H8.4v3.3h2.7V21" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

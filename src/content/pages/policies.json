@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../.astro/collections/policiesPage.schema.json",
+  "meta": {
+    "title": "Policies — Cascade Aesthetics",
+    "description": "How booking, cancelling, product sales, and your data are handled at Cascade Aesthetics.",
+    "ogImage": "/images/room-lounge.webp"
+  },
+  "banner": {
+    "image": {
+      "src": "/images/landscape-forest-mist.webp",
+      "alt": "Evergreen forest ridges layered in low morning fog"
+    },
+    "title": "Policies",
+    "lede": "The ground rules for visits, schedule changes, purchases, and your personal data."
+  },
+  "content": {
+    "eyebrow": "Our policies",
+    "headline": "What to know before you visit.",
+    "sections": [
+      {
+        "heading": "Appointments",
+        "blocks": [
+          {
+            "text": "Popular times go fast, so booking a week or two out gives you the best shot at the day and hour you want."
+          },
+          {
+            "text": "A small deposit is usually taken when you book, and it counts toward the cost of your visit."
+          },
+          {
+            "text": "Give yourself a few extra minutes on arrival for intake forms. If you'd rather skip that step, the same forms can be completed online before your visit."
+          },
+          {
+            "text": "Running behind? Call or text us right away and we'll do what we can to adjust your visit or find a new time."
+          }
+        ]
+      },
+      {
+        "heading": "Cancellation Policy",
+        "blocks": [
+          {
+            "text": "Each booking holds time on a provider's schedule that someone else could use. Here is how changes and missed visits work:"
+          },
+          {
+            "subhead": "Cancellations & Rescheduling",
+            "text": "Please let us know a couple of days ahead if you need to cancel or move a visit. That gives us a fair chance to offer the time to someone waiting for an opening."
+          },
+          {
+            "subhead": "Cancellation Fees",
+            "text": "Changes made inside that window may carry a fee tied to the cost of the booked service, and missed visits with no notice may be charged a flat fee. Any fees that apply are listed when you book, so there are no surprises."
+          },
+          {
+            "subhead": "Late Arrivals",
+            "text": "When a late arrival would cut into the next client's time, we may have to move you to another slot, and the late-change fee can apply."
+          }
+        ]
+      },
+      {
+        "heading": "Returns",
+        "blocks": [
+          {
+            "text": "Every product we sell is chosen with your skin in mind, and our team is glad to help you pick the right one. Because of that, retail purchases are final and can't be returned or exchanged."
+          },
+          {
+            "text": "If something you bought isn't agreeing with your skin, book a quick follow-up visit. A provider will take a look, talk through what's happening, and suggest changes to your routine."
+          }
+        ]
+      },
+      {
+        "heading": "Privacy Policy",
+        "blocks": [
+          {
+            "text": "This section explains what personal details this site gathers, how we put them to use, and how we keep them safe. Questions can go to hello@example.com."
+          },
+          {
+            "subhead": "Information We Collect",
+            "text": "Details are collected when you create an account, join our email list, or send us a question using the site's forms."
+          },
+          {
+            "subhead": "Use of Your Information",
+            "text": "Your details help us answer questions, improve our service, and send news about offers and treatments. Only staff who need it can see this data. We share it only when the law requires, to stop fraud, to uphold our terms, or when you ask us to."
+          },
+          {
+            "subhead": "Opt-Out Policy",
+            "text": "To stop our emails, use the unsubscribe link in any message or reply asking to be removed."
+          },
+          {
+            "subhead": "Reviewing & Updating Your Information",
+            "text": "Need to change your details or how we reach you? Send a note to hello@example.com."
+          },
+          {
+            "subhead": "Security Measures",
+            "text": "We take reasonable steps to keep your data safe. Still, nothing sent over the internet is risk-free, so we can't promise it will never be accessed without permission."
+          },
+          {
+            "subhead": "Children's Privacy",
+            "text": "This site is meant for adults, and we don't knowingly gather personal details from anyone who is a minor."
+          },
+          {
+            "subhead": "Third-Party Links",
+            "text": "Some links lead to other websites that follow their own privacy rules. Check those rules before you give them any personal details."
+          },
+          {
+            "subhead": "Policy Updates",
+            "text": "This policy may change over time as our services or the law change. The latest version will always be on this page."
+          }
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "headline": "Questions about any of this?",
+    "body": "Send us a message and we'll gladly explain anything here.",
+    "ctaLabel": "Contact us",
+    "ctaHref": "/contact"
+  }
+}

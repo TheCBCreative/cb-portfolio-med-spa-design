@@ -1,0 +1,78 @@
+---
+/* Events page. Upcoming and recently ended events are placeholders generated at build time
+   (src/lib/content/events.ts). */
+export const prerender = true;
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import EventsContent from '../components/events/EventsContent/EventsContent.astro';
+import { requireEntry } from '../lib/content/content-collections';
+import { medicalBusinessSchema, breadcrumbSchema, graph } from '../lib/content/seo';
+import {
+  formatEventDate,
+  formatEventMonth,
+  formatEventTime,
+  getPastEvents,
+  getUpcomingEvents,
+} from '../lib/content/events';
+
+const events = requireEntry(await getEntry('eventsPage', 'events'), 'eventsPage', 'events').data;
+
+const now = new Date();
+const upcoming = getUpcomingEvents(now);
+const ended = getPastEvents(now, 6);
+
+const upcomingEvents = upcoming.map((e) => ({
+  title: e.title,
+  date: formatEventDate(e),
+  time: formatEventTime(e),
+  location: e.location,
+  description: e.description,
+  ctaLabel: e.rsvpUrl ? (e.rsvpLabel ?? 'RSVP') : undefined,
+  ctaHref: e.rsvpUrl,
+}));
+
+/* Events that have ended move here on their own, ahead of the hand-written highlights. */
+const pastEvents = [
+  ...ended.map((e) => ({
+    dateLabel: formatEventMonth(e),
+    title: e.title,
+    description: e.description ?? '',
+  })),
+  ...events.content.pastEvents,
+];
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Events' }];
+
+const schema = graph(
+  medicalBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Events', path: '/events' },
+  ]),
+);
+---
+
+<BaseLayout
+  title={events.meta.title}
+  description={events.meta.description}
+  ogImage={events.meta.ogImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PageHeader title={events.banner.title} lede={events.banner.lede} {crumbs} />
+
+  <EventsContent
+    upcomingEyebrow={events.content.upcomingEyebrow}
+    upcomingHeadline={events.content.upcomingHeadline}
+    upcomingEmptyBody={events.content.upcomingEmptyBody}
+    upcomingInfoLabels={events.content.upcomingInfoLabels}
+    upcomingEvents={upcomingEvents}
+    pastEyebrow={events.content.pastEyebrow}
+    pastHeadline={events.content.pastHeadline}
+    pastIntro={events.content.pastIntro}
+    pastEvents={pastEvents}
+  />
+</BaseLayout>

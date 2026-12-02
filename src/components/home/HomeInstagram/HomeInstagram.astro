@@ -1,0 +1,43 @@
+---
+/* "Get Inspired" — Instagram teaser: a grid on desktop, one swipeable row on phones. */
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+import PhotoPlaceholder from '../../ui/PhotoPlaceholder/PhotoPlaceholder.astro';
+import type { CollectionEntry } from 'astro:content';
+import { business } from '../../../lib/content/business';
+import './HomeInstagram.css';
+
+/* Typed off the schema in src/content.config.ts and src/schemas, which stay the one contract. */
+export interface Props {
+  copy: CollectionEntry<'homePage'>['data']['instagram'];
+}
+
+const { copy: ig } = Astro.props;
+---
+
+<section class="home-instagram" aria-labelledby="home-instagram-heading">
+  <div class="home-instagram-head reveal">
+    <div class="home-instagram-titles">
+      <Eyebrow>{ig.eyebrow}</Eyebrow>
+      <h2 id="home-instagram-heading">{ig.headline}</h2>
+    </div>
+
+    <Cta
+      class="home-instagram-cta"
+      variant="outline"
+      href={business.socials.instagram}
+      target="_blank"
+      rel="noopener"
+      label={ig.cta.label}
+    />
+  </div>
+
+  <ul class="home-instagram-grid reveal-row" tabindex="0" aria-label="Recent posts">
+    {ig.fallbackTiles.map((tile) => (
+      <li>
+        <PhotoPlaceholder subject={tile.subject} ratio={tile.ratio} />
+      </li>
+    ))}
+  </ul>
+</section>

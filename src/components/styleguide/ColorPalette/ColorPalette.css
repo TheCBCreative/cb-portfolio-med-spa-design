@@ -1,0 +1,38 @@
+/* ColorPalette: a responsive grid of square swatches. */
+
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-md) var(--space-sm);
+  list-style: none;
+}
+
+.color-palette-item {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.color-palette-swatch {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-2xs);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: var(--radius-tile);
+}
+
+.color-palette-name {
+  font-size: var(--type-body-xs);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.color-palette-hex {
+  font-size: var(--type-body-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 380px) {
+  .color-palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

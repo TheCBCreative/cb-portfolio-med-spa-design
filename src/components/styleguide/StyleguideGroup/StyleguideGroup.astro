@@ -1,0 +1,20 @@
+---
+/* A titled group inside a style guide section (Palette, Roles, Type scale …). */
+
+import './StyleguideGroup.css';
+
+export interface Props {
+  heading: string;
+  intro?: string;
+}
+
+const { heading, intro } = Astro.props;
+---
+
+<div class="styleguide-group">
+  <div class="styleguide-group-head">
+    <h3 class="styleguide-group-title">{heading}</h3>
+    {intro && <p class="styleguide-group-intro">{intro}</p>}
+  </div>
+  <slot />
+</div>

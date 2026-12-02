@@ -1,0 +1,13 @@
+---
+/* A short vertical rule between inline items, styled by the shared .sep rule in design-system.css.
+   Screen readers hear `spoken` (a comma by default) instead of nothing, so items
+   don't run together. */
+export interface Props {
+  spoken?: string;
+}
+
+const { spoken = ', ' } = Astro.props;
+---
+
+<span class="sep" aria-hidden="true"></span>
+<span class="sr-only">{spoken}</span>

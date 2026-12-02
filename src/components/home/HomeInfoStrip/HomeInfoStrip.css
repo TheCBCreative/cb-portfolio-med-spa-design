@@ -1,0 +1,93 @@
+/* HomeInfoStrip: contact strip that straddles the hero and the section below it. */
+
+/* On the hero's clock: fades in just after the headline wipe finishes (150 + 2200ms). */
+.home-info-strip.load-fade-in {
+  animation-duration: 1s;
+  animation-delay: 2.4s;
+}
+
+.home-info-strip {
+  /* Pulled up over the foot of the hero photo: it reads as the hero's own bottom row. */
+  position: relative;
+  z-index: 3;
+  margin: calc((var(--hero-home-strip) + var(--hero-home-foot)) * -1) auto var(--hero-home-foot);
+  padding: 0 var(--pad-x);
+  max-width: calc(var(--max-w) + var(--pad-x) * 2);
+}
+
+.home-info-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid color-mix(in srgb, var(--text-inverse) 45%, transparent);
+}
+
+.home-info-strip-col {
+  position: relative;
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+}
+
+/* Dividers are inset pseudo-elements, not borders. */
+.home-info-strip-col::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-sm);
+  bottom: var(--space-sm);
+  width: 1px;
+  background: color-mix(in srgb, var(--text-inverse) 30%, transparent);
+}
+
+.home-info-strip-col:first-child::before {
+  display: none;
+}
+
+.home-info-strip-label {
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--text-inverse) 85%, transparent);
+  margin-bottom: var(--space-3xs);
+}
+
+.home-info-strip-value {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--type-body-lg);
+  color: var(--text-inverse);
+}
+
+.home-info-strip-value a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .home-info-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-info-strip-col:nth-child(odd)::before {
+    display: none;
+  }
+
+  .home-info-strip-col:nth-child(even)::before {
+    display: block;
+  }
+
+  .home-info-strip-col:nth-child(n + 3) {
+    border-top: 1px solid color-mix(in srgb, var(--text-inverse) 30%, transparent);
+  }
+}
+
+/* Stays 2×2 all the way down rather than collapsing to one column. */
+@media (max-width: 639px) {
+  .home-info-strip-col {
+    padding: var(--space-sm) var(--space-xs);
+  }
+
+  .home-info-strip-value {
+    font-size: var(--type-body);
+  }
+}

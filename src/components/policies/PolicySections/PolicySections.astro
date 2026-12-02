@@ -1,0 +1,44 @@
+---
+interface PolicyBlock {
+  subhead?: string;
+  text: string;
+}
+
+interface PolicySection {
+  heading: string;
+  blocks: PolicyBlock[];
+}
+
+import SectionIntro from '../../ui/SectionIntro/SectionIntro.astro';
+import './PolicySections.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  sections: PolicySection[];
+}
+
+const { eyebrow, headline, sections } = Astro.props;
+---
+
+<section class="policy-sections">
+  <SectionIntro eyebrow={eyebrow} headline={headline} />
+
+  <div class="policy-sections-column reveal">
+    {sections.map((section) => (
+      <div class="policy-sections-group">
+        <h3>{section.heading}</h3>
+        {section.blocks.map((block) =>
+          block.subhead ? (
+            <div class="policy-sections-block">
+              <p class="policy-sections-subhead">{block.subhead}</p>
+              <p class="policy-sections-text">{block.text}</p>
+            </div>
+          ) : (
+            <p class="policy-sections-text">{block.text}</p>
+          ),
+        )}
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,57 @@
+/* Scroll cue. */
+.concern-view-hint {
+  position: sticky;
+  bottom: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.concern-view-hint::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--scroll-hint-h);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 90%, transparent));
+}
+
+.concern-view-hint svg {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--space-sm);
+  margin-inline: auto;
+  color: var(--text);
+  /* A slow scroll-cue loop with its own beat, off the token scale. */
+  animation: concern-view-nudge 1.8s ease-in-out infinite;
+}
+
+.concern-view-hint.is-end {
+  opacity: 0;
+}
+
+/* Phones: an open treatment panel covers the concern page, so only the panel's own cue speaks;
+   the page's cue would otherwise show through it. */
+@media (max-width: 767px) {
+  .concern-view:has(.concern-view-panel:not([hidden])) > .concern-view-hint {
+    opacity: 0;
+  }
+}
+
+@keyframes concern-view-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concern-view-hint svg {
+    animation: none;
+  }
+}

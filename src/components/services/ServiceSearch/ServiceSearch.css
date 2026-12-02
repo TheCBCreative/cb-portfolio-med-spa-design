@@ -1,0 +1,127 @@
+/* ServiceSearch: the treatment and concern search field. */
+
+/* Search */
+.service-search {
+  --service-search-h: 3.5rem; /* the field's height */
+  --service-search-icon: 1.25rem;
+  position: relative;
+}
+
+/* The field needs the script. */
+.service-search:not(.service-search-ready) {
+  display: none;
+}
+
+.service-search-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.service-search-icon {
+  position: absolute;
+  left: var(--space-sm);
+  top: calc(var(--service-search-h) / 2);
+  width: var(--service-search-icon);
+  height: var(--service-search-icon);
+  transform: translateY(-50%);
+  color: var(--text-subtle);
+  pointer-events: none;
+}
+
+.service-search-input {
+  width: 100%;
+  height: var(--service-search-h);
+  padding: 0 var(--space-sm) 0 calc(var(--space-sm) * 2 + var(--service-search-icon));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font: inherit;
+  /* 16px minimum so iOS does not zoom the page on focus. */
+  font-size: max(16px, var(--type-body-lg));
+  color: var(--text);
+}
+
+.service-search-input::placeholder {
+  color: var(--text-subtle);
+}
+
+.service-search-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.service-search-results {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(var(--service-search-h) + var(--space-3xs));
+  margin: 0;
+  padding: var(--space-3xs) 0;
+  list-style: none;
+  max-height: min(60svh, 24rem); /* about six results, then it scrolls */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.service-search-results[hidden] {
+  display: none;
+}
+
+.service-search-option {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  min-height: var(--tap-size);
+}
+
+.service-search-option[aria-selected='true'],
+.service-search-option:hover {
+  background: var(--bg-alt);
+}
+
+.service-search-option mark {
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.service-search-msg {
+  margin: var(--space-2xs) 0 0;
+  min-height: 1.25rem; /* holds one line, so the layout doesn't jump when a message appears */
+  font-size: var(--type-body);
+  color: var(--text-muted);
+}
+
+.service-search-nomatch {
+  margin-top: var(--space-2xs);
+  padding: var(--space-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: var(--type-body);
+  color: var(--text-muted);
+}
+
+.service-search-nomatch[hidden] {
+  display: none;
+}
+
+.service-search-nomatch p {
+  margin: 0 0 var(--space-2xs);
+}
+
+.service-search-nomatch-cta {
+  color: var(--accent);
+  font-weight: 500;
+}

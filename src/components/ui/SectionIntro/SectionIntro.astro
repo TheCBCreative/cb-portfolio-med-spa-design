@@ -1,0 +1,20 @@
+---
+/* Centered h2 with an optional eyebrow above and intro paragraph below. */
+
+import Eyebrow from '../Eyebrow/Eyebrow.astro';
+import './SectionIntro.css';
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  body?: string;
+}
+
+const { eyebrow, headline, body } = Astro.props;
+---
+
+<div class="section-intro reveal">
+  {eyebrow && <Eyebrow class="section-intro-eyebrow">{eyebrow}</Eyebrow>}
+  <h2>{headline}</h2>
+  {body && <p class="section-intro-body">{body}</p>}
+</div>

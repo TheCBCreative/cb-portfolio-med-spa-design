@@ -1,0 +1,102 @@
+/* ConcernGrid: concern tiles. */
+
+.concern-grid {
+  padding: var(--space-xl) 0 var(--space-2xl);
+}
+
+.concern-grid-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter-fluid);
+}
+
+/* Eyebrow: wide-tracked walnut caps with a soft glow, and a short heavy rule beneath. */
+.concern-grid-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+/* Phones: the eyebrow and the way back each get their own line. */
+@media (max-width: 767px) {
+  .concern-grid-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+  }
+}
+
+.concern-grid-all {
+  padding: var(--space-2xs) 0;
+  font-size: var(--type-body-lg);
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.concern-grid-all:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.concern-grid-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md); /* same gap as the services overview grid */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Surface, texture, scrim and text styles come from ui/Tile; this only sizes the grid cells. */
+/* Sized to match the services overview tiles: 3:2 on phones (at least 240px so
+   long titles fit), square at 640–767, 4:3 at 768–1023, 300px tall from 1024. */
+.concern-grid-tile {
+  /* Full column width: otherwise the min-height plus the ratio pushes the tile
+     wider than its column on narrow phones. */
+  width: 100%;
+  min-height: var(--tile-min-h);
+  aspect-ratio: 3 / 2;
+}
+
+.tile.concern-grid-tile {
+  gap: var(--space-xs);
+}
+
+@media (min-width: 640px) {
+  .concern-grid-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .concern-grid-tile {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .concern-grid-tile {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .concern-grid-tile {
+    aspect-ratio: auto;
+    min-height: var(--tile-h);
+  }
+}
+
+@media (min-width: 1024px) {
+  .concern-grid-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .concern-grid-tiles--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

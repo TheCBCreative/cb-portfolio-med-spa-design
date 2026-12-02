@@ -1,0 +1,384 @@
+{
+  "$schema": "../../../.astro/collections/services.schema.json",
+  "name": "Advanced Skin Rejuvenation",
+  "solid": "stone-solid",
+  "texture": "sage-satin",
+  "title": "Advanced Skin Rejuvenation",
+  "order": 2,
+  "description": "Lasers, microneedling, and professional peels, with settings chosen for your skin type and what you want to change.",
+  "hero": {
+    "lede": "Clinical skin treatments, from lasers to microneedling to peels, each adjusted for your skin type and the results you're after.",
+    "image": {
+      "src": "/images/treatment-laser-facial.webp",
+      "alt": "An esthetician holding a laser handpiece near a client’s cheek, the client wearing protective eyewear"
+    }
+  },
+  "philosophy": {
+    "headline": "Renewal, *Season by Season.*",
+    "body": [
+      "This is where we work on the deeper concerns: breakouts, scars, sun spots, and signs of aging. Lasers, microneedling, and professional peels help skin look clearer and more even, with a smoother feel.",
+      "First we look closely at your skin, sometimes with a professional skin analysis, and talk about your goals. From there we pick the treatments, or the mix of treatments, that make sense for you."
+    ],
+    "image": {
+      "src": "/images/product-serum-on-stone.webp",
+      "alt": "A glass serum dropper on a slab of pale stone beside a pine branch"
+    }
+  },
+  "faq": {
+    "category": "skin-treatments"
+  },
+  "landing": {
+    "teaser": "Lasers, peels & resurfacing",
+    "description": "Lasers, microneedling, and peels for clearer, smoother, more even skin.",
+    "rows": [
+      {
+        "label": "CO₂ laser resurfacing",
+        "section": "I"
+      },
+      {
+        "label": "RF microneedling",
+        "section": "II"
+      },
+      {
+        "label": "Vascular & pigment laser treatments",
+        "section": "I"
+      },
+      {
+        "label": "Chemical peels & No-downtime peel",
+        "section": "III"
+      },
+      {
+        "label": "Microneedling with PRP / exosomes",
+        "section": "II"
+      }
+    ],
+    "image": {
+      "src": "/images/treatment-skin-analysis.webp",
+      "alt": "A provider examining a client’s skin under a magnifying lamp"
+    }
+  },
+  "concerns": [
+    {
+      "slug": "fine-lines",
+      "layout": "top-list",
+      "headline": "Fine Lines, Wrinkles & Skin Laxity",
+      "description": "Lasers, microneedling, and peels can all smooth lines and tighten loose skin. Which works best depends on your skin and your schedule. Browse the treatments below and we'll help you narrow it down at a consultation.",
+      "treatments": [
+        {
+          "name": "Laser Resurfacing",
+          "tagline": "Fresh skin, fewer lines",
+          "description": "Placeholder description. A resurfacing laser treats fine lines, texture and uneven tone in one plan built around your schedule.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "About 60 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "5–7 days"
+            }
+          ]
+        },
+        {
+          "name": "RF Microneedling",
+          "tagline": "Tightening from the inside",
+          "description": "Placeholder description. Microneedling paired with gentle radiofrequency heat for deeper firming and smoother texture.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "About 75 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "1–3 days of redness"
+            }
+          ]
+        },
+        {
+          "name": "Microneedling",
+          "tagline": "Your skin's own repair, on cue",
+          "description": "Placeholder description. Tiny, controlled channels prompt the skin to build new collagen, softening lines and scarring over a short series.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "About 60 minutes"
+            },
+            {
+              "label": "Series",
+              "value": "3 sessions, 4–6 weeks apart"
+            }
+          ]
+        },
+        {
+          "name": "Chemical Peel",
+          "tagline": "Brighter, smoother skin",
+          "description": "Placeholder description. A professional peel that loosens dull surface cells to even out tone and texture. Strength is matched to your skin at your consultation.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "A few days of light peeling"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-skin-analysis.webp",
+        "alt": "A provider examining a client’s skin under a magnifying lamp"
+      }
+    },
+    {
+      "slug": "sun-damage",
+      "layout": "top-list",
+      "headline": "Sun Damage & Pigmentation",
+      "description": "Brown spots and blotchy tone usually come from years of sun. Light-based treatments, lasers, peels, and a good home routine can all fade them, and many people do best with a mix. See what each treatment does below, then come in so we can put a plan together.",
+      "treatments": [
+        {
+          "name": "Photofacial (IPL)",
+          "tagline": "Clearer, more even tone",
+          "description": "Placeholder description. Light-based treatment that fades sun spots and calms visible redness over a few sessions.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            },
+            {
+              "label": "Series",
+              "value": "3–5 sessions"
+            }
+          ]
+        },
+        {
+          "name": "Laser Resurfacing",
+          "tagline": "Fresh skin, fewer lines",
+          "description": "Placeholder description. A resurfacing laser treats fine lines, texture and uneven tone in one plan built around your schedule.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "About 60 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "5–7 days"
+            }
+          ]
+        },
+        {
+          "name": "Chemical Peel",
+          "tagline": "Brighter, smoother skin",
+          "description": "Placeholder description. A professional peel that loosens dull surface cells to even out tone and texture. Strength is matched to your skin at your consultation.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "A few days of light peeling"
+            }
+          ]
+        },
+        {
+          "name": "Medical-Grade Skincare",
+          "tagline": "A routine that works between visits",
+          "description": "Placeholder description. A provider builds a simple at-home routine to support your in-studio treatments.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20-minute consult"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/product-microneedling-tray.webp",
+        "alt": "A microneedling pen, serum vials and cotton rounds on a stone tray with a sprig of cedar"
+      }
+    },
+    {
+      "slug": "redness",
+      "layout": "side-list",
+      "headline": "Redness, Rosacea & Visible Vessels",
+      "description": "If your face flushes easily, or you have rosacea, small broken vessels, spider veins, or red cherry spots, laser and light treatments can help skin look calmer. Most need little recovery time. We'll recommend a starting point once we've seen your skin.",
+      "treatments": [
+        {
+          "name": "Photofacial (IPL)",
+          "tagline": "Clearer, more even tone",
+          "description": "Placeholder description. Light-based treatment that fades sun spots and calms visible redness over a few sessions.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            },
+            {
+              "label": "Series",
+              "value": "3–5 sessions"
+            }
+          ]
+        },
+        {
+          "name": "Vascular Laser",
+          "tagline": "Calm for visible vessels",
+          "description": "Placeholder description. Targets small visible vessels and persistent flushing so skin looks calmer and more even.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20–30 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "Mild redness for a day"
+            }
+          ]
+        },
+        {
+          "name": "LED Light Therapy",
+          "tagline": "Calm, clarify, recover",
+          "description": "Placeholder description. A soothing light session that supports clearer skin and faster recovery after treatments.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-laser-facial.webp",
+        "alt": "An esthetician holding a laser handpiece near a client’s cheek, the client wearing protective eyewear"
+      }
+    },
+    {
+      "slug": "acne",
+      "layout": "top-list",
+      "headline": "Acne & Active Breakouts",
+      "description": "Acne treatment isn't one-size-fits-all. A mild flare calls for something different than stubborn, deeper breakouts. Read through the choices here, and at your visit we'll suggest a plan based on how your skin looks today.",
+      "treatments": [
+        {
+          "name": "Laser Facial",
+          "tagline": "A quick reset for tired skin",
+          "description": "Placeholder description. A gentle, low-downtime laser pass that refines pores and boosts radiance.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "Little to none"
+            }
+          ]
+        },
+        {
+          "name": "Chemical Peel",
+          "tagline": "Brighter, smoother skin",
+          "description": "Placeholder description. A professional peel that loosens dull surface cells to even out tone and texture. Strength is matched to your skin at your consultation.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "A few days of light peeling"
+            }
+          ]
+        },
+        {
+          "name": "Hydrating Facial",
+          "tagline": "Your grab-and-go glow",
+          "description": "Placeholder description. A multi-step facial that cleanses, exfoliates, extracts and hydrates, with no downtime.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–60 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "None"
+            }
+          ]
+        },
+        {
+          "name": "Medical-Grade Skincare",
+          "tagline": "A routine that works between visits",
+          "description": "Placeholder description. A provider builds a simple at-home routine to support your in-studio treatments.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "20-minute consult"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/product-serum-on-stone.webp",
+        "alt": "A glass serum dropper on a slab of pale stone beside a pine branch"
+      }
+    },
+    {
+      "slug": "acne-scarring",
+      "layout": "top-list",
+      "headline": "Acne Scarring, Pores & Texture",
+      "description": "Old acne marks, large pores, and rough patches respond well to treatments that prompt the skin to make new collagen, such as microneedling. Changes are gradual and keep improving for months. Let's look at your scars together and plan a series.",
+      "treatments": [
+        {
+          "name": "Microneedling",
+          "tagline": "Your skin's own repair, on cue",
+          "description": "Placeholder description. Tiny, controlled channels prompt the skin to build new collagen, softening lines and scarring over a short series.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "About 60 minutes"
+            },
+            {
+              "label": "Series",
+              "value": "3 sessions, 4–6 weeks apart"
+            }
+          ]
+        },
+        {
+          "name": "RF Microneedling",
+          "tagline": "Tightening from the inside",
+          "description": "Placeholder description. Microneedling paired with gentle radiofrequency heat for deeper firming and smoother texture.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "About 75 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "1–3 days of redness"
+            }
+          ]
+        },
+        {
+          "name": "Laser Resurfacing",
+          "tagline": "Fresh skin, fewer lines",
+          "description": "Placeholder description. A resurfacing laser treats fine lines, texture and uneven tone in one plan built around your schedule.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "About 60 minutes"
+            },
+            {
+              "label": "Downtime",
+              "value": "5–7 days"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-skin-analysis.webp",
+        "alt": "A provider examining a client’s skin under a magnifying lamp"
+      }
+    }
+  ]
+}

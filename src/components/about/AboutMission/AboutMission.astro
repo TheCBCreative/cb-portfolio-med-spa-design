@@ -1,0 +1,38 @@
+---
+/* About page mission: one word for the promise, what it means in practice, and an optional founder quote. */
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import './AboutMission.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  quote?: { text: string; attribution: string };
+}
+
+const { eyebrow, headline, body, quote } = Astro.props;
+/* A blank line in the body starts a new paragraph. */
+const paragraphs = body
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+---
+
+<section class="about-mission" aria-labelledby="mission-heading">
+  <div class="about-mission-content reveal">
+    <Eyebrow class="about-mission-eyebrow">{eyebrow}</Eyebrow>
+    <p class="about-mission-headline" id="mission-heading">
+      {headline}
+    </p>
+    {paragraphs.map((p) => (
+      <p class="about-mission-body">{p}</p>
+    ))}
+    {quote && (
+      <blockquote class="about-mission-quote">
+        <p class="about-mission-quote-text">{quote.text}</p>
+        <footer class="about-mission-quote-attr">{quote.attribution}</footer>
+      </blockquote>
+    )}
+  </div>
+</section>

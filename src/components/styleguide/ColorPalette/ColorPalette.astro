@@ -1,0 +1,18 @@
+---
+/* Palette swatches: every hex-valued token in design-system.css, painted with the live var(). */
+
+import { designSystem, palette } from '../../../lib/design/design-tokens';
+import './ColorPalette.css';
+
+const colors = palette(designSystem);
+---
+
+<ul class="color-palette">
+  {colors.map((c) => (
+    <li class="color-palette-item">
+      <span class="color-palette-swatch" style={`background-color: var(${c.name})`} aria-hidden="true" />
+      <code class="color-palette-name">{c.name}</code>
+      <span class="color-palette-hex">{c.value.toUpperCase()}</span>
+    </li>
+  ))}
+</ul>

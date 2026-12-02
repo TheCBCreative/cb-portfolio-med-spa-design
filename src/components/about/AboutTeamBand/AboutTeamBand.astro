@@ -1,0 +1,28 @@
+---
+/* "Meet the team" band: the heading and the team photo panels on pine satin. */
+
+import { emphasize } from '../../../lib/text/emphasis';
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import AboutTeamGrid from '../AboutTeamGrid/AboutTeamGrid.astro';
+import type { ComponentProps } from 'astro/types';
+import type { CollectionEntry } from 'astro:content';
+import './AboutTeamBand.css';
+
+export interface Props {
+  copy: CollectionEntry<'aboutPage'>['data']['team'];
+  members: ComponentProps<typeof AboutTeamGrid>['members'];
+}
+
+const { copy, members } = Astro.props;
+---
+
+<div class="about-team-band" data-nav-tone="dark">
+  <section class="about-team-band-header reveal" aria-labelledby="team-heading">
+    <Eyebrow>{copy.eyebrow}</Eyebrow>
+    <h2 id="team-heading" set:html={emphasize(copy.headline)} />
+  </section>
+
+  <div class="about-team-band-inset">
+    <AboutTeamGrid members={members} />
+  </div>
+</div>

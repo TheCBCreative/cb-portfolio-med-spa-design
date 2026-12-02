@@ -1,0 +1,31 @@
+---
+/* Shared native <details>/<summary> scaffold — row divider, flex summary row, +/- glyph toggle, body wrapper.
+   Colors and body type come from the caller through custom properties:
+   --disclosure-divider, --disclosure-glyph, --disclosure-body-size, --disclosure-body-color. */
+
+import './Disclosure.css';
+export interface Props {
+  id: string;
+  /* Grid layout only. */
+  dataGridIndex?: number;
+  align?: 'center' | 'start';
+}
+const { id, dataGridIndex, align = 'center' } = Astro.props;
+---
+
+<details id={id} data-grid-index={dataGridIndex} class="disclosure">
+  <summary class:list={['disclosure-summary', align === 'start' && 'disclosure-summary--start']}>
+    <slot name="summary" />
+    <span class="disclosure-glyph" aria-hidden="true">
+      <span class="disclosure-glyph-closed">+</span>
+      <span class="disclosure-glyph-open">−</span>
+    </span>
+  </summary>
+  <div class="disclosure-body">
+    <slot />
+  </div>
+</details>
+
+<script>
+  import '../../../lib/interaction/answer-into-view';
+</script>

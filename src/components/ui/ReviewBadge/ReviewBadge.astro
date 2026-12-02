@@ -1,0 +1,29 @@
+---
+/* Google rating badge — logo, stars, score, review count. */
+
+import GoogleLogo from '../GoogleLogo/GoogleLogo.astro';
+import StarRating from '../StarRating/StarRating.astro';
+import './ReviewBadge.css';
+
+export interface Props {
+  /* 0–5, halves supported. */
+  score?: number;
+  /* e.g. */
+  countLabel: string;
+  /* Numeric score shown next to the stars. */
+  scoreLabel?: string;
+  class?: string;
+}
+
+const { score = 5, countLabel, scoreLabel, class: className = '' } = Astro.props;
+---
+
+<div class:list={['review-badge-pill', className]}>
+  <span class="review-badge-mark">
+    <GoogleLogo size={16} />
+  </span>
+  <StarRating score={score} size={16} decorative />
+  <span class="review-badge-score">{scoreLabel ?? score.toFixed(1)}</span>
+  <span class="review-badge-divider" aria-hidden="true"></span>
+  <span class="review-badge-count">{countLabel}</span>
+</div>

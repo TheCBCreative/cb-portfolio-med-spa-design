@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../.astro/collections/services.schema.json",
+  "name": "IV Lounge",
+  "solid": "stone-solid",
+  "texture": "sage-clay",
+  "title": "IV Lounge",
+  "order": 5,
+  "description": "IV drips and vitamin shots, mixed for your goals and given straight into a vein so nothing is lost to digestion.",
+  "hero": {
+    "lede": "IV drips and vitamin shots, mixed for what you need and given straight into a vein, while you relax in a quiet lounge with a blanket and a reclining chair.",
+    "image": {
+      "src": "/images/room-iv-lounge.webp",
+      "alt": "The IV lounge, with two reclining chairs, knit throws, an IV stand and a pine-green accent wall"
+    }
+  },
+  "philosophy": {
+    "eyebrow": "Our approach",
+    "headline": "Refresh Like *Mountain Air.*",
+    "body": [
+      "With an IV, fluids, vitamins, minerals, and antioxidants go into a vein instead of through the stomach, so more of them reach your system. If you're short on time, a vitamin shot takes a few minutes and covers several of those nutrients in a smaller dose.",
+      "Tell us what you're after, like more energy, immune support, or bouncing back after a hard week, and we'll adjust the mix to match."
+    ],
+    "ctaLabel": "Book an Appointment",
+    "image": {
+      "src": "/images/room-iv-chair.webp",
+      "alt": "A glass of water with lemon on a walnut side table by a foggy window"
+    }
+  },
+  "faq": {
+    "category": "iv-vitamin-therapy"
+  },
+  "landing": {
+    "teaser": "IV therapy & wellness shots",
+    "description": "Drips and shots that skip digestion, for energy, immune support, and recovery.",
+    "rows": [
+      {
+        "label": "IV vitamin infusions",
+        "section": "I"
+      },
+      {
+        "label": "Vitamin shots (B12, D3 & more)",
+        "section": "II"
+      },
+      {
+        "label": "Immune & energy support",
+        "section": "I"
+      },
+      {
+        "label": "Weight-loss support shots",
+        "section": "II"
+      },
+      {
+        "label": "Hydration & recovery",
+        "section": "I"
+      }
+    ],
+    "image": {
+      "src": "/images/treatment-iv-drip.webp",
+      "alt": "A client relaxing under a blanket with a cup of tea, an IV stand behind her"
+    }
+  },
+  "concerns": [
+    {
+      "slug": "energy-clarity",
+      "layout": "side-list",
+      "headline": "Energy & Mental Clarity",
+      "description": "Feeling run down or foggy? A vitamin drip or a fast B12 shot can help you top back up. Not sure which? We can sort that out when you come in.",
+      "ctaLabel": "Book an Appointment",
+      "treatments": [
+        {
+          "name": "Energy IV",
+          "tagline": "A boost for long weeks",
+          "description": "Placeholder description. A vitamin infusion with B vitamins and fluids for low-energy days.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "B12 Shot",
+          "tagline": "A quick lift",
+          "description": "Placeholder description. A fast vitamin B12 injection.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "5 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Multivitamin IV",
+          "tagline": "The all-rounder",
+          "description": "Placeholder description. A classic blend of vitamins and minerals in a relaxing infusion.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/treatment-iv-drip.webp",
+        "alt": "A client relaxing under a blanket with a cup of tea, an IV stand behind her"
+      }
+    },
+    {
+      "slug": "immune-support",
+      "layout": "side-list",
+      "headline": "Immune Support",
+      "description": "Give your immune system some backup with vitamin C, zinc, and antioxidants, either as a relaxing drip or a quick shot. Our nurses can point you to the better option.",
+      "ctaLabel": "Book an Appointment",
+      "treatments": [
+        {
+          "name": "Immune Support IV",
+          "tagline": "Extra support in cold season",
+          "description": "Placeholder description. Fluids, vitamin C and zinc in a relaxing infusion.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Immune Booster Shot",
+          "tagline": "A quick dose of support",
+          "description": "Placeholder description. A quick vitamin injection for busy seasons.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "5 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Hydration IV",
+          "tagline": "Rehydrate and recover",
+          "description": "Placeholder description. Fluids and electrolytes after travel, exercise or a long week.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/product-iv-bags.webp",
+        "alt": "IV vitamin bags, tubing and a glass of water laid out on a stone surface"
+      }
+    },
+    {
+      "slug": "metabolism-support",
+      "layout": "side-list",
+      "headline": "Metabolism Support",
+      "description": "If you're working on weight or fitness goals, a drip or shot can be one part of the plan alongside food and exercise. We'll walk you through the choices.",
+      "ctaLabel": "Book an Appointment",
+      "treatments": [
+        {
+          "name": "Metabolism Support IV",
+          "tagline": "Support for active goals",
+          "description": "Placeholder description. A blend of vitamins and amino acids to support an active routine.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Lipotropic Shot",
+          "tagline": "Part of a wellness plan",
+          "description": "Placeholder description. A quick injection used alongside nutrition and exercise.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "5 minutes"
+            }
+          ]
+        },
+        {
+          "name": "B12 Shot",
+          "tagline": "A quick lift",
+          "description": "Placeholder description. A fast vitamin B12 injection.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "5 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/room-iv-lounge.webp",
+        "alt": "The IV lounge, with two reclining chairs, knit throws, an IV stand and a pine-green accent wall"
+      }
+    },
+    {
+      "slug": "hydration-recovery",
+      "layout": "side-list",
+      "headline": "Hydration & Physical Recovery",
+      "description": "After travel, a tough workout, or a bug, water alone may not catch you up. A fluid and electrolyte drip can. Ask us what fits.",
+      "ctaLabel": "Book an Appointment",
+      "treatments": [
+        {
+          "name": "Hydration IV",
+          "tagline": "Rehydrate and recover",
+          "description": "Placeholder description. Fluids and electrolytes after travel, exercise or a long week.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "30–45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Multivitamin IV",
+          "tagline": "The all-rounder",
+          "description": "Placeholder description. A classic blend of vitamins and minerals in a relaxing infusion.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "45 minutes"
+            }
+          ]
+        },
+        {
+          "name": "Vitamin D Shot",
+          "tagline": "For grey winters",
+          "description": "Placeholder description. A vitamin D injection for the darker months.",
+          "facts": [
+            {
+              "label": "Time",
+              "value": "5 minutes"
+            }
+          ]
+        }
+      ],
+      "image": {
+        "src": "/images/room-iv-chair.webp",
+        "alt": "A glass of water with lemon on a walnut side table by a foggy window"
+      }
+    }
+  ]
+}

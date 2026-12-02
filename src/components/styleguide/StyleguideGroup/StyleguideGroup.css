@@ -1,0 +1,21 @@
+/* StyleguideGroup: h3 and a short intro over its content. */
+
+.styleguide-group {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.styleguide-group-head {
+  display: grid;
+  gap: var(--space-3xs);
+  max-width: var(--measure);
+}
+
+.styleguide-group-title {
+  font-size: var(--type-card-title);
+}
+
+.styleguide-group-intro {
+  color: var(--text-muted);
+}

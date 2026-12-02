@@ -1,0 +1,58 @@
+.disclosure {
+  padding-block: var(--space-2xs);
+  border-top: 1px solid var(--disclosure-divider, currentColor);
+  /* So a deep link to this row's #id doesn't land flush under the fixed nav. */
+  scroll-margin-top: calc(var(--nav-h-condensed) + var(--space-lg));
+}
+
+.disclosure-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  list-style: none;
+  cursor: pointer;
+}
+
+.disclosure-summary--start {
+  align-items: flex-start;
+}
+
+/* No browser disclosure triangle; the +/- glyph is the indicator. */
+.disclosure-summary::marker {
+  content: '';
+}
+
+.disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure-glyph {
+  flex-shrink: 0;
+  gap: var(--space-2xs);
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--disclosure-glyph, inherit);
+}
+
+.disclosure-glyph-open,
+.disclosure[open] .disclosure-glyph-closed {
+  display: none;
+}
+
+.disclosure[open] .disclosure-glyph-open {
+  display: inline;
+}
+
+.disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-bottom: var(--space-lg);
+  font-size: var(--disclosure-body-size, inherit);
+  line-height: var(--leading-normal);
+  color: var(--disclosure-body-color, inherit);
+}

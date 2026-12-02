@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../.astro/collections/shopPage.schema.json",
+  "meta": {
+    "title": "Shop — Cascade Aesthetics",
+    "description": "Placeholder shop page: medical-grade skincare brands carried in the studio.",
+    "ogImage": "/images/room-treatment-bed.webp"
+  },
+  "banner": {
+    "image": {
+      "src": "/images/landscape-forest-mist.webp",
+      "alt": "Evergreen forest ridges layered in low morning fog"
+    },
+    "title": "Shop",
+    "lede": "A short list of professional skincare lines our providers use and recommend."
+  },
+  "content": {
+    "eyebrow": "Shop our brands",
+    "headline": "Products we carry.",
+    "retailers": [
+      {
+        "name": "Brand A",
+        "description": "A clinical line sold through providers, often used to prep skin before treatments and help it recover after.",
+        "url": "#",
+        "domainLabel": "brand-a.example",
+        "image": {
+          "src": "/images/product-serum-trio.webp",
+          "alt": "Unlabeled frosted glass serum bottles and a jar on a stone pedestal"
+        },
+        "imagePosition": "center center"
+      },
+      {
+        "name": "Brand B",
+        "description": "A mineral sunscreen and tinted-coverage line for everyday wear, gentle enough for sensitive or freshly treated skin.",
+        "url": "#",
+        "domainLabel": "brand-b.example",
+        "image": {
+          "src": "/images/product-cream-tubes.webp",
+          "alt": "Unlabeled sunscreen tubes and a compact on a walnut tray"
+        },
+        "imagePosition": "center center"
+      },
+      {
+        "name": "Brand C",
+        "description": "A medical-grade routine system with cleansers, serums, and treatments for keeping skin balanced over time.",
+        "url": "#",
+        "domainLabel": "brand-c.example",
+        "image": {
+          "src": "/images/product-amber-bottles.webp",
+          "alt": "Unlabeled amber pump bottles and a cleanser tube on a linen cloth"
+        },
+        "imagePosition": "center center"
+      }
+    ]
+  }
+}

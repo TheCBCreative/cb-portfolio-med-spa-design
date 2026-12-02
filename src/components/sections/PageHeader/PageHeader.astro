@@ -1,0 +1,32 @@
+---
+import Cta from '../../ui/Cta/Cta.astro';
+import Breadcrumbs from '../../ui/Breadcrumbs/Breadcrumbs.astro';
+import './PageHeader.css';
+
+export interface Props {
+  title: string;
+  lede: string;
+  crumbs: Array<{ label: string; href?: string }>;
+  ctaLabel?: string;
+  ctaHref?: string;
+  /* Set the lede's first sentence larger, in the serif italic, as a lead-in. */
+  leadFirst?: boolean;
+  /* A closing line set as its own paragraph under the lede. */
+}
+
+const { title, lede, crumbs, ctaLabel, ctaHref, leadFirst = false } = Astro.props;
+const split = leadFirst ? lede.match(/^(.+?[.!?])\s+(.+)$/s) : null;
+const lead = split?.[1];
+const rest = split ? split[2] : lede;
+---
+
+<header class="page-header">
+  <Breadcrumbs items={crumbs} />
+  <h1 class:list={['page-header-title', 'load-fade', title.length > 9 && 'page-header-title--long']}>{title}</h1>
+  <div class="page-header-aside load-fade load-fade-2">
+    {lead && <p class="page-header-lead">{lead}</p>}
+    <p class="page-header-lede">{rest}</p>
+    <slot />
+    {ctaLabel && ctaHref && <Cta class="page-header-cta" href={ctaHref} label={ctaLabel} />}
+  </div>
+</header>

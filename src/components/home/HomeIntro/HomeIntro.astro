@@ -1,0 +1,74 @@
+---
+/* Homepage intro: headline, body copy, stats and a CTA beside an arch photo with a detail shot. */
+
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+import PhotoPlaceholder from '../../ui/PhotoPlaceholder/PhotoPlaceholder.astro';
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+import type { CollectionEntry } from 'astro:content';
+import './HomeIntro.css';
+
+/* Typed off the schema in src/content.config.ts and src/schemas, which stay the one contract. */
+export interface Props {
+  copy: CollectionEntry<'homePage'>['data']['whyUs'];
+}
+
+const { copy: w } = Astro.props;
+---
+
+<section class="home-intro" aria-labelledby="home-intro-heading">
+  <div class="home-intro-inner">
+    <hgroup>
+      <Eyebrow class="reveal">{w.eyebrow}</Eyebrow>
+      <h2 id="home-intro-heading" class="reveal" set:html={w.headlineHtml} />
+    </hgroup>
+
+    <div class="home-intro-row">
+      <div class="home-intro-photos reveal">
+        <figure class="home-intro-media">
+          {w.photo.src ? (
+            <ResponsiveImage
+              class="home-intro-photo"
+              src={w.photo.src}
+              sizes="(min-width: 768px) 410px, min(110vw, 500px)"
+              alt={w.photo.alt ?? w.photo.subject}
+            />
+          ) : (
+            <PhotoPlaceholder subject={w.photo.subject} ratio="4:5" class="home-intro-photo" />
+          )}
+        </figure>
+
+        {w.photoDetail && (
+          <figure class="home-intro-detail">
+            {w.photoDetail.src ? (
+              <ResponsiveImage src={w.photoDetail.src} sizes="150px" alt={w.photoDetail.alt ?? w.photoDetail.subject} />
+            ) : (
+              <PhotoPlaceholder subject={w.photoDetail.subject} ratio="1:1" />
+            )}
+          </figure>
+        )}
+      </div>
+
+      <div class="home-intro-copy reveal">
+        <div class="home-intro-paras">
+          {w.body.map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+
+        <hr class="home-intro-divider" />
+
+        <dl class="home-intro-stats">
+          {w.stats.map((stat) => (
+            <div class="home-intro-stat">
+              <dd class="home-intro-stat-value">{stat.value}</dd>
+              <dt class="home-intro-stat-label">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
+
+        <Cta variant="outline" href={w.cta.href} label={w.cta.label} />
+      </div>
+    </div>
+  </div>
+</section>

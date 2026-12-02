@@ -1,0 +1,83 @@
+---
+/* FAQ sidebar + category accordion. */
+
+interface FaqItem {
+  question: string;
+  quickAnswer: string;
+  detailedAnswer: string;
+}
+
+interface FaqCategory {
+  slug: string;
+  label: string;
+  items: FaqItem[];
+}
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import './FaqList.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  categories: FaqCategory[];
+  jumpTo: { label: string; navLabel: string };
+}
+
+const { eyebrow, headline, categories, jumpTo } = Astro.props;
+---
+
+<section class="faq-list" aria-labelledby="faq-heading">
+  <div class="faq-list-header reveal">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2 id="faq-heading">{headline}</h2>
+  </div>
+
+  <div class="faq-list-body reveal">
+    <nav class="faq-list-nav" aria-label={jumpTo.navLabel}>
+      <p class="faq-list-nav-label">{jumpTo.label}</p>
+      <ul>
+        {categories.map((category, i) => (
+          <li>
+            <a
+              href={`#${category.slug}`}
+              class:list={['faq-list-nav-link', i === 0 && 'is-active']}
+              data-faq-nav-link
+              data-target={category.slug}
+            >
+              <span class="faq-list-nav-bar" aria-hidden="true" />
+              {category.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="faq-list-categories">
+      {categories.map((category) => (
+        <div class="faq-list-category" id={category.slug} data-faq-category>
+          <p class="faq-list-category-label">{category.label}</p>
+          <div class="faq-list-items">
+            {category.items.map((item) => (
+              <details class="faq-list-item">
+                <summary>
+                  <div class="faq-list-item-head">
+                    <span class="faq-list-item-name">{item.question}</span>
+                    <span class="faq-list-item-mark" aria-hidden="true" />
+                  </div>
+                  <p class="faq-list-item-quick">{item.quickAnswer}</p>
+                </summary>
+                <div class="faq-list-item-body">
+                  <p>{item.detailedAnswer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import './FaqList.ts';
+</script>

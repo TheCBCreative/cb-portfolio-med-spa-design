@@ -1,0 +1,16 @@
+---
+/* /services/<service>/concerns/<concern> for every concern of every service. */
+import { getCollection } from 'astro:content';
+import ServicePage from '../../../../components/services/ServicePage/ServicePage.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.flatMap((service) =>
+    service.data.concerns.map((concern) => ({ params: { slug: service.id, concern: concern.slug } })),
+  );
+}
+
+const { slug, concern } = Astro.params;
+---
+
+<ServicePage slug={slug!} view={{ concern: concern! }} />

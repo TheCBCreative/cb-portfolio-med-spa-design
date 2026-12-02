@@ -1,0 +1,67 @@
+---
+/* Every photo on the site renders through here: AVIF (WebP fallback) at several widths, so a phone
+   downloads a phone-sized file, with width and height kept so nothing shifts while it loads.
+   Lazy by default; pass loading="eager" fetchpriority="high" for the hero. */
+import { Picture, getImage } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import type { ImageMetadata } from 'astro';
+import { photo } from '../../../lib/content/photos';
+
+export interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' | 'srcset' | 'sizes'> {
+  /* "/images/<file>", resolved from src/assets/images (see src/lib/content/photos.ts). */
+  src: string;
+  alt: string;
+  /* How wide the photo renders, so the browser can pick a file, e.g. "(min-width: 768px) 460px, 100vw".
+     With object-fit: cover, give the width of the cropped photo, which can be wider than its box. */
+  sizes?: string;
+  /* For a full-bleed photo cropped to about this many CSS px tall: on a narrow screen the crop is
+     wider than the viewport, so this asks for a file wide enough to fill that height. */
+  coverHeight?: number;
+  /* A portrait crop of the same photo for phones ("/images/<file>-phone.webp", made by
+     scripts/phone-crops.mjs). Below PHONE_MAX the browser downloads it instead of the full photo. */
+  phoneSrc?: string;
+}
+
+/* Astro drops widths above the source's own and adds the source width instead. */
+const WIDTHS = [480, 800, 1200, 1600, 2400];
+const PHONE_MAX = '(max-width: 639px)';
+
+const { src, sizes = '100vw', coverHeight, phoneSrc, ...attrs } = Astro.props;
+const image = photo(src);
+const coverSizes = (img: ImageMetadata, fallback: string) =>
+  coverHeight ? `max(100vw, ${Math.ceil((coverHeight * img.width) / img.height)}px)` : fallback;
+
+/* With a phone crop, the <picture> is built by hand: Astro's <Picture> has no per-screen sources. */
+const sources = phoneSrc
+  ? await Promise.all(
+      [
+        { img: photo(phoneSrc), media: PHONE_MAX },
+        { img: image, media: undefined },
+      ].flatMap(({ img, media }) =>
+        (['avif', 'webp'] as const).map(async (format) => {
+          const out = await getImage({ src: img, widths: WIDTHS, format });
+          return { media, type: `image/${format}`, srcset: out.srcSet.attribute, sizes: coverSizes(img, sizes) };
+        }),
+      ),
+    )
+  : [];
+const fallback = phoneSrc ? await getImage({ src: image, format: 'webp' }) : undefined;
+---
+
+{phoneSrc && fallback ? (
+  <picture>
+    {sources.map((source) => (
+      <source media={source.media} type={source.type} srcset={source.srcset} sizes={source.sizes} />
+    ))}
+    <img loading="lazy" decoding="async" {...attrs} src={fallback.src} width={image.width} height={image.height} />
+  </picture>
+) : (
+  <Picture
+    {...attrs}
+    src={image}
+    widths={WIDTHS}
+    sizes={coverSizes(image, sizes)}
+    formats={['avif']}
+    fallbackFormat="webp"
+  />
+)}

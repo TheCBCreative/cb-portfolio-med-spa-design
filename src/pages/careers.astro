@@ -1,0 +1,41 @@
+---
+/* Careers page. */
+
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import CareersMessage from '../components/careers/CareersMessage/CareersMessage.astro';
+import { requireEntry } from '../lib/content/content-collections';
+import { business } from '../lib/content/business';
+import { medicalBusinessSchema, breadcrumbSchema, graph } from '../lib/content/seo';
+
+const careers = requireEntry(await getEntry('careersPage', 'careers'), 'careersPage', 'careers').data;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Careers' }];
+
+const schema = graph(
+  medicalBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Careers', path: '/careers' },
+  ]),
+);
+---
+
+<BaseLayout
+  title={careers.meta.title}
+  description={careers.meta.description}
+  ogImage={careers.meta.ogImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PageHeader title={careers.banner.title} lede={careers.banner.lede} {crumbs} />
+
+  <CareersMessage
+    headline={careers.content.headline}
+    body={careers.content.body}
+    ctaLabel={careers.content.ctaLabel}
+    ctaHref={`${business.emailHref}?subject=Careers`}
+  />
+</BaseLayout>

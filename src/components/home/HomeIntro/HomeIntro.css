@@ -1,0 +1,174 @@
+/* HomeIntro: the homepage intro, an arch photo with a detail shot beside the copy and stats. */
+
+.home-intro {
+  position: relative;
+  background: transparent;
+  padding: var(--space-2xl) var(--pad-x);
+}
+
+.home-intro-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.home-intro h2 {
+  font-size: var(--type-display-md);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.home-intro h2 em {
+  font-style: italic;
+}
+
+.home-intro-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+/* Arch plus a small detail shot overlapping its lower-right corner. */
+.home-intro-photos {
+  position: relative;
+  width: min(100%, 26rem); /* the arch's natural width */
+  justify-self: center;
+  padding-bottom: var(--space-xl);
+}
+
+.home-intro-detail {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36%;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border: 6px solid var(--bg);
+  border-radius: var(--radius-sharp);
+}
+
+.home-intro-detail img,
+.home-intro-detail svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The arch: a full semicircle on top, square at the foot. */
+.home-intro-media {
+  margin: 0;
+  width: 72%;
+  aspect-ratio: 17 / 28;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+}
+
+.home-intro-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.home-intro-paras {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+.home-intro-divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+.home-intro-stats {
+  display: flex;
+  gap: var(--space-2xl);
+  margin: 0;
+}
+
+.home-intro-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.home-intro-stat-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--type-display-sm);
+  line-height: 1;
+  color: var(--text);
+}
+
+.home-intro-stat-label {
+  font-size: var(--type-body-xs);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Balanced wrapping squeezes a two-line headline to about half the column on phones. */
+@media (max-width: 767px) {
+  .home-intro h2 {
+    font-size: var(--type-display-sm);
+    text-wrap: pretty;
+  }
+}
+
+/* Side by side from tablet up (it used to wait for 1024, which left 768–1023
+   with a huge stacked arch); the two paragraphs pair up from 1024. */
+@media (min-width: 768px) {
+  .home-intro-row {
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  /* A shorter arch and a higher detail shot keep the section within one desktop screen. */
+  .home-intro-photos {
+    justify-self: start;
+    padding-bottom: var(--space-md);
+  }
+
+  .home-intro-media {
+    aspect-ratio: 17 / 23;
+  }
+
+  .home-intro-copy {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-intro {
+    padding-block: var(--space-2xl);
+  }
+
+  .home-intro-row {
+    gap: var(--space-2xl);
+  }
+
+  .home-intro-paras {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+}

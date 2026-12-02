@@ -1,0 +1,16 @@
+---
+/* Sets each ® in a small raised mark, so a trademark in a large headline (Botox®) doesn't read as a full-size letter. */
+
+import './RegisteredMark.css';
+export interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('®');
+---
+
+{parts.map((part, i) => (
+  <Fragment>
+    {i > 0 && <span class="registered-mark">®</span>}
+    {part}
+  </Fragment>
+))}

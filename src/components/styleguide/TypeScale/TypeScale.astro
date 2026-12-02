@@ -1,0 +1,75 @@
+---
+/* Font families and every shared --type-* size, each set live at its own token. */
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import StyleguideGroup from '../StyleguideGroup/StyleguideGroup.astro';
+import { designSystem, sizeRange, token, tokensStartingWith } from '../../../lib/design/design-tokens';
+import './TypeScale.css';
+
+export interface Props {
+  fontsHeading: string;
+  scaleHeading: string;
+  scaleIntro?: string;
+  sample: string;
+  phoneLabel: string;
+}
+
+const { fontsHeading, scaleHeading, scaleIntro, sample, phoneLabel } = Astro.props;
+
+const families = ['--serif', '--sans', '--font-eyebrow'].map((name) => token(designSystem, name));
+/* Fluid sizes are the serif display steps; fixed sizes are set in the sans. */
+const steps = tokensStartingWith(designSystem, '--type-').map((t) => ({
+  ...t,
+  kind:
+    t.name === '--type-eyebrow'
+      ? 'eyebrow'
+      : t.name === '--type-label'
+        ? 'label'
+        : t.value.startsWith('clamp(')
+          ? 'serif'
+          : 'sans',
+  range: sizeRange(t.value),
+  /* The comment's px figures repeat the range and phone size shown beside it, so only its words are kept. */
+  use: t.note?.replace(/(^|;\s*)[\d.]+ on phones/, '').replace(/^[\d.]+(\s*→\s*[\d.]+)?\s*/, ''),
+}));
+---
+
+<StyleguideGroup heading={fontsHeading}>
+  <ul class="type-scale-families">
+    {families.map((f) => (
+      <li class="type-scale-family">
+        <span class="type-scale-family-sample" style={`font-family: var(${f.name})`} aria-hidden="true">
+          Aa
+        </span>
+        <code class="type-scale-name">{f.name}</code>
+        <span class="type-scale-meta">{f.value}</span>
+      </li>
+    ))}
+  </ul>
+</StyleguideGroup>
+
+<StyleguideGroup heading={scaleHeading} intro={scaleIntro}>
+  <ul class="type-scale">
+    {steps.map((s) => (
+      <li class="type-scale-row">
+        <div class="type-scale-info">
+          <code class="type-scale-name">{s.name}</code>
+          <span class="type-scale-meta">{s.range}</span>
+          {s.phone && (
+            <span class="type-scale-meta">
+              {phoneLabel}: {sizeRange(s.phone)}
+            </span>
+          )}
+          {s.use && <span class="type-scale-meta">{s.use}</span>}
+        </div>
+        <div class="type-scale-sample" style={`font-size: var(${s.name})`}>
+          {s.kind === 'eyebrow' ? (
+            <Eyebrow>{sample}</Eyebrow>
+          ) : (
+            <p class:list={['type-scale-text', `type-scale-text--${s.kind}`]}>{sample}</p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</StyleguideGroup>

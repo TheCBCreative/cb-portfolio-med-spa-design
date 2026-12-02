@@ -1,0 +1,355 @@
+/* HomeServices: treatment search and service cards on the homepage.
+   Card rules are qualified with .home-services so they outrank the shared .reveal-row entrance styles. */
+
+.home-services {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-alt);
+  /* Eyebrow on the stone band: walnut is 7.3:1 here (see design-system.css). */
+  --ey-color: var(--accent-warm);
+  padding: var(--space-lg) 0 0;
+}
+
+/* The field sits above the cards; its results list overlaps them, so it stacks above the row. */
+.home-services-search {
+  position: relative;
+  z-index: 3;
+  /* Spans the same width as the title row above, so its edges line up with the title and the button. */
+  width: calc(100% - 2 * var(--pad-x));
+  margin: 0 auto var(--space-lg);
+}
+
+/* Intro */
+.home-services-intro {
+  margin: 0 0 var(--space-md);
+  padding: 0 var(--pad-x);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.home-services-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-services-intro h2 {
+  font-size: var(--type-display-md);
+  text-wrap: balance;
+}
+
+/* Card row */
+.home-services-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+  /* Full-bleed: the row runs edge to edge with no gutter. */
+  margin: 0 auto;
+  padding: 0;
+  box-shadow: var(--shadow-lifted);
+  clip-path: inset(-1rem -4rem -8rem -4rem);
+}
+
+/* Width comes from the grid cell, height from the ratio. */
+.home-services .home-services-card {
+  position: relative;
+  aspect-ratio: 288 / 380;
+  isolation: isolate;
+  /* Shared by the row's entrance and the hover lift. */
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-in-out);
+}
+
+.home-services .home-services-card:hover,
+.home-services .home-services-card:focus-within {
+  transform: scale(1.05);
+  z-index: 2;
+  box-shadow: var(--shadow-lifted);
+}
+
+.home-services .home-services-card a {
+  display: block;
+  height: 100%;
+  position: relative;
+}
+
+/* Hairline between tiles so adjacent photos don't bleed together. */
+.home-services .home-services-row > .home-services-card + .home-services-card {
+  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--text-inverse) 18%, transparent);
+}
+
+/* Scrim for the card text: clear until 40% of the card height, reaching 0.8 at the bottom. */
+.home-services-card-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-services-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--scrim) 80%, transparent) 100%);
+  transition: background var(--duration-base) var(--ease-in-out);
+}
+
+/* Hover lifts the scrim slightly higher rather than darkening it further. */
+.home-services .home-services-card a:hover .home-services-card-scrim,
+.home-services .home-services-card a:focus-visible .home-services-card-scrim {
+  background: linear-gradient(180deg, transparent 28%, color-mix(in srgb, var(--scrim) 86%, transparent) 100%);
+}
+
+.home-services-card-text {
+  --card-pad-x: var(--space-sm);
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-md) var(--card-pad-x);
+  color: var(--text-inverse);
+}
+
+/* One clamp rather than a font-size override at each breakpoint. */
+.home-services-card-title {
+  font-size: clamp(1.0625rem, 1.7vw, 1.5rem); /* 17 → 24 */
+  color: var(--text-inverse);
+  margin-bottom: var(--space-3xs);
+}
+
+.home-services-card-body {
+  font-size: var(--type-body);
+  line-height: 1.4;
+  color: var(--text-inverse-soft);
+}
+
+.home-services-card-arrow {
+  display: inline-block;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.home-services .home-services-card a:hover .home-services-card-arrow {
+  transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 1279px) {
+  .home-services-card-text {
+    --card-pad-x: var(--space-xs);
+    padding: var(--space-sm) var(--card-pad-x);
+  }
+}
+
+@media (max-width: 1023px) {
+  /* The teaser stays. */
+  .home-services-card-body {
+    font-size: var(--type-body-sm);
+    line-height: 1.35;
+  }
+
+  .home-services-card-scrim {
+    background: linear-gradient(180deg, transparent 18%, color-mix(in srgb, var(--scrim) 85%, transparent) 100%);
+  }
+
+  .home-services .home-services-card a:hover .home-services-card-scrim,
+  .home-services .home-services-card a:focus-visible .home-services-card-scrim {
+    background: linear-gradient(180deg, transparent 10%, color-mix(in srgb, var(--scrim) 90%, transparent) 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-services-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-services .home-services-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .home-services .home-services-row > .home-services-card + .home-services-card {
+    box-shadow: none;
+  }
+
+  .home-services .home-services-card:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 3;
+    box-shadow: none;
+  }
+}
+
+/* The details block holds the teaser; the concern list and "Explore" only show where cards open on hover. */
+.home-services-card-more-inner {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.home-services-card-concerns,
+.home-services-card-explore {
+  display: none;
+}
+
+/* Desktop: five tiles in a row, one of them open (Advanced Skin to begin with). */
+@media (min-width: 1024px) {
+  .home-services-row {
+    display: flex;
+    /* One slow, even curve for everything that moves in a card, so width, title and details stay in step. */
+    --card-dur: var(--duration-slow);
+    --card-ease: var(--ease-in-out);
+  }
+
+  .home-services .home-services-card {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: auto;
+    height: clamp(24rem, 32vw, 30rem); /* the card row's own height, scaled with the screen */
+    transition:
+      flex-grow var(--card-dur) var(--card-ease),
+      opacity var(--duration-entrance) var(--ease-out),
+      transform var(--duration-entrance) var(--ease-out);
+    overflow: hidden;
+  }
+
+  .home-services .home-services-card.is-active {
+    flex-grow: 2.67;
+  }
+
+  .home-services .home-services-card:hover,
+  .home-services .home-services-card:focus-within {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .home-services-card-title {
+    width: calc(15vw - 2 * var(--card-pad-x));
+    transform-origin: left bottom;
+    transition: transform var(--card-dur) var(--card-ease);
+  }
+
+  .home-services .home-services-card.is-active .home-services-card-title {
+    transform: scale(1.3);
+  }
+
+  .home-services-card-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    /* Closing: the details let go quickly while the card narrows. */
+    transition:
+      grid-template-rows var(--card-dur) var(--card-ease),
+      opacity var(--duration-quick) var(--ease-in-out);
+  }
+
+  .home-services-card-more-inner {
+    width: calc(40vw - 2 * var(--card-pad-x));
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .home-services .home-services-card.is-active .home-services-card-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    /* Opening: the details wait until the card is half open, then fade in. */
+    transition:
+      grid-template-rows var(--card-dur) var(--card-ease),
+      opacity var(--card-dur) var(--card-ease) calc(var(--card-dur) / 2);
+  }
+
+  /* Gradients cannot be tweened, so the hover swap would snap mid-glide; keep the scrim fixed here. */
+  .home-services .home-services-card a:hover .home-services-card-scrim,
+  .home-services .home-services-card a:focus-visible .home-services-card-scrim {
+    background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--scrim) 80%, transparent) 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-services .home-services-card,
+    .home-services-card-title,
+    .home-services-card-more {
+      transition: none;
+    }
+  }
+
+  .home-services-card-arrow {
+    display: none;
+  }
+
+  .home-services-card-concerns {
+    display: block;
+    font-size: var(--type-body-xs);
+    line-height: 1.5;
+    color: var(--text-muted-inverse);
+  }
+
+  /* Wrap between concerns, never inside one. */
+  .home-services-card-concern {
+    white-space: nowrap;
+  }
+
+  .home-services-card-explore {
+    display: block;
+    margin-top: var(--space-2xs);
+    font-size: var(--type-label);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+/* Phones: the cards stack as full-width banners. */
+@media (max-width: 639px) {
+  .home-services-intro {
+    padding: 0 var(--pad-x);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-services-row {
+    grid-template-columns: 1fr;
+  }
+
+  .home-services .home-services-card,
+  .home-services .home-services-card:last-child {
+    aspect-ratio: auto;
+    grid-column: auto;
+    height: clamp(240px, 62vw, 300px); /* phone banner: tall enough for title and details */
+  }
+
+  /* Phone type: the desktop clamp (17px) and 13px body read too small on a banner this wide. */
+  .home-services-card-title {
+    font-size: var(--type-display-xs);
+  }
+
+  .home-services-card-body {
+    font-size: var(--type-body);
+    line-height: 1.35;
+  }
+
+  /* Single column — a per-side hairline makes no sense when nothing sits beside a card anymore. */
+  .home-services .home-services-card:nth-child(even),
+  .home-services .home-services-card:last-child {
+    box-shadow: none;
+  }
+
+  .home-services .home-services-card:hover,
+  .home-services .home-services-card:focus-within {
+    transform: none;
+  }
+
+  .home-services-card-text {
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-services-card-arrow,
+  .home-services-card-scrim,
+  .home-services .home-services-card {
+    transition: none;
+  }
+
+  /* The scale is the motion; the shadow alone still says "hovered" without it. */
+  .home-services .home-services-card:hover,
+  .home-services .home-services-card:focus-within {
+    transform: none;
+  }
+}

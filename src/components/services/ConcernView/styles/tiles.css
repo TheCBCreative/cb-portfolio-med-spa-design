@@ -1,0 +1,90 @@
+/* Groups: stacked with headings until JS shows one at a time. */
+.concern-view-group + .concern-view-group {
+  margin-top: var(--space-xl);
+}
+
+.concern-view-ready .concern-view-group[hidden] {
+  display: none;
+}
+
+.concern-view-ready .concern-view:not(.concern-view-all) .concern-view-group-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  letter-spacing: var(--tracking-title);
+}
+
+.concern-view-group-title {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--serif);
+  font-size: var(--type-display-md);
+  font-weight: 400;
+}
+
+.concern-view-group-intro {
+  max-width: 62ch;
+  font-size: var(--type-body-lg);
+  margin: 0 0 var(--space-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Tiles */
+.concern-view-tiles {
+  --concern-view-gap: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* a short last row sits in the middle */
+  gap: var(--concern-view-gap);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .concern-view-tiles {
+    --concern-view-gap: var(--space-md);
+  }
+}
+
+.concern-view-tile-item {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .concern-view-tile-item {
+    flex-basis: calc((100% - var(--concern-view-gap)) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .concern-view-tile-item {
+    flex-basis: calc((100% - 2 * var(--concern-view-gap)) / 3);
+  }
+}
+
+.tile.concern-view-tile {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 300px; /* phones: tall enough for the photo and title */
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+}
+
+.concern-view-tile[aria-expanded='true'] {
+  outline: 3px solid var(--focus-ring-strong);
+  outline-offset: 0;
+}
+
+.concern-view-tile-text {
+  display: grid;
+  gap: var(--space-2xs);
+  justify-items: center;
+}

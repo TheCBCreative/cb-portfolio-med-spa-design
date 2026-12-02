@@ -1,0 +1,110 @@
+---
+interface MembershipTier {
+  style: 'dark' | 'light';
+  name: string;
+  price: string;
+  period: string;
+  commitmentNote: string;
+  servicesLabel: string;
+  services: string[];
+  benefitsLabel: string;
+  benefits: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import Cta from '../../ui/Cta/Cta.astro';
+import './MembershipTiers.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  tiers: MembershipTier[];
+  faqLabel: string;
+  faqHref: string;
+}
+
+const { eyebrow, headline, tiers, faqLabel, faqHref } = Astro.props;
+---
+
+<section class="membership-tiers" aria-labelledby="tiers-heading">
+  <div class="membership-tiers-header reveal">
+    <Eyebrow class="membership-tiers-eyebrow">{eyebrow}</Eyebrow>
+    <h2 id="tiers-heading">{headline}</h2>
+  </div>
+
+  {/* Mobile-only tab switcher — hidden on desktop via CSS, where both cards stay side by side. */}
+  <div class="membership-tiers-tabs ink-tabs" role="tablist" aria-label="Membership tier">
+    {tiers.map((tier, i) => (
+      <button
+        type="button"
+        class="membership-tiers-tab"
+        role="tab"
+        id={`tier-tab-${i}`}
+        aria-controls={`tier-panel-${i}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        data-tier-index={i}
+      >
+        {tier.name}
+      </button>
+    ))}
+  </div>
+
+  <div class="membership-tiers-row reveal-row">
+    {tiers.map((tier, i) => (
+      <div
+        class:list={['membership-tiers-card', `membership-tiers-card-${tier.style}`, i === 0 && 'is-active']}
+        role="tabpanel"
+        id={`tier-panel-${i}`}
+        aria-labelledby={`tier-tab-${i}`}
+        data-tier-index={i}
+      >
+        <p class="membership-tiers-name">{tier.name}</p>
+
+        <p class="membership-tiers-price">
+          <span class="membership-tiers-price-amount">{tier.price}</span>
+          <span class="membership-tiers-price-period">{tier.period}</span>
+        </p>
+
+        <p class="membership-tiers-commitment">{tier.commitmentNote}</p>
+
+        <div class="membership-tiers-rule" aria-hidden="true" />
+
+        <div class="membership-tiers-list">
+          <p class="membership-tiers-list-label">{tier.servicesLabel}</p>
+          <ul>
+            {tier.services.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="membership-tiers-list">
+          <p class="membership-tiers-list-label">{tier.benefitsLabel}</p>
+          <ul>
+            {tier.benefits.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <Cta
+          class="membership-tiers-cta"
+          variant={tier.style === 'dark' ? 'light' : 'primary'}
+          href={tier.ctaHref}
+          label={tier.ctaLabel}
+        />
+      </div>
+    ))}
+  </div>
+
+  <a class="membership-tiers-faq" href={faqHref}>
+    {faqLabel}
+  </a>
+</section>
+
+<script>
+  import './MembershipTiers.ts';
+</script>

@@ -1,0 +1,80 @@
+---
+/* About / Our Story page. */
+
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader/PageHeader.astro';
+import AboutFounder from '../components/about/AboutFounder/AboutFounder.astro';
+import AboutTeamBand from '../components/about/AboutTeamBand/AboutTeamBand.astro';
+import AboutGallery from '../components/about/AboutGallery/AboutGallery.astro';
+import AboutMission from '../components/about/AboutMission/AboutMission.astro';
+import { business } from '../lib/content/business';
+import { requireEntry } from '../lib/content/content-collections';
+import { photoFileUrl } from '../lib/content/photos';
+import { medicalBusinessSchema, breadcrumbSchema, graph } from '../lib/content/seo';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const all = await Promise.all(team.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+/* The second featured team member sits beside the founder, so she's left out of the team strip. */
+const featured = all.find(({ entry }) => entry.id === 'avery-chen');
+const members = all.filter(({ entry }) => entry.id !== 'avery-chen');
+
+const about = requireEntry(await getEntry('aboutPage', 'about'), 'aboutPage', 'about').data;
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Our Story' }];
+
+/* The business (with founder) plus the breadcrumb trail. */
+const schema = graph(
+  medicalBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Our Story', path: '/about' },
+  ]),
+  {
+    '@type': 'AboutPage',
+    mainEntity: {
+      '@type': 'MedicalBusiness',
+      '@id': `${business.url}/#business`,
+      name: business.name,
+      url: `${business.url}/`,
+      founder: {
+        '@type': 'Person',
+        name: business.founder.name,
+        jobTitle: business.founder.jobTitle,
+        image: new URL(photoFileUrl(about.founder.image.src), business.url).toString(),
+      },
+    },
+  },
+);
+---
+
+<BaseLayout
+  title={about.meta.title}
+  description={about.meta.description}
+  ogImage={about.meta.ogImage}
+  schema={schema}
+  heroless
+  marble
+>
+  <PageHeader leadFirst title={about.banner.title} lede={about.banner.lede} crumbs={crumbs} />
+
+  <AboutFounder
+    eyebrow={about.founder.eyebrow}
+    headline={about.founder.headline}
+    body={about.founder.body}
+    quote={about.founder.quote}
+    image={about.founder.image}
+    colleague={featured}
+  />
+
+  <AboutTeamBand copy={about.team} {members} />
+
+  <AboutMission
+    eyebrow={about.mission.eyebrow}
+    headline={about.mission.headline}
+    body={about.mission.body}
+    quote={about.mission.quote}
+  />
+
+  <AboutGallery eyebrow={about.gallery.eyebrow} headline={about.gallery.headline} photos={about.gallery.photos} />
+</BaseLayout>

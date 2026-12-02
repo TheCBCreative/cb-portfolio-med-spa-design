@@ -1,0 +1,71 @@
+---
+import ResponsiveImage from '../../ui/ResponsiveImage/ResponsiveImage.astro';
+
+import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import './AboutFounder.css';
+
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  body: string[];
+  quote: { text: string; attribution: string };
+  image: { src: string; alt: string };
+  /* A second team member shown beside the founder (a team-collection entry and its rendered bio). */
+  colleague?: { entry: CollectionEntry<'team'>; Content: AstroComponentFactory };
+}
+
+const { eyebrow, headline, body, quote, image, colleague } = Astro.props;
+const MEDIA_SIZES = '(min-width: 768px) 460px, 100vw';
+---
+
+{/* Each child reveals on its own: on phones the text column is display: contents, which has no box to fade. */}
+<section class="about-founder">
+  <div class="about-founder-text">
+    <div class="about-founder-eyebrow reveal">
+      <Eyebrow>{eyebrow}</Eyebrow>
+    </div>
+    <h2 class="about-founder-headline reveal">{headline}</h2>
+
+    {body.map((paragraph) => (
+      <p class="about-founder-body reveal">{paragraph}</p>
+    ))}
+
+    <div class="about-founder-quote reveal">
+      <blockquote>
+        <p class="about-founder-quote-text">{quote.text}</p>
+        <footer class="about-founder-quote-attr">{quote.attribution}</footer>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="about-founder-media reveal">
+    <ResponsiveImage src={image.src} sizes={MEDIA_SIZES} alt={image.alt} />
+  </div>
+</section>
+
+{colleague && (
+  <section class="about-founder about-founder-flip" aria-labelledby="colleague-heading">
+    <div class="about-founder-media reveal">
+      <ResponsiveImage
+        class="about-founder-colleague-photo"
+        src={colleague.entry.data.photo}
+        sizes={MEDIA_SIZES}
+        alt={`Portrait of ${colleague.entry.data.name}, ${colleague.entry.data.title}`}
+      />
+    </div>
+
+    <div class="about-founder-text">
+      <div class="about-founder-eyebrow reveal">
+        <Eyebrow>{colleague.entry.data.title}</Eyebrow>
+      </div>
+      <h2 class="about-founder-headline reveal" id="colleague-heading">
+        {colleague.entry.data.name}
+      </h2>
+      <div class="about-founder-body about-founder-colleague-bio reveal">
+        <colleague.Content />
+      </div>
+    </div>
+  </section>
+)}
