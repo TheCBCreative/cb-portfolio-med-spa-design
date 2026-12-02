@@ -37,7 +37,7 @@ const surface = textureBackgroundStyle(THEMES['cream-marble']);
       <p class="eyebrow-ridge shared-concern-modal-eyebrow">{eyebrow}</p>
       <CloseButton class="shared-concern-modal-close" data-shared-concern-modal-close label="Close" />
     </div>
-    <h2 class="shared-concern-modal-title" id={`${id}-title`}>
+    <h2 class="shared-concern-modal-title" id={`${id}-title`} tabindex="-1" autofocus>
       {title}
     </h2>
     <p class="shared-concern-modal-body">{body}</p>

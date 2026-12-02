@@ -53,7 +53,9 @@ html:has(.service-page:not(.concern-view-ready) .concern-view:target) {
 
 /* A treatment panel opening: its contents ease in. */
 .concern-view-panel:not([hidden]) .concern-view-panel-inner {
-  animation: concern-view-panel-in var(--duration-slow) var(--ease-out) both;
+  /* backwards, not both: once it has played, no transform is left on the panel. A leftover one made
+     the panel its own layer, which trapped the eyebrow and close button under the phone's top fade. */
+  animation: concern-view-panel-in var(--duration-slow) var(--ease-out) backwards;
 }
 
 @keyframes concern-view-panel-in {

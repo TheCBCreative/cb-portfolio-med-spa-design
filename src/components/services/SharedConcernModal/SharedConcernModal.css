@@ -52,6 +52,12 @@ html:has(dialog.shared-concern-modal[open]) {
   gap: var(--space-sm);
 }
 
+/* Takes focus when the dialog opens (autofocus), so the close button isn't ringed on arrival; a
+   heading needs no ring of its own. */
+.shared-concern-modal-title:focus {
+  outline: none;
+}
+
 .shared-concern-modal-title {
   margin: var(--space-xs) 0 0;
   font-size: var(--type-display-sm);

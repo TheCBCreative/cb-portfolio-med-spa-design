@@ -178,18 +178,25 @@
     position: relative;
     z-index: 3;
     order: -2;
+    align-items: flex-start; /* a long eyebrow wraps: the mark stays on its first line, level with the X */
     min-height: var(--tap-size);
+    padding-block-start: var(--space-xs); /* first line centered on the X */
     margin-inline-end: var(--tap-size); /* its box stops short of the X, so it can't sit over it */
     margin-block-end: var(--space-xl);
   }
 
-  /* Two spacers share the spare height, twice as much above the title as below the last block, so
-     the content sits a little below center (dead center reads as high on a tall phone). */
+  /* The mark sits centered on the eyebrow's first line (1lh is one line's height; 0.87em is the mark's). */
+  .concern-view-panel-eyebrow.eyebrow-ridge--title::before {
+    margin-block-start: calc((1lh - 0.87em) / 2);
+  }
+
+  /* Two equal spacers center the content in the height left under the eyebrow row. (Weighted lower,
+     it drifted away from a two- or three-line eyebrow and read as detached.) */
 
   .concern-view-panel-inner::before {
     content: '';
     order: -1;
-    flex-grow: 2;
+    flex-grow: 1;
   }
 
   .concern-view-panel-inner::after {

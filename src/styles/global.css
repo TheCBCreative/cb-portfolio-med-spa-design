@@ -89,6 +89,16 @@ html[data-page-flip-return] body > :not([data-page-flip-face]) {
   pointer-events: none;
 }
 
+/* Phones: centered, clear of the thumb corners. */
+@media (max-width: 767px) {
+  .demo-badge {
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--space-xs));
+    transform: translateX(-50%);
+  }
+}
+
 /* Room under the footer's last line, so at the end of the page the badge sits below it
    instead of covering it. */
 .footer {

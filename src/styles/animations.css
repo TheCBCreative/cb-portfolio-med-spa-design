@@ -241,7 +241,7 @@
   }
 }
 
-/* Page-to-page (ClientRouter view transitions): a clean cut. The next page's photos and backgrounds
+/* Page-to-page (ClientRouter view transitions): a clean cut onto a photo hero. Its photos and backgrounds
    simply appear (its main photo is loaded before the swap, lib/interaction/swap-ready), and only
    its text fades in, through the page entrance and the reveals above. Cross-fading whole pages had
    the hero's photo, overlay and text all blending over the old page at once, which phones drew
@@ -251,6 +251,15 @@
   animation: none;
   mix-blend-mode: normal;
 }
-::view-transition-old(root) {
-  display: none;
+
+/* A page with no photo hero has nothing to anchor a cut, so it fades in quickly over the old page
+   (which stays put underneath, so nothing shows through). */
+html:not(:has(.home-hero, .service-hero))::view-transition-new(root) {
+  animation: vt-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
 }

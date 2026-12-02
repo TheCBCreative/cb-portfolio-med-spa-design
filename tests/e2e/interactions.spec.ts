@@ -322,6 +322,18 @@ test.describe('sideways strips on phones', () => {
   }
 });
 
+test.describe('a treatment panel after a refresh', () => {
+  test('keeps its eyebrow and close button above the top fade on phones', async ({ page, isMobile }) => {
+    // Regression: the panel's entrance left a transform behind, making it its own layer, so the fade
+    // (which sits between the content and the top row) painted over the eyebrow and the X.
+    test.skip(!isMobile, 'phone layout');
+    await openPage(page, '/services/injectables/lip-filler/');
+    const inner = page.locator('#lips-lip-filler .concern-view-panel-inner');
+    await expect(inner).toBeVisible();
+    await expect.poll(() => inner.evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+  });
+});
+
 test.describe('closing a treatment card', () => {
   const activeIsCard = (page: import('@playwright/test').Page) =>
     page.evaluate(() => document.activeElement?.matches('[data-concern-view-open="lips-lip-filler"]') ?? false);
