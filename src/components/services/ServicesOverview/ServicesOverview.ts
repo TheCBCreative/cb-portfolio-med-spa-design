@@ -1,7 +1,6 @@
 /* ServicesOverview behavior: the service-tab filter (the search field is components/services/ServiceSearch). */
 
 import { revealTiles } from '../../../lib/interaction/tile-reveal';
-import { nudgeTabs } from '../../../lib/interaction/tab-nudge';
 import { watchTabInk } from '../../../lib/interaction/tab-ink';
 import { watchTabFade } from '../../../lib/interaction/tab-fade';
 
@@ -88,7 +87,6 @@ function initTabs(root: HTMLElement) {
   stopReveal = revealTiles(items.filter((li) => !li.hidden));
   moveInk();
   watchTabFade(tabRow, moveInk);
-  nudgeTabs(tabRow, 'services-overview');
 }
 
 let stickyCtl: AbortController | undefined;

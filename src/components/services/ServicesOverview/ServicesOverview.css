@@ -157,7 +157,9 @@ html:has(.services-overview-ready) {
   position: relative;
   display: flex;
   gap: var(--space-lg);
-  overflow-x: auto;
+  /* Sideways only: without this the strip also scrolls vertically by the few px its contents overhang,
+     so a swipe could drag it up and down. */
+  overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   border-bottom: 1px solid var(--border);

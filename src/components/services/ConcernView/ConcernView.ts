@@ -11,7 +11,6 @@ import {
 } from '../../../lib/interaction/page-flip';
 import { revealTiles } from '../../../lib/interaction/tile-reveal';
 import { returnFocus } from '../../../lib/interaction/return-focus';
-import { nudgeTabs } from '../../../lib/interaction/tab-nudge';
 import { watchTabInk } from '../../../lib/interaction/tab-ink';
 import { watchTabFade } from '../../../lib/interaction/tab-fade';
 
@@ -196,7 +195,6 @@ function init() {
     inkMoves.set(list, move);
     move();
     watchTabFade(list, move);
-    nudgeTabs(list, 'concern-view');
   }
 
   function openPanel(view: HTMLElement, id: string, animate = true) {

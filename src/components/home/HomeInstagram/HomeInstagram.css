@@ -63,7 +63,9 @@
     gap: var(--space-xs);
     margin-inline: calc(var(--pad-x) * -1);
     padding-inline: var(--pad-x);
-    overflow-x: auto;
+    /* Sideways only: without this the strip also scrolls vertically by the few px its contents overhang,
+       so a swipe could drag it up and down. */
+    overflow: auto hidden;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--pad-x);
     overscroll-behavior-x: contain;

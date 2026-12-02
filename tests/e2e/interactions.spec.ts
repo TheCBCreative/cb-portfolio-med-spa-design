@@ -131,6 +131,24 @@ test.describe('services', () => {
   });
 });
 
+test.describe('sideways strips on phones', () => {
+  for (const [path, strip] of [
+    ['/', '.home-instagram-grid'],
+    ['/services/', '.services-overview-tab-row'],
+  ]) {
+    test(`${strip} on ${path} scrolls sideways only, and holds still on load`, async ({ page, isMobile }) => {
+      // Regressions: a swipe could drag these strips up and down by the few px their contents
+      // overhang, and the services tabs slid sideways on load as a "more this way" hint.
+      test.skip(!isMobile, 'phone layout');
+      await openPage(page, path);
+      const row = page.locator(strip);
+      await expect(row).toHaveCSS('overflow-y', 'hidden');
+      await page.waitForTimeout(1600);
+      expect(await row.evaluate((el) => el.scrollLeft)).toBe(0);
+    });
+  }
+});
+
 test.describe('closing a treatment card', () => {
   const activeIsCard = (page: import('@playwright/test').Page) =>
     page.evaluate(() => document.activeElement?.matches('[data-concern-view-open="lips-lip-filler"]') ?? false);
