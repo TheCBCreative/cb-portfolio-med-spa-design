@@ -40,9 +40,13 @@
   transition: opacity var(--duration-base) var(--ease-in-out);
 }
 
-/* Solid bar: opaque cream, dark text/icons — same surface the side panel already uses, not a bar-specific fill. */
+/* Solid bar: opaque cream, dark text/icons — same surface the side panel already uses, not a bar-specific fill.
+   No backdrop blur: it can't be seen through an opaque bar, and blurring whatever scrolls beneath
+   costs phones a redraw on every scrolled frame. */
 .header.is-solid {
   background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   height: var(--nav-h-condensed);
   /* Two layers, because that pair is what reads as lifted — one shadow at either radius just reads as a gray band. */
   box-shadow:

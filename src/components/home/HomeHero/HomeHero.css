@@ -50,8 +50,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  /* Softens the brightest highlights (lamps, windows, white linens) so the overlay can stay light. */
-  filter: brightness(0.9) saturate(0.95);
 }
 
 /* Phones get a portrait crop already centred on the subject; wider screens show the full photo,
@@ -140,7 +138,14 @@
       color-mix(in srgb, var(--scrim) var(--wash-mid), transparent) 50%,
       color-mix(in srgb, var(--scrim) var(--wash-strip), transparent) calc(100% - var(--hero-home-foot)),
       color-mix(in srgb, var(--scrim) var(--wash-strip), transparent) 100%
-    );
+    ),
+    /* A 10% wash over every photo, softening the brightest highlights (lamps, windows, white linens) so
+       the gradients above can stay light. It used to be a brightness filter on each photo, but a filter
+       on a zooming photo is redrawn every frame, which made phones stutter; this layer never moves. */
+    linear-gradient(
+        color-mix(in srgb, var(--scrim) 10%, transparent),
+        color-mix(in srgb, var(--scrim) 10%, transparent)
+      );
 }
 
 /* Phones: the text runs the full width (the side shading can't reach it) and the info strip
@@ -248,6 +253,23 @@
   }
 }
 
+/* Phones: the same sweep, fade and rise without the blur. A blur on text this large is redrawn on
+   every frame, and on a phone that made the entrance stutter. */
+@keyframes home-hero-wipe-phone {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Negative margins keep the mask's padding out of the layout at the sides and below. Not above:
    there it would eat into the eyebrow's gap, which is measured to this box. */
 .home-hero-wipe {
@@ -265,6 +287,12 @@
   animation-delay: var(--wipe-delay);
   animation-timing-function: var(--ease-out);
   animation-fill-mode: both;
+}
+
+@media (max-width: 767px) {
+  .home-hero-wipe {
+    animation-name: home-hero-wipe-phone;
+  }
 }
 
 .home-hero-body {
@@ -392,7 +420,7 @@
   .home-hero-actions {
     flex-direction: column;
     align-self: stretch;
-    gap: var(--space-2xs);
+    gap: var(--space-md); /* room between the full-width button and the text link below it */
   }
 
   /* .cta is inline-flex and defaults to flex-start, so the label would sit hard left in a stretched button. */

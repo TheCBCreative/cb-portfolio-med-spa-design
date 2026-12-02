@@ -3,6 +3,7 @@
 .close-button {
   display: grid;
   place-items: center;
+  flex-shrink: 0; /* in a row beside a long eyebrow it would squeeze below the tap size */
   width: var(--tap-size);
   height: var(--tap-size);
   padding: 0;

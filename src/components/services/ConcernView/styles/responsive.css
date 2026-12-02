@@ -53,6 +53,9 @@
 
 @media (max-width: 767px) {
   .concern-view-panel {
+    /* The top row (the X, with the eyebrow beside it): where it starts, below the phone's status area. */
+    --panel-top-row: calc(env(safe-area-inset-top, 0px) + var(--space-md));
+
     position: fixed;
     inset: 0;
     z-index: var(--z-sticky);
@@ -61,11 +64,12 @@
     background: var(--bg);
   }
 
+  /* Above the eyebrow beside it (z-index 3), so nothing in that row can take its taps. */
   .concern-view-panel-close {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + var(--space-xs));
+    top: var(--panel-top-row);
     right: var(--space-sm);
-    z-index: 3;
+    z-index: 4;
   }
 
   /* Soft white fade so text scrolling up never collides with the X. */
@@ -75,7 +79,7 @@
     top: 0;
     left: 0;
     right: 0;
-    height: calc(env(safe-area-inset-top, 0px) + 64px); /* the X's row, plus a soft edge */
+    height: calc(var(--panel-top-row) + var(--tap-size) + var(--space-xs)); /* the X's row, plus a soft edge */
     background: linear-gradient(var(--bg) 55%, transparent);
     z-index: 2;
     pointer-events: none;
@@ -156,7 +160,7 @@
     flex-direction: column;
     gap: 0; /* spacing comes from each piece's own margins, as in the main column */
     min-height: 100%;
-    padding: calc(env(safe-area-inset-top, 0px) + var(--space-xs)) clamp(var(--space-sm), 6vw, var(--space-lg))
+    padding: var(--panel-top-row) clamp(var(--space-sm), 6vw, var(--space-lg))
       calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
     border-radius: 0;
     box-shadow: none;
@@ -166,15 +170,16 @@
     display: contents;
   }
 
-  /* Level with the close button (same top, same height), clear of it on the right, above the top
-     fade (z-index 2, for text scrolling up under the X), and ordered ahead of the top spacer below
-     so it stays in the button's row. Two classes, to outrank .eyebrow-ridge--title's margin. */
+  /* Level with the close button (same top, same height) and clear of it on the right. Above the top
+     fade (z-index 2, for text scrolling up under the X) but below the X itself (4). Ordered ahead of
+     the top spacer below, so it stays in the button's row. Two classes, to outrank
+     .eyebrow-ridge--title's margin. */
   .concern-view-panel-eyebrow.eyebrow-ridge--title {
     position: relative;
     z-index: 3;
     order: -2;
     min-height: var(--tap-size);
-    padding-inline-end: var(--tap-size);
+    margin-inline-end: var(--tap-size); /* its box stops short of the X, so it can't sit over it */
     margin-block-end: var(--space-xl);
   }
 

@@ -10,6 +10,7 @@ import {
   shrinkToTile,
 } from '../../../lib/interaction/page-flip';
 import { revealTiles } from '../../../lib/interaction/tile-reveal';
+import { returnFocus } from '../../../lib/interaction/return-focus';
 import { nudgeTabs } from '../../../lib/interaction/tab-nudge';
 import { watchTabInk } from '../../../lib/interaction/tab-ink';
 import { watchTabFade } from '../../../lib/interaction/tab-fade';
@@ -138,7 +139,7 @@ function init() {
       () => {
         tileLi.classList.remove('is-flip-hidden');
         delete tileLi.dataset.flipping;
-        tileLi.querySelector<HTMLElement>('[data-concern-view-open]')?.focus({ preventScroll: true });
+        returnFocus(tileLi.querySelector<HTMLElement>('[data-concern-view-open]'));
       },
     );
   }
@@ -351,7 +352,7 @@ function init() {
         const r = tile?.getBoundingClientRect();
         if (tile && r && (r.bottom < 0 || r.top > innerHeight))
           tile.scrollIntoView({ block: 'center', behavior: 'auto' });
-        tile?.focus({ preventScroll: true });
+        returnFocus(tile);
       };
 
       const openTile = view && !prev && !initial && canFlip() ? tileFor(view.id) : null;
@@ -373,7 +374,7 @@ function init() {
           () => {
             prev.classList.remove('is-active');
           },
-          () => closeTile.focus({ preventScroll: true }),
+          () => returnFocus(closeTile),
         );
       } else {
         enter();
@@ -457,6 +458,8 @@ function init() {
       foldClose = !!closing;
       sync();
       foldClose = false;
+      // Back to the card that opened it (on phones the card's turn-back does this once it lands).
+      if (closing && tile && !isPhone()) returnFocus(tile);
       if (closing && tile) {
         const r = tile.getBoundingClientRect();
         const vr = view.getBoundingClientRect();

@@ -58,7 +58,7 @@
   isolation: isolate;
   /* Shared by the row's entrance and the hover lift. */
   transition:
-    opacity var(--duration-slow) var(--ease-out),
+    opacity var(--duration-slow) var(--ease-in-out),
     transform var(--duration-slow) var(--ease-out),
     box-shadow var(--duration-slow) var(--ease-in-out);
 }

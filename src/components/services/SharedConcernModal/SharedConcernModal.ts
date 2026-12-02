@@ -1,4 +1,5 @@
 /* SharedConcernModal behavior. */
+import { returnFocus } from '../../../lib/interaction/return-focus';
 
 import { canFlip, flipOpen, flipClose } from '../../../lib/interaction/page-flip';
 
@@ -104,7 +105,7 @@ document.addEventListener(
     if (!(ev.target instanceof HTMLDialogElement) || !ev.target.hasAttribute('data-shared-concern-modal')) return;
     const t = tileOf(opener);
     if (t) t.style.visibility = '';
-    if (opener?.isConnected) opener.focus();
+    returnFocus(opener);
     opener = null;
   },
   true,

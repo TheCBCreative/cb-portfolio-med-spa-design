@@ -7,8 +7,10 @@
 .rv {
   opacity: 0;
   transform: translateY(var(--travel));
+  /* The rise eases out (a quick start reads as natural movement); the fade eases in and out, because
+     an ease-out fade is nearly half visible in the first fifth of its time and reads as a pop. */
   transition:
-    opacity var(--duration-entrance) var(--ease-out),
+    opacity var(--duration-entrance) var(--ease-in-out),
     transform var(--duration-entrance) var(--ease-out);
 }
 .reveal.is-in-view,

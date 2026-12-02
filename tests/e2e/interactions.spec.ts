@@ -120,17 +120,50 @@ test.describe('services', () => {
     const panel = page.locator('#lips-lip-filler');
     await expect(panel).toBeVisible();
     const close = await panel.locator('.concern-view-panel-close').boundingBox();
-    // The eyebrow's box runs under the X; its padding keeps the text clear of it.
-    const eyebrow = await panel.locator('.concern-view-panel-eyebrow').evaluate((el) => {
-      const box = el.getBoundingClientRect();
-      return { top: box.top, textRight: box.right - parseFloat(getComputedStyle(el).paddingRight) };
-    });
-    expect(Math.abs(eyebrow.top - close!.y)).toBeLessThan(2);
-    expect(eyebrow.textRight).toBeLessThanOrEqual(close!.x + 1);
+    // Regression: the eyebrow's box ran under the X, and on iPhones it took the X's taps.
+    const eyebrow = (await panel.locator('.concern-view-panel-eyebrow').boundingBox())!;
+    expect(Math.abs(eyebrow.y - close!.y)).toBeLessThan(2);
+    expect(eyebrow.x + eyebrow.width).toBeLessThanOrEqual(close!.x + 1);
     const fits = await panel.evaluate((el) => el.scrollHeight - el.clientHeight <= 32);
     if (fits) await expect(panel.locator('.concern-view-panel-hint')).toHaveClass(/is-end/);
     // The concern page's own cue sits behind the panel and must not show through it.
     await expect(page.locator('[data-concern-view].is-active > .concern-view-hint')).toHaveCSS('opacity', '0');
+  });
+});
+
+test.describe('closing a treatment card', () => {
+  const activeIsCard = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => document.activeElement?.matches('[data-concern-view-open="lips-lip-filler"]') ?? false);
+
+  test('after a tap, the card is not left focused (its outline made it look still open)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'touch');
+    await openPage(page, '/services/injectables/concerns/lips/');
+    const card = page.locator('[data-concern-view].is-active a[data-concern-view-open="lips-lip-filler"]');
+    await card.tap();
+    const panel = page.locator('#lips-lip-filler');
+    await expect(panel).toBeVisible();
+    await panel.locator('.concern-view-panel-close').tap();
+    await expect(panel).toBeHidden();
+    await expect(card).toHaveAttribute('aria-expanded', 'false');
+    await page.waitForTimeout(800); // the card's turn-back finishes before focus would move
+    expect(await activeIsCard(page)).toBe(false);
+  });
+
+  test('after closing from the keyboard, focus returns to the card', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'keyboard');
+    await openPage(page, '/services/injectables/concerns/lips/');
+    const card = page.locator('[data-concern-view].is-active a[data-concern-view-open="lips-lip-filler"]');
+    await card.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.locator('#lips-lip-filler');
+    await expect(panel).toBeVisible();
+    await panel.locator('.concern-view-panel-close').focus();
+    await page.keyboard.press('Enter');
+    await expect(panel).toBeHidden();
+    await expect.poll(() => activeIsCard(page)).toBe(true);
   });
 });
 
