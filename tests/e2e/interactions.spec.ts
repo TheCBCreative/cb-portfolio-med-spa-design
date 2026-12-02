@@ -468,13 +468,14 @@ test.describe('demo badge', () => {
         }),
       )
       .toBe(true);
-    // The footer reveals (fades and rises), so measure once it has landed, not mid-rise.
-    await page.waitForFunction(() =>
-      document
-        .querySelector('footer')!
-        .getAnimations({ subtree: true })
-        .every((animation) => animation.playState !== 'running'),
-    );
+    // The footer reveals (fades and rises), so measure once every block has started and landed:
+    // before its reveal starts, a block still sits lower, in its hidden starting position.
+    await page.waitForFunction(() => {
+      const footer = document.querySelector('footer')!;
+      const started = [...footer.querySelectorAll('.reveal')].every((el) => el.classList.contains('is-in-view'));
+      const landed = footer.getAnimations({ subtree: true }).every((animation) => animation.playState !== 'running');
+      return started && landed;
+    });
     const badge = await page.locator('.demo-badge').boundingBox();
     const overlaps = await page.locator('.footer-bottom *').evaluateAll(
       (els, b) =>
