@@ -1,9 +1,15 @@
 /* Tiles rise in once as they scroll into view, staggered like the sitewide reveals (public/scripts/reveal.js):
-   the same trigger line, --stagger-row apart, and the same cap on a long run. */
+   the same trigger line, --stagger-row apart, and the same cap on a long run. Tiles carry .rv in their
+   markup, so they start hidden from the first frame; adding it here instead made tiles already on
+   screen show, vanish, then fade back in. Without JavaScript, BaseLayout's <noscript> style shows them. */
 const MAX_STAGGER_STEPS = 5;
 
 export function revealTiles(items: HTMLElement[]): () => void {
-  if (document.documentElement.hasAttribute('data-page-flip-return')) return () => {};
+  // Coming back from a page turn, the tiles are already in place: show them at once.
+  if (document.documentElement.hasAttribute('data-page-flip-return')) {
+    items.forEach((el) => el.classList.add('rv', 'is-in'));
+    return () => {};
+  }
   items.forEach((el) => {
     el.classList.add('rv');
     el.classList.remove('is-in');

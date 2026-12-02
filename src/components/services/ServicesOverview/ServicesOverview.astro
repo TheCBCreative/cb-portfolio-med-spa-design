@@ -78,7 +78,11 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services' }];
 
   <ul class="services-overview-tiles" data-services-overview-tiles>
     {tiles.map((tile) => (
-      <li class="services-overview-tile-item" data-services-overview-group={tile.group} hidden={tile.group !== 'all'}>
+      <li
+        class="services-overview-tile-item rv"
+        data-services-overview-group={tile.group}
+        hidden={tile.group !== 'all'}
+      >
         <Tile
           class="services-overview-tile"
           data-services-overview-tile

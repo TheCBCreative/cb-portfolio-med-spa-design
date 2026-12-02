@@ -170,15 +170,15 @@ Image weight on the home page's first load, including the slideshow photos that 
 | Phone (390×844, 3×) | 1,497 KB | 336 KB (−78%) |
 | Desktop (1440×900)  | 2,485 KB | 710 KB (−71%) |
 
-Lighthouse 12 on the production build. Phone runs use Lighthouse's default throttling, which
-simulates a mid-range phone on a slow 4G connection.
+Lighthouse 12 on the live site (med-spa.caitburke.dev), the lower of two runs. Phone runs use
+Lighthouse's default throttling, which simulates a mid-range phone on a slow 4G connection.
 
 | Page         | Device  | Performance | Accessibility | Best practices | Layout shift |
 | ------------ | ------- | ----------- | ------------- | -------------- | ------------ |
-| Home         | Phone   | 93 (was 42) | 100           | 100            | 0            |
-| Home         | Desktop | 99          | 100           | 100            | 0            |
-| Service page | Phone   | 86          | 100           | 100            | 0            |
-| Service page | Desktop | 99          | 100           | 100            | 0            |
+| Home         | Phone   | 99 (was 42) | 100           | 100            | 0            |
+| Home         | Desktop | 100         | 100           | 100            | 0            |
+| Service page | Phone   | 99          | 100           | 100            | 0            |
+| Service page | Desktop | 100         | 100           | 100            | 0            |
 
 The SEO score is left out on purpose: every page tells search engines not to index it, because this
 is a demo, and Lighthouse marks that down.

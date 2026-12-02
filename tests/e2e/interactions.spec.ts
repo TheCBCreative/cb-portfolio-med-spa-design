@@ -131,6 +131,24 @@ test.describe('services', () => {
   });
 });
 
+test.describe('service tiles on load', () => {
+  test('start hidden in the HTML, so the script never hides tiles that were already showing', async ({ request }) => {
+    // Regression: the script added the hidden state after load, so tiles on screen flashed off and back.
+    const html = await (await request.get('/services/')).text();
+    const tiles = html.match(/<li class="services-overview-tile-item[^"]*"/g) ?? [];
+    expect(tiles.length).toBeGreaterThan(0);
+    for (const tile of tiles) expect(tile).toContain(' rv"');
+  });
+
+  test('are still visible without JavaScript', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const page = await context.newPage();
+    await page.goto('/services/');
+    await expect(page.locator('.services-overview-tile-item:not([hidden])').first()).toHaveCSS('opacity', '1');
+    await context.close();
+  });
+});
+
 test.describe('sideways strips on phones', () => {
   for (const [path, strip] of [
     ['/', '.home-instagram-grid'],
@@ -263,7 +281,15 @@ test.describe('home page on phones', () => {
 test.describe('demo badge', () => {
   test('at the end of the page it sits below the footer text, not on it', async ({ page }) => {
     await openPage(page, '/about/');
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    // Late images can still grow the page after the jump, so keep going until the end stays put.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          window.scrollTo(0, document.documentElement.scrollHeight);
+          return Math.abs(window.scrollY + window.innerHeight - document.documentElement.scrollHeight) < 2;
+        }),
+      )
+      .toBe(true);
     const badge = await page.locator('.demo-badge').boundingBox();
     const overlaps = await page.locator('.footer-bottom *').evaluateAll(
       (els, b) =>
