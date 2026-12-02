@@ -53,7 +53,7 @@ const { detailsLabel } = requireEntry(await getEntry('aboutPage', 'about'), 'abo
   </div>
 
   {members.map(({ entry, Content }) => (
-    <div class="about-team-grid-overlay" role="region" aria-label={`${entry.data.name}'s bio`}>
+    <div class="about-team-grid-overlay" role="region" aria-label={`${entry.data.name}'s bio`} data-reveal="off">
       <button
         class="about-team-grid-overlay-close"
         type="button"

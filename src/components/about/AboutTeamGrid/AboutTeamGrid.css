@@ -332,7 +332,8 @@
 
   .about-team-grid-overlay-name {
     font-family: var(--serif);
-    font-size: var(--type-title);
+    font-size: var(--type-display-sm); /* the bio's headline: 40px on phones */
+    line-height: var(--leading-tight);
     color: var(--text-inverse);
   }
 
@@ -385,8 +386,10 @@
     padding: max(var(--space-md), var(--safe-top, 0px)) var(--gutter) max(var(--space-lg), var(--safe-bottom, 0px));
   }
 
+  /* The close button's row sits above this block, which pushed its center below the screen's. The
+     same height underneath (the row plus the overlay's top padding) puts it back in the middle. */
   .about-team-grid-overlay-content {
-    padding-bottom: 0;
+    padding-bottom: calc(var(--tap-size) + var(--space-md));
   }
 
   .about-team-grid-overlay-bio {
