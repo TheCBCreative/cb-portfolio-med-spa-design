@@ -50,7 +50,7 @@
   background: none;
   color: var(--text-muted);
   font-family: var(--serif);
-  font-size: var(--type-title-sm);
+  font-size: var(--type-title);
   line-height: 1.2;
   cursor: pointer;
   letter-spacing: var(--tracking-title);

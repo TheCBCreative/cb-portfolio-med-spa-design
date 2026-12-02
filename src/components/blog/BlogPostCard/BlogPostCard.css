@@ -60,7 +60,7 @@
 }
 
 .blog-post-card-meta {
-  color: var(--text-subtle);
+  color: var(--text-muted);
   font-size: var(--type-body-sm);
 }
 
@@ -81,7 +81,7 @@
 
 .blog-post-card-grid .blog-post-card-title,
 .blog-post-card-mini .blog-post-card-title {
-  font-size: var(--type-name-lg);
+  font-size: var(--type-name);
 }
 
 .blog-post-card-featured .blog-post-card-link {
@@ -130,7 +130,7 @@
   }
 
   .blog-post-card-featured .blog-post-card-title {
-    font-size: var(--type-card-title);
+    font-size: var(--type-title);
   }
 
   .blog-post-card-featured .blog-post-card-body {

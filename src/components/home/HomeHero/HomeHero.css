@@ -130,16 +130,16 @@
     /* Behind the text column on the left, clear by the right third. */
     linear-gradient(
         90deg,
-        color-mix(in srgb, var(--hero-scrim) var(--side-in), transparent) 0%,
-        color-mix(in srgb, var(--hero-scrim) var(--side-mid), transparent) 45%,
+        color-mix(in srgb, var(--scrim) var(--side-in), transparent) 0%,
+        color-mix(in srgb, var(--scrim) var(--side-mid), transparent) 45%,
         transparent 70%
       ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--hero-scrim) var(--wash-top), transparent) 0%,
-      color-mix(in srgb, var(--hero-scrim) var(--wash-mid), transparent) 50%,
-      color-mix(in srgb, var(--hero-scrim) var(--wash-strip), transparent) calc(100% - var(--hero-home-foot)),
-      color-mix(in srgb, var(--hero-scrim) var(--wash-strip), transparent) 100%
+      color-mix(in srgb, var(--scrim) var(--wash-top), transparent) 0%,
+      color-mix(in srgb, var(--scrim) var(--wash-mid), transparent) 50%,
+      color-mix(in srgb, var(--scrim) var(--wash-strip), transparent) calc(100% - var(--hero-home-foot)),
+      color-mix(in srgb, var(--scrim) var(--wash-strip), transparent) 100%
     );
 }
 
@@ -222,7 +222,7 @@
   line-height: 1.15; /* a little more air than the display default between the two lines */
   color: var(--text-inverse);
   text-wrap: balance;
-  text-shadow: 0 4px 20px color-mix(in srgb, var(--near-black) 45%, transparent);
+  text-shadow: 0 4px 20px color-mix(in srgb, var(--scrim) 45%, transparent);
 }
 
 /* The emphasized words in the headline, on their own line. */
@@ -296,7 +296,7 @@
   color: var(--text-inverse);
   border-bottom: 1px solid var(--text-inverse);
   white-space: nowrap;
-  text-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 65%, transparent);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--scrim) 65%, transparent);
 }
 
 .home-hero-actions .cta {

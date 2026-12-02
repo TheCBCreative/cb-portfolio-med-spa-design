@@ -39,13 +39,13 @@
 }
 
 .type-scale-name {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .type-scale-meta {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   color: var(--text-muted);
 }
 

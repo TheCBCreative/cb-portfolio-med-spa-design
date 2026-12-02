@@ -20,13 +20,13 @@
 }
 
 .color-palette-name {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .color-palette-hex {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }

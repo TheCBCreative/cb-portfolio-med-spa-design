@@ -27,8 +27,7 @@
     },
     "pairs": [
       { "text": "--text", "bg": "--bg", "use": "Body copy and headings" },
-      { "text": "--text-muted", "bg": "--bg", "use": "Secondary copy" },
-      { "text": "--text-subtle", "bg": "--bg", "use": "Captions and meta" },
+      { "text": "--text-muted", "bg": "--bg", "use": "Secondary copy, captions and meta" },
       { "text": "--accent", "bg": "--bg", "use": "Links and outline buttons" },
       { "text": "--accent-warm", "bg": "--bg", "use": "Eyebrows and numerals" },
       { "text": "--text", "bg": "--bg-alt", "use": "Copy on quieter bands" },

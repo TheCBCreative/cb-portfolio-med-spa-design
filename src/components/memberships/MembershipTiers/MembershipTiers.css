@@ -59,8 +59,8 @@
 .membership-tiers-card-dark {
   background:
     linear-gradient(
-      color-mix(in srgb, var(--near-black) 12%, transparent),
-      color-mix(in srgb, var(--near-black) 12%, transparent)
+      color-mix(in srgb, var(--scrim) 12%, transparent),
+      color-mix(in srgb, var(--scrim) 12%, transparent)
     ),
     var(--bg-inverse) url('/images/textures/pine-satin-mobile.webp') center / cover no-repeat;
 }
@@ -69,8 +69,8 @@
   .membership-tiers-card-dark {
     background-image:
       linear-gradient(
-        color-mix(in srgb, var(--near-black) 12%, transparent),
-        color-mix(in srgb, var(--near-black) 12%, transparent)
+        color-mix(in srgb, var(--scrim) 12%, transparent),
+        color-mix(in srgb, var(--scrim) 12%, transparent)
       ),
       url('/images/textures/pine-satin-desktop.webp');
   }
@@ -85,7 +85,7 @@
 .membership-tiers-name {
   position: relative;
   font-family: var(--serif);
-  font-size: var(--type-card-title);
+  font-size: var(--type-title);
   line-height: 1;
 }
 
@@ -259,7 +259,7 @@
     background: none;
     color: var(--text-muted);
     font-family: var(--serif);
-    font-size: var(--type-title-sm);
+    font-size: var(--type-title);
     line-height: 1.2;
     letter-spacing: var(--tracking-title);
     cursor: pointer;
@@ -292,8 +292,8 @@
   .membership-tiers-card {
     display: none;
     box-shadow:
-      0 24px 32px color-mix(in srgb, var(--near-black) 14%, transparent),
-      0 8px 16px color-mix(in srgb, var(--near-black) 16%, transparent);
+      0 24px 32px color-mix(in srgb, var(--scrim) 14%, transparent),
+      0 8px 16px color-mix(in srgb, var(--scrim) 16%, transparent);
     gap: var(--space-sm);
     padding: var(--space-lg);
     border-radius: var(--radius-photo);
@@ -304,7 +304,7 @@
   }
 
   .membership-tiers-name {
-    font-size: var(--type-card-title);
+    font-size: var(--type-title);
   }
 
   .membership-tiers-faq {

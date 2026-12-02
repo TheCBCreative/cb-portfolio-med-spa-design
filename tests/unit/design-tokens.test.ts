@@ -70,8 +70,9 @@ describe('parseDesignSystem', () => {
 });
 
 describe('the real design system', () => {
-  it('has the 17-step type scale, and every role resolves', () => {
-    expect(tokensStartingWith(designSystem, '--type-')).toHaveLength(17);
+  it('has a nine-color palette, a 12-step type scale, and every role resolves', () => {
+    expect(palette(designSystem)).toHaveLength(9);
+    expect(tokensStartingWith(designSystem, '--type-')).toHaveLength(12);
     for (const role of roles(designSystem)) expect(resolveColor(designSystem, role.name)).toMatch(/^#/);
   });
 });

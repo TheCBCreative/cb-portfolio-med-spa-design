@@ -13,7 +13,7 @@
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: var(--type-hero);
+  font-size: var(--type-display-xl);
   line-height: var(--leading-tight);
   color: var(--text);
   text-wrap: balance;

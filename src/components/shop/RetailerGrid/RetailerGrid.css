@@ -45,7 +45,7 @@
 .retailer-grid-copy h3 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: var(--type-card-title);
+  font-size: var(--type-title);
   line-height: var(--leading-tight);
   color: var(--text);
 }
@@ -86,7 +86,7 @@
 
 .retailer-grid-domain {
   font-size: var(--type-body-sm);
-  color: var(--text-subtle);
+  color: var(--text-muted);
 }
 
 @media (max-width: 1023px) {

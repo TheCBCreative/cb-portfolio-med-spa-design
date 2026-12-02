@@ -1,7 +1,6 @@
 ---
 /* Font families and every shared --type-* size, each set live at its own token. */
 
-import Eyebrow from '../../ui/Eyebrow/Eyebrow.astro';
 import StyleguideGroup from '../StyleguideGroup/StyleguideGroup.astro';
 import { designSystem, sizeRange, token, tokensStartingWith } from '../../../lib/design/design-tokens';
 import './TypeScale.css';
@@ -20,14 +19,7 @@ const families = ['--serif', '--sans', '--font-eyebrow'].map((name) => token(des
 /* Fluid sizes are the serif display steps; fixed sizes are set in the sans. */
 const steps = tokensStartingWith(designSystem, '--type-').map((t) => ({
   ...t,
-  kind:
-    t.name === '--type-eyebrow'
-      ? 'eyebrow'
-      : t.name === '--type-label'
-        ? 'label'
-        : t.value.startsWith('clamp(')
-          ? 'serif'
-          : 'sans',
+  kind: t.name === '--type-label' ? 'label' : t.value.startsWith('clamp(') ? 'serif' : 'sans',
   range: sizeRange(t.value),
   /* The comment's px figures repeat the range and phone size shown beside it, so only its words are kept. */
   use: t.note?.replace(/(^|;\s*)[\d.]+ on phones/, '').replace(/^[\d.]+(\s*→\s*[\d.]+)?\s*/, ''),
@@ -63,11 +55,7 @@ const steps = tokensStartingWith(designSystem, '--type-').map((t) => ({
           {s.use && <span class="type-scale-meta">{s.use}</span>}
         </div>
         <div class="type-scale-sample" style={`font-size: var(${s.name})`}>
-          {s.kind === 'eyebrow' ? (
-            <Eyebrow>{sample}</Eyebrow>
-          ) : (
-            <p class:list={['type-scale-text', `type-scale-text--${s.kind}`]}>{sample}</p>
-          )}
+          <p class:list={['type-scale-text', `type-scale-text--${s.kind}`]}>{sample}</p>
         </div>
       </li>
     ))}

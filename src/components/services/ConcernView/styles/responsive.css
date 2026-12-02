@@ -238,7 +238,7 @@ html[data-page-flip-arrive] .concern-view {
   }
 
   .concern-view-panel-hint::before {
-    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--white) 95%, transparent));
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 95%, transparent));
   }
 }
 

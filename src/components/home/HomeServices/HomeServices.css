@@ -275,7 +275,7 @@
 
   .home-services-card-concerns {
     display: block;
-    font-size: var(--type-body-xs);
+    font-size: var(--type-body-sm);
     line-height: 1.5;
     color: var(--text-muted-inverse);
   }

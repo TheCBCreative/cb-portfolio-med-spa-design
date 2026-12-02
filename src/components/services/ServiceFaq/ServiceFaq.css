@@ -110,7 +110,7 @@
   width: fit-content;
   margin: var(--space-md) 0 0 auto; /* right-aligned under the questions */
   padding: var(--space-2xs) 0;
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;

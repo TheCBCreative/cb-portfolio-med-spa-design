@@ -3,7 +3,7 @@
 .contrast-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
 }
 
 .contrast-table th {
@@ -36,7 +36,7 @@
   border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
   border-radius: var(--radius);
   font-family: var(--serif);
-  font-size: var(--type-title-sm);
+  font-size: var(--type-title);
   line-height: 1;
 }
 

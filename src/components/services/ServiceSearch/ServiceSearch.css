@@ -28,7 +28,7 @@
   width: var(--service-search-icon);
   height: var(--service-search-icon);
   transform: translateY(-50%);
-  color: var(--text-subtle);
+  color: var(--text-muted);
   pointer-events: none;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .service-search-input::placeholder {
-  color: var(--text-subtle);
+  color: var(--text-muted);
 }
 
 .service-search-input:focus-visible {

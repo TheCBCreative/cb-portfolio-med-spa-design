@@ -7,7 +7,7 @@
   inset: 0;
   z-index: var(--z-nav-scrim);
   /* Light dim (was 0.5) so the open menu keeps the airy, hero-overlay feel rather than blacking out the page. */
-  background: color-mix(in srgb, var(--near-black) 20%, transparent);
+  background: color-mix(in srgb, var(--scrim) 20%, transparent);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -39,7 +39,7 @@
      nothing on the page ghosts through the links; pine marks hover and the current page. */
   background: var(--bg);
   border-left: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
-  box-shadow: -24px 0 48px color-mix(in srgb, var(--near-black) 25%, transparent);
+  box-shadow: -24px 0 48px color-mix(in srgb, var(--scrim) 25%, transparent);
   /* The nested services can push this past viewport height on a short phone. */
   overflow-y: auto;
   opacity: 0;

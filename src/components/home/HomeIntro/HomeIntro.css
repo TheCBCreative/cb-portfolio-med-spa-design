@@ -119,7 +119,7 @@
 }
 
 .home-intro-stat-label {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;

@@ -35,9 +35,9 @@
   background-image:
     /* A pine wash over the whole photo, then darker toward the foot where the text sits. */ linear-gradient(
     180deg,
-    color-mix(in srgb, var(--hero-scrim) 50%, transparent) 0%,
-    color-mix(in srgb, var(--hero-scrim) 46%, transparent) 45%,
-    color-mix(in srgb, var(--hero-scrim) 88%, transparent) 100%
+    color-mix(in srgb, var(--scrim) 50%, transparent) 0%,
+    color-mix(in srgb, var(--scrim) 46%, transparent) 45%,
+    color-mix(in srgb, var(--scrim) 88%, transparent) 100%
   );
 }
 
@@ -63,15 +63,15 @@
       /* Side scrim behind the left-aligned text, clear by the right third. */
       linear-gradient(
         90deg,
-        color-mix(in srgb, var(--hero-scrim) 55%, transparent) 0%,
-        color-mix(in srgb, var(--hero-scrim) 28%, transparent) 50%,
+        color-mix(in srgb, var(--scrim) 55%, transparent) 0%,
+        color-mix(in srgb, var(--scrim) 28%, transparent) 50%,
         transparent 75%
       ),
       linear-gradient(
         180deg,
-        color-mix(in srgb, var(--hero-scrim) 30%, transparent) 0%,
-        color-mix(in srgb, var(--hero-scrim) 36%, transparent) 45%,
-        color-mix(in srgb, var(--hero-scrim) 80%, transparent) 100%
+        color-mix(in srgb, var(--scrim) 30%, transparent) 0%,
+        color-mix(in srgb, var(--scrim) 36%, transparent) 45%,
+        color-mix(in srgb, var(--scrim) 80%, transparent) 100%
       );
   }
 }
@@ -92,7 +92,7 @@
 .service-hero-title {
   max-width: 350px; /* phones: the title breaks where its markup says, not mid-phrase */
   font-family: var(--serif);
-  font-size: var(--type-hero);
+  font-size: var(--type-display-xl);
   color: var(--text-inverse);
 }
 

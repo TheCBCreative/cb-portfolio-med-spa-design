@@ -12,7 +12,7 @@
 .breadcrumbs li + li::before {
   content: '›';
   margin-right: var(--space-2xs);
-  color: var(--text-subtle);
+  color: var(--text-muted);
 }
 
 .breadcrumbs a {

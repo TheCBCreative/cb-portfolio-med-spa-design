@@ -177,7 +177,7 @@ html:has(.service-page:not(.concern-view-ready) .concern-view:target) {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   /* Sits on the textured band, where the muted tone fell under 4.5:1. */
   color: var(--text);
 }

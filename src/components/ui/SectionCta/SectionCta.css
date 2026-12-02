@@ -29,6 +29,6 @@
   .section-cta-cta-btn {
     width: 100%;
     justify-content: center;
-    font-size: var(--type-body-xs);
+    font-size: var(--type-body-sm);
   }
 }

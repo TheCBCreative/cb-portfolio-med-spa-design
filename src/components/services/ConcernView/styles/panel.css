@@ -219,7 +219,7 @@
   margin: var(--space-xs) 0 0;
   padding: 0;
   list-style: none;
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   color: var(--text-muted);
 }
 

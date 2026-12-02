@@ -52,13 +52,13 @@
 .about-mission-quote-text {
   font-family: var(--serif);
   font-style: italic;
-  font-size: var(--type-quote);
+  font-size: var(--type-lede);
   line-height: var(--leading-snug);
   color: var(--accent);
 }
 
 .about-mission-quote-attr {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   font-weight: 600;
   color: var(--accent);
 }

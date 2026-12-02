@@ -76,7 +76,7 @@
   overflow: hidden;
   justify-content: center;
   /* Every CTA gets the same soft lift. */
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 22%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--scrim) 22%, transparent);
 }
 
 .sweep-btn::after {

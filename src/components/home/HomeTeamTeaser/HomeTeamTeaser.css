@@ -5,8 +5,8 @@
   grid-template-columns: 1fr;
   /* Pine satin with a light dark wash (like the tile's brightness 0.88), so cream text clears 4.5:1. */
   --team-wash: linear-gradient(
-    color-mix(in srgb, var(--near-black) 12%, transparent),
-    color-mix(in srgb, var(--near-black) 12%, transparent)
+    color-mix(in srgb, var(--scrim) 12%, transparent),
+    color-mix(in srgb, var(--scrim) 12%, transparent)
   );
   background:
     var(--team-wash),

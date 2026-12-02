@@ -18,7 +18,7 @@
   padding: 0 var(--space-md);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   font-weight: 600;
   letter-spacing: var(--tracking-cta);
   color: var(--accent);

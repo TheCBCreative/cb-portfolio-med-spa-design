@@ -146,7 +146,7 @@ html:has(.services-overview-ready) {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-subtle);
+  color: var(--text-muted);
   margin: 0 0 var(--space-2xs);
 }
 
@@ -199,7 +199,7 @@ html:has(.services-overview-ready) {
   margin-bottom: -1px;
   background: none;
   font-family: var(--serif);
-  font-size: var(--type-title-sm);
+  font-size: var(--type-title);
   line-height: 1.25;
   color: var(--text-muted);
   cursor: pointer;

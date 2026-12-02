@@ -23,9 +23,10 @@ background theme, with its contrast measured at build time.
   hair"), not a product name. Each service holds concerns, each concern leads to the treatments that
   address it, and search matches the words people actually type, so "botox" finds the wrinkle
   relaxer treatments.
-- **A token-based design system.** Colors come in two layers: a palette of named colors, and roles
-  that say what each color is for (`--bg-band`, `--accent`, `--button-primary-hover`). Components only
-  use roles, so a re-theme changes one file. Type is a 17-step shared scale.
+- **A token-based design system.** Colors come in two layers: a nine-color palette (four brand colors,
+  five warm neutrals) and roles that say what each color is for (`--bg-band`, `--accent`,
+  `--button-primary-hover`). Components only use roles, so a re-theme changes one file. Type is a
+  12-step shared scale whose display and title sizes are fluid from phone to desktop.
 - **A style guide that can't drift.** [`/styleguide/`](src/pages/styleguide.astro) is generated from
   the token file and the background-theme registry at build time, with WCAG contrast measured for
   every text-and-surface pair and every textured background.
@@ -242,8 +243,9 @@ docs/           README screenshots
 
 ## Design system
 
-- **Tokens** (`src/styles/design-system.css`): a palette, the roles that point at it, a 17-step type
-  scale, spacing, radii, shadows and motion (durations, easings, stagger and travel distance).
+- **Tokens** (`src/styles/design-system.css`): a nine-color palette, the roles that point at it
+  (overlays and shadows are a role on charcoal, not extra colors), a 12-step type scale, spacing,
+  radii, shadows and motion (durations, easings, stagger and travel distance).
   Stylelint rejects raw px/rem lengths in spacing properties outside that file, so spacing always
   comes from a token.
 - **Background themes** (`src/lib/design/background-themes.ts`): one registry of solid and texture

@@ -75,7 +75,7 @@
 
 /* The page stays visible behind the photo, just dimmed and softly blurred. */
 .about-gallery-lightbox::backdrop {
-  background: color-mix(in srgb, var(--near-black) 55%, transparent);
+  background: color-mix(in srgb, var(--scrim) 55%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -96,7 +96,7 @@
 }
 
 .about-gallery-lightbox-count {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   letter-spacing: 0.2em;
   color: var(--text-muted-inverse);
 }

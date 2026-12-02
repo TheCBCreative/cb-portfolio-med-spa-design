@@ -12,33 +12,27 @@
    /styleguide/, so they aren't repeated in comments here. */
 
 :root {
-  /* Palette */
-  --cream: #f4f2ee;
-  --white: #faf9f6; /* only the fade at the top of the full-page treatment view */
-  --stone: #e5e1d9;
-  --sand: #d2ccc1;
-  --warm-gray: #5d5850;
-  --warm-gray-light: #625d55;
-  --charcoal: #211c18;
+  /* Palette: four brand colors and five warm neutrals. Overlays and shadows reuse charcoal. */
   --pine: #2f4a3c;
   --pine-deep: #1c2e25;
   --moss: #4f7461; /* primary button hover */
   --walnut: #5e3f2b;
-  /* Darks used only as translucent overlays, written color-mix(in srgb, var(--x) 30%, transparent). */
-  --near-black: #121a16; /* shadows and the nav scrim */
-  --scrim: #18201b; /* photo overlays */
-  --hero-scrim: #2b2620; /* hero overlays: a soft warm umber */
+  --cream: #f4f2ee;
+  --stone: #e5e1d9;
+  --sand: #d2ccc1;
+  --warm-gray: #5d5850;
+  --charcoal: #211c18;
 
   /* Roles: surfaces */
   --bg: var(--cream); /* page, cards, panels, inputs */
   --bg-alt: var(--stone); /* quieter bands and hovered rows */
   --bg-band: var(--pine); /* call-to-action bands */
   --bg-inverse: var(--pine-deep);
+  --scrim: var(--charcoal); /* only translucent: photo overlays, the nav scrim and shadows, via color-mix() */
 
   /* Roles: text */
-  --text: var(--charcoal); /* also the ink for translucent dividers and shadows on light surfaces */
-  --text-muted: var(--warm-gray);
-  --text-subtle: var(--warm-gray-light);
+  --text: var(--charcoal); /* also the ink for translucent dividers on light surfaces */
+  --text-muted: var(--warm-gray); /* secondary copy, captions and meta */
   --text-inverse: var(--cream); /* text, lines and marks on dark surfaces and photos */
   --text-inverse-soft: var(--stone); /* secondary text on dark surfaces and photos */
   --text-muted-inverse: var(--sand); /* muted text on dark surfaces */
@@ -59,23 +53,18 @@
   --sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
   --font-eyebrow: 'Work Sans', var(--sans);
 
-  /* Type scale (font-size). Fluid sizes run phone → desktop. */
-  --type-hero: clamp(3.75rem, 7vw, 6.25rem); /* 60 → 100 page heroes */
-  --type-display-xl: clamp(3.75rem, 6.2vw, 5.5rem); /* 60 → 88 h1 */
+  /* Type scale (font-size): 12 steps. Fluid sizes run phone → desktop. */
+  --type-display-xl: clamp(3.75rem, 6.6vw, 6rem); /* 60 → 96 page heroes, h1 */
   --type-display-lg: clamp(3.25rem, 5.4vw, 4.75rem); /* 52 → 76 major h2 */
   --type-display-md: clamp(3rem, 4.4vw, 3.75rem); /* 48 → 60 minor h2 */
   --type-display-sm: clamp(2.5rem, 3.4vw, 3rem); /* 40 → 48 small h2, h3, stats */
-  --type-display-xs: clamp(2.125rem, 2.4vw, 2.375rem); /* 34 → 38 h4, card titles */
-  --type-card-title: clamp(1.75rem, 1.4rem + 0.9vw, 2.125rem); /* 28 → 34 card, tier and retailer titles */
-  --type-title-sm: clamp(1.75rem, 2vw, 2rem); /* 28 → 32 tab labels, featured quote */
-  --type-name-lg: clamp(1.375rem, 1rem + 1.2vw, 1.875rem); /* 22 → 30 team and post card names */
-  --type-quote: clamp(1.125rem, 1.6vw, 1.375rem); /* 18 → 22 pull quotes; 21 on phones */
-  --type-lede: 18px; /* 20 on phones */
+  --type-display-xs: clamp(2.125rem, 2.4vw, 2.375rem); /* 34 → 38 h4 */
+  --type-title: clamp(1.75rem, 1.45rem + 0.6vw, 2rem); /* 28 → 32 card titles, tab labels, featured quote */
+  --type-name: clamp(1.375rem, 1rem + 1.2vw, 1.875rem); /* 22 → 30 team and post card names */
+  --type-lede: 1.25rem; /* 20 ledes and pull quotes */
   --type-body-lg: 1.0625rem; /* 17 */
   --type-body: 1rem; /* 16 */
-  --type-body-xs: 0.875rem; /* 14 breadcrumbs, notes, small UI labels */
-  --type-body-sm: 0.8125rem; /* 13 */
-  --type-eyebrow: 1.0625rem; /* 17 section eyebrows; 18 on phones */
+  --type-body-sm: 0.875rem; /* 14 breadcrumbs, notes, meta, small UI labels */
   --type-label: 0.6875rem; /* 11 small caps labels: tags, meta, counts; 12 on phones */
 
   /* Line heights */
@@ -112,13 +101,13 @@
   --radius-pill: 20px;
 
   /* Shadows */
-  --shadow-elevated: 0 4px 4px color-mix(in srgb, var(--near-black) 25%, transparent);
+  --shadow-elevated: 0 4px 4px color-mix(in srgb, var(--scrim) 25%, transparent);
   --shadow-card:
-    0 16px 32px color-mix(in srgb, var(--near-black) 10%, transparent),
-    0 8px 16px color-mix(in srgb, var(--near-black) 14%, transparent);
+    0 16px 32px color-mix(in srgb, var(--scrim) 10%, transparent),
+    0 8px 16px color-mix(in srgb, var(--scrim) 14%, transparent);
   --shadow-lifted:
-    0 48px 40px color-mix(in srgb, var(--near-black) 15%, transparent),
-    0 24px 24px color-mix(in srgb, var(--near-black) 35%, transparent);
+    0 48px 40px color-mix(in srgb, var(--scrim) 15%, transparent),
+    0 24px 24px color-mix(in srgb, var(--scrim) 35%, transparent);
 
   /* Icons */
   --icon-sm: 18px; /* line icons: social links, carousel arrows */
@@ -193,9 +182,6 @@
 /* Phones */
 @media (max-width: 767px) {
   :root {
-    --type-quote: 1.3125rem; /* 21 */
-    --type-lede: 1.25rem; /* 20 */
-    --type-eyebrow: 1.125rem; /* 18 */
     --type-label: 0.75rem; /* 12 */
     --tracking-eyebrow: 0.18em;
     --nav-menu-w: min(360px, 88vw);
@@ -282,7 +268,7 @@ h4 {
   gap: 0.8em;
   margin: 0;
   font-family: var(--font-eyebrow, var(--sans));
-  font-size: var(--type-eyebrow);
+  font-size: 1.0625rem; /* 17; 18 on phones */
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
@@ -293,6 +279,11 @@ h4 {
    (where a container's gap would, the pair sits in an <hgroup>). */
 .eyebrow-ridge:has(+ :is(h1, h2, h3, h4, h5, h6)) {
   margin-block-end: var(--eyebrow-gap);
+}
+@media (max-width: 767px) {
+  .eyebrow-ridge {
+    font-size: 1.125rem;
+  }
 }
 /* Above a page or hero title, including one rendered as a <p>. */
 .eyebrow-ridge.eyebrow-ridge--title {

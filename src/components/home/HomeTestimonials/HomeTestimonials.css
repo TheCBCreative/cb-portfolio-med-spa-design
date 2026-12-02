@@ -63,7 +63,7 @@
 }
 
 .home-testimonials-quote {
-  font-size: var(--type-title-sm);
+  font-size: var(--type-title);
   line-height: var(--leading-snug);
   max-width: 44ch;
   text-wrap: balance;
@@ -76,7 +76,7 @@
 }
 
 .home-testimonials-quote-name {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   font-weight: 600;
   color: var(--text);
 }

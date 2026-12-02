@@ -2,7 +2,7 @@
 
 .about-team-grid {
   /* Pine deepened toward charcoal (cream text 10:1+ on it). */
-  --team-bio-bg: color-mix(in srgb, var(--pine) 45%, var(--charcoal));
+  --team-bio-bg: color-mix(in srgb, var(--accent) 45%, var(--text));
 
   position: relative;
 }
@@ -71,9 +71,9 @@
   padding: var(--space-sm) var(--space-sm) var(--space-xs);
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--hero-scrim) 15%, transparent) 0%,
-    color-mix(in srgb, var(--hero-scrim) 65%, transparent) 55%,
-    color-mix(in srgb, var(--hero-scrim) 94%, transparent) 100%
+    color-mix(in srgb, var(--scrim) 15%, transparent) 0%,
+    color-mix(in srgb, var(--scrim) 65%, transparent) 55%,
+    color-mix(in srgb, var(--scrim) 94%, transparent) 100%
   );
   transition: opacity var(--duration-quick) var(--ease-out);
 }
@@ -83,9 +83,9 @@
   align-items: center;
   gap: var(--space-2xs);
   font-family: var(--serif);
-  font-size: var(--type-name-lg);
+  font-size: var(--type-name);
   color: var(--text-inverse);
-  text-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 65%, transparent);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--scrim) 65%, transparent);
 }
 
 .about-team-grid-role {
@@ -95,7 +95,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-inverse-soft);
-  text-shadow: 0 2px 8px color-mix(in srgb, var(--near-black) 65%, transparent);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--scrim) 65%, transparent);
 }
 
 /* Hover/focus reveal (desktop primary, mobile keyboard-fallback) */
@@ -110,7 +110,7 @@
   padding: var(--space-md);
   text-align: left;
   /* A gradient up from the foot, so the portrait stays visible above the bio. */
-  background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--hero-scrim) 92%, transparent) 78%);
+  background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--scrim) 92%, transparent) 78%);
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--duration-quick) var(--ease-out);
@@ -134,7 +134,7 @@
 }
 
 .about-team-grid-hover-bio {
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
   line-height: 1.6;
   color: var(--text-muted-inverse);
 }
@@ -407,7 +407,7 @@
   }
 
   .about-team-grid-name {
-    font-size: var(--type-card-title);
+    font-size: var(--type-title);
   }
 
   .about-team-grid-role {
@@ -431,6 +431,6 @@
   }
 
   .about-team-grid-hover-bio {
-    font-size: var(--type-body-xs);
+    font-size: var(--type-body-sm);
   }
 }

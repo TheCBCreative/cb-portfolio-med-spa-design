@@ -27,7 +27,7 @@
 .color-roles-text {
   display: grid;
   gap: 2px;
-  font-size: var(--type-body-xs);
+  font-size: var(--type-body-sm);
 }
 
 .color-roles-name {

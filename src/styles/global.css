@@ -18,7 +18,7 @@
 .quote {
   font-family: var(--serif);
   font-style: italic;
-  font-size: var(--type-quote);
+  font-size: var(--type-lede);
   line-height: var(--leading-snug);
   color: var(--text);
 }
@@ -105,7 +105,7 @@ html[data-page-flip-return] body > :not([data-page-flip-face]) {
 }
 
 .demo-dialog::backdrop {
-  background: color-mix(in srgb, var(--near-black) 55%, transparent);
+  background: color-mix(in srgb, var(--scrim) 55%, transparent);
 }
 
 .demo-dialog h2 {

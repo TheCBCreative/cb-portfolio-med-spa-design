@@ -27,7 +27,7 @@
 .post-article-meta {
   margin-top: var(--space-sm);
   font-size: var(--type-body-sm);
-  color: var(--text-subtle);
+  color: var(--text-muted);
 }
 
 /* --- featured image --- */
@@ -104,7 +104,7 @@
 /* --- treatments mentioned aside --- */
 .post-article-related-services {
   background: var(--bg);
-  border: 1px solid var(--stone);
+  border: 1px solid var(--bg-alt);
   padding: var(--space-lg);
 }
 
@@ -189,7 +189,7 @@
 
 .post-article-nav-label {
   font-size: var(--type-body-sm);
-  color: var(--text-subtle);
+  color: var(--text-muted);
 }
 
 .post-article-nav-title {

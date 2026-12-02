@@ -49,7 +49,7 @@
 }
 
 .blog-index-pagination-disabled {
-  color: var(--text-subtle);
+  color: var(--text-muted);
 }
 
 .blog-index-page-count {
