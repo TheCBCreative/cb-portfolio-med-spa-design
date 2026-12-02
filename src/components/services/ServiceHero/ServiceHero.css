@@ -89,6 +89,14 @@
   padding-top: calc(var(--nav-h-condensed) + var(--space-2xl));
 }
 
+/* Phones: a little more room under the eyebrow, so the title and lede sit lower in the photo.
+   Three classes, to outrank the shared .eyebrow-ridge--title gap whatever the stylesheet order. */
+@media (max-width: 767px) {
+  .service-hero .service-hero-eyebrow.eyebrow-ridge--title {
+    margin-block-end: var(--space-xl);
+  }
+}
+
 .service-hero-title {
   max-width: 350px; /* phones: the title breaks where its markup says, not mid-phrase */
   font-family: var(--serif);

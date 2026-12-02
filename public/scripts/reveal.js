@@ -15,34 +15,57 @@
 // - .reveal-row children are watched one by one, so a row that stacks into a tall
 //   column on phones reveals card by card.
 (function () {
+  // The global rule (animations.css hides these from the first frame; keep the two lists identical).
+  var AUTO = 'h1, h2, h3, h4, h5, h6, p, li, figure, picture, img, blockquote, dl, table, form, iframe, .cta, a, nav, [role="search"]';
+  var SKIP = '.reveal, .reveal-row, .reveal-line, .rv, [class*="load-fade"], [data-reveal="off"], [data-concern-view], header, dialog, [hidden]';
+  // A block in a strip that scrolls sideways (the Instagram row on phones) reveals with its strip:
+  // tiles off to the side would otherwise stay hidden until swiped to, then pop in mid-swipe.
+  function sidewaysStrip(el) {
+    var parent = el.parentElement;
+    var x = parent && getComputedStyle(parent).overflowX;
+    return x === 'auto' || x === 'scroll' ? parent : null;
+  }
+  document.querySelectorAll('main, footer').forEach(function (root) {
+    root.querySelectorAll(AUTO).forEach(function (el) {
+      if (el.closest(SKIP) || (el.parentElement && el.parentElement.closest(AUTO))) return;
+      (sidewaysStrip(el) || el).classList.add('reveal');
+    });
+  });
+
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.reveal, .reveal-line'));
   var items = [];
+  // A row that scrolls sideways is watched as one: when it comes into view, all its items play in.
+  var groupOf = new Map();
   document.querySelectorAll('.reveal-row').forEach(function (row) {
-    Array.prototype.push.apply(items, Array.prototype.slice.call(row.children));
+    var kids = Array.prototype.slice.call(row.children);
+    Array.prototype.push.apply(items, kids);
+    if (kids.length && sidewaysStrip(kids[0]) === row) groupOf.set(row, kids);
   });
   var all = blocks.concat(items);
   if (!all.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    all.forEach(function (el) { el.classList.add('is-in-view', 'is-settled'); });
+    all.forEach(function (el) { el.classList.add('is-in-view'); });
     return;
   }
 
-  var MAX_STAGGER_STEPS = 5;
   var rootStyle = getComputedStyle(document.documentElement);
+  var MAX_STAGGER_STEPS = parseFloat(rootStyle.getPropertyValue('--stagger-max-steps')) || Infinity; // the token is the one source
   function ms(token) {
     var v = rootStyle.getPropertyValue(token).trim();
     return /ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000;
   }
   var stagger = ms('--stagger-row');
-  var duration = ms('--duration-entrance');
 
   // Where the page entrance ends: half a step after its last step, as in animations.css.
   var lastStep = -1;
   document.querySelectorAll('.load-fade, .load-fade-in').forEach(function (el) {
     lastStep = Math.max(lastStep, parseFloat(getComputedStyle(el).getPropertyValue('--enter-step')) || 0);
   });
-  var afterEntrance = (lastStep + 1.5) * ms('--stagger-banner');
+  // After an in-site navigation, content already on screen starts at once, alongside the page's
+  // text entrance, rather than waiting it out: the visitor has already waited for the tap.
+  var arrivedInSite = document.documentElement.dataset.arrival === 'in-site';
+  var afterEntrance = arrivedInSite ? 0 : (lastStep + 1.5) * ms('--stagger-banner');
 
   function show(entering, offset) {
     entering.sort(function (a, b) {
@@ -50,16 +73,9 @@
     });
     entering.forEach(function (entry, k) {
       var el = entry.target;
-      var delay = offset + Math.min(k, MAX_STAGGER_STEPS) * stagger;
-      clearTimeout(el._settle);
-      el.classList.remove('is-settled');
-      el.style.transitionDelay = delay + 'ms';
+      if (el.classList.contains('is-in-view')) return; // once only: a second pass would restart it
+      el.style.animationDelay = offset + Math.min(k, MAX_STAGGER_STEPS) * stagger + 'ms';
       el.classList.add('is-in-view');
-      // Once the entrance has played, drop the delay so hover transitions start at once.
-      el._settle = setTimeout(function () {
-        el.style.transitionDelay = '';
-        el.classList.add('is-settled');
-      }, delay + duration);
     });
   }
 
@@ -77,7 +93,13 @@
       var arriving = first;
       first = false;
       var entering = entries.filter(function (e) { return e.isIntersecting || (arriving && onScreen(e)); });
-      show(entering, arriving ? afterEntrance : 0);
+      var shown = [];
+      entering.forEach(function (e) {
+        var kids = groupOf.get(e.target);
+        if (kids) kids.forEach(function (kid) { shown.push({ target: kid }); });
+        else shown.push(e);
+      });
+      show(shown, arriving ? afterEntrance : 0);
       entering.forEach(function (e) { observer.unobserve(e.target); });
     }, { threshold: 0, rootMargin: '0px 0px ' + bottomMargin + ' 0px' });
     return observer;
@@ -89,7 +111,9 @@
   var main = watch('-10%');
   var nearEnd = watch('0px');
   var lowestTop = document.documentElement.scrollHeight - window.innerHeight * 0.1;
-  all.forEach(function (el) {
+  var grouped = new Set();
+  groupOf.forEach(function (kids) { kids.forEach(function (kid) { grouped.add(kid); }); });
+  all.filter(function (el) { return !grouped.has(el); }).concat(Array.from(groupOf.keys())).forEach(function (el) {
     var top = el.getBoundingClientRect().top + window.scrollY;
     (top > lowestTop ? nearEnd : main).observe(el);
   });

@@ -7,8 +7,10 @@
   position: relative;
 }
 
-/* The field needs the script. */
-.service-search:not(.service-search-ready) {
+/* The field needs the script, so it's hidden without it. Keyed to <html>'s .js (set before first
+   paint) so it's in place from the first frame instead of appearing, and pushing content down,
+   once the script has run. */
+html:not(.js) .service-search {
   display: none;
 }
 

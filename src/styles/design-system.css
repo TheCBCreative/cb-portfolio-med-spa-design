@@ -92,6 +92,7 @@
   --space-3xl: 6rem; /* 96 */
   --eyebrow-gap: var(--space-md); /* eyebrow → section heading (h2/h3) */
   --eyebrow-gap-title: var(--space-lg); /* eyebrow → page or hero title (.eyebrow-ridge--title) */
+  --fade-tuck: var(--space-xl); /* how much of a fade between sections reads as space: see [data-after-fade] */
 
   /* Radii */
   --radius-sharp: 2px;
@@ -165,7 +166,8 @@
   --duration-entrance: 1.4s; /* scroll reveals */
   --duration-banner: 2s; /* page-load entrance of banners and above-the-fold content */
   --stagger-banner: 0.25s; /* between steps of the page-load entrance */
-  --stagger-row: 90ms; /* between items revealed together (reveal.js and lib/tile-reveal.ts cap the run) */
+  --stagger-row: 90ms; /* between items revealed together */
+  --stagger-max-steps: 5; /* items past this many in one run start with the last, so a long row never trails in */
   --travel: 16px; /* how far entering content rises */
 
   /* Stacking. Layers inside a single component stay as small literals (1–6). */
@@ -201,6 +203,16 @@
   :root {
     --vh-dynamic: 100dvh;
   }
+}
+
+/* A section that starts under a fade (the section above dissolves into it, like the home hero's
+   foot or a service page's stone band) moves up by --fade-tuck: the fade already reads as space, so
+   its eyebrow otherwise sat noticeably lower than after any other section. It stacks above the
+   fade so the gradient never tints its eyebrow. Mark the section with data-after-fade. */
+[data-after-fade] {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--fade-tuck));
 }
 
 /* Theme textures */

@@ -65,6 +65,13 @@ const { width: ogImageWidth, height: ogImageHeight } = OG_SIZE;
        ?static=1: screenshot/capture mode, any page. */}
     <script is:inline>
       document.documentElement.classList.add('js');
+      // In-site navigations copy the next page's <html> attributes over this one, which would drop
+      // .js; mark the incoming page before it's swapped in, so it never paints without it. It also
+      // says how the page was reached (reveal.js: no waiting on the entrance after an in-site tap).
+      document.addEventListener('astro:before-swap', (e) => {
+        e.newDocument.documentElement.classList.add('js');
+        e.newDocument.documentElement.dataset.arrival = 'in-site';
+      });
       if (new URLSearchParams(location.search).has('static')) document.documentElement.classList.add('static-capture');
     </script>
     <title>{title}</title>
@@ -143,5 +150,8 @@ const { width: ogImageWidth, height: ogImageHeight } = OG_SIZE;
     </script>
     <script src="/scripts/booking.js" is:inline data-astro-rerun></script>
     <script src="/scripts/reveal.js" is:inline data-astro-rerun></script>
+    <script>
+      import '../lib/interaction/swap-ready';
+    </script>
   </body>
 </html>

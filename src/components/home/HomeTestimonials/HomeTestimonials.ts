@@ -1,15 +1,9 @@
 /* Testimonial carousel: rotates every 9 seconds until the visitor takes over with the arrows, dots or arrow keys. */
-let cleanup: (() => void) | undefined;
+import { onPage } from '../../../lib/interaction/on-page';
 
-document.addEventListener('astro:page-load', () => {
-  cleanup?.();
-  cleanup = undefined;
-
+onPage((signal) => {
   const root = document.querySelector<HTMLElement>('[data-carousel]');
   if (!root) return;
-
-  const controller = new AbortController();
-  const { signal } = controller;
 
   const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
   const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
@@ -87,10 +81,5 @@ document.addEventListener('astro:page-load', () => {
     );
   }
 
-  cleanup = () => {
-    stop();
-    controller.abort();
-  };
+  signal.addEventListener('abort', stop);
 });
-
-document.addEventListener('astro:before-swap', () => cleanup?.());

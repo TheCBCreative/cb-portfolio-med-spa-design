@@ -1,7 +1,8 @@
 import { initTabs } from '../../../lib/interaction/aria-tabs';
 import { watchTabInk } from '../../../lib/interaction/tab-ink';
+import { onPage } from '../../../lib/interaction/on-page';
 
-document.addEventListener('astro:page-load', () => {
+onPage((signal) => {
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.membership-tiers-tab')];
   const panels = [...document.querySelectorAll<HTMLElement>('.membership-tiers-card')];
 
@@ -11,7 +12,7 @@ document.addEventListener('astro:page-load', () => {
       0,
       tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'),
     );
-    const moveInk = watchTabInk(list, () => tabs[current]);
+    const moveInk = watchTabInk(list, () => tabs[current], signal);
 
     initTabs(tabs, (index) => {
       current = index;

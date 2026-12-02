@@ -1,37 +1,131 @@
 /* Animations. Timing comes from the motion tokens in design-system.css. */
 
 /* Scroll reveal: .reveal blocks, .reveal-row children (public/scripts/reveal.js) and
-   .rv tiles (lib/tile-reveal.ts) all rise and fade the same way. */
+   .rv tiles (lib/tile-reveal.ts) all rise and fade the same way. Hidden until revealed; then two
+   one-off animations play it in, and its resting style is simply visible. (It used to be a
+   transition, but Safari draws a transition's starting values for one frame as it ends, so every
+   reveal blinked out and back in on iPhones.) The scripts stagger items with animation-delay. */
 .reveal,
 .reveal-row > *,
 .rv {
+  --reveal-from: translateY(var(--travel));
+
   opacity: 0;
-  transform: translateY(var(--travel));
-  /* The rise eases out (a quick start reads as natural movement); the fade eases in and out, because
-     an ease-out fade is nearly half visible in the first fifth of its time and reads as a pop. */
-  transition:
-    opacity var(--duration-entrance) var(--ease-in-out),
-    transform var(--duration-entrance) var(--ease-out);
+  transform: var(--reveal-from);
 }
 .reveal.is-in-view,
 .reveal-row > .is-in-view,
 .rv.is-in {
   opacity: 1;
   transform: none;
+  /* The rise eases out (a quick start reads as natural movement); the fade eases in and out, because
+     an ease-out fade is nearly half visible in the first fifth of its time and reads as a pop.
+     backwards: the start values hold through any stagger delay. */
+  animation:
+    reveal-fade var(--duration-entrance) var(--ease-in-out) backwards,
+    reveal-rise var(--duration-entrance) var(--ease-out) backwards;
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    transform: var(--reveal-from);
+  }
+}
+
+/* The global rule: every content block in the page and the footer reveals, outermost blocks only
+   (a card fades in as one piece). Hidden from the first frame when scripts run; reveal.js then
+   gives each one .reveal and plays it in. AUTO and SKIP below must match reveal.js exactly (a unit
+   test checks). Opt a block out with data-reveal="off".
+   AUTO: h1, h2, h3, h4, h5, h6, p, li, figure, picture, img, blockquote, dl, table, form, iframe, .cta, a, nav, [role="search"]
+   SKIP: .reveal, .reveal-row, .reveal-line, .rv, [class*="load-fade"], [data-reveal="off"], [data-concern-view], header, dialog, [hidden] */
+.js
+  :is(main, footer)
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    li,
+    figure,
+    picture,
+    img,
+    blockquote,
+    dl,
+    table,
+    form,
+    iframe,
+    .cta,
+    a,
+    nav,
+    [role='search']
+  ):not(
+    .reveal,
+    .reveal-row,
+    .reveal-line,
+    .rv,
+    [class*='load-fade'],
+    [data-reveal='off'],
+    [data-concern-view],
+    header,
+    dialog,
+    [hidden]
+  ):not(
+    :is(
+        .reveal,
+        .reveal-row,
+        .reveal-line,
+        .rv,
+        [class*='load-fade'],
+        [data-reveal='off'],
+        [data-concern-view],
+        header,
+        dialog,
+        [hidden]
+      )
+      *
+  ):not(
+    :is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        li,
+        figure,
+        picture,
+        img,
+        blockquote,
+        dl,
+        table,
+        form,
+        iframe,
+        .cta,
+        a,
+        nav,
+        [role='search']
+      )
+      *
+  ) {
+  opacity: 0;
+  transform: translateY(var(--travel));
 }
 
 /* Side-by-side rows slide in from the left; stacked on phones they rise like the rest. */
 @media (min-width: 768px) {
   .reveal-row > * {
-    transform: translateX(calc(var(--travel) * -1));
+    --reveal-from: translateX(calc(var(--travel) * -1));
   }
-}
-
-/* reveal.js staggers items that arrive together with an inline transition-delay,
-   then marks them settled so hover transitions are not delayed.
-   !important: must beat the inline delay and any component's own transition-delay. */
-.reveal-row > .is-settled {
-  transition-delay: 0s !important;
 }
 
 /* Page entrance: banners and the content in view on load settle in, in reading order.
@@ -147,20 +241,16 @@
   }
 }
 
-/* Page-to-page (ClientRouter view transitions) */
-::view-transition-old(root) {
-  animation: var(--duration-base) var(--ease-out) both vt-out;
-}
+/* Page-to-page (ClientRouter view transitions): a clean cut. The next page's photos and backgrounds
+   simply appear (its main photo is loaded before the swap, lib/interaction/swap-ready), and only
+   its text fades in, through the page entrance and the reveals above. Cross-fading whole pages had
+   the hero's photo, overlay and text all blending over the old page at once, which phones drew
+   with a visible glitch. */
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: var(--duration-slow) var(--ease-out) both vt-in;
+  animation: none;
+  mix-blend-mode: normal;
 }
-@keyframes vt-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes vt-in {
-  from {
-    opacity: 0;
-  }
+::view-transition-old(root) {
+  display: none;
 }

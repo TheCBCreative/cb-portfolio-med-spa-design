@@ -1,10 +1,9 @@
 /* ConcernGrid behavior: the same staggered tile entrance as the services overview (lib/tile-reveal). */
 
 import { revealTiles } from '../../../lib/interaction/tile-reveal';
+import { onPage } from '../../../lib/interaction/on-page';
 
-let stopReveal = () => {};
-document.addEventListener('astro:page-load', () => {
-  stopReveal();
+onPage((signal) => {
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-concern-grid-tiles] > li'));
-  stopReveal = items.length ? revealTiles(items) : () => {};
+  if (items.length) signal.addEventListener('abort', revealTiles(items));
 });

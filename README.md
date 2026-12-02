@@ -247,7 +247,10 @@ docs/           README screenshots
   (overlays and shadows are a role on charcoal, not extra colors), a 12-step type scale, spacing,
   radii, shadows and motion (durations, easings, stagger and travel distance).
   Stylelint rejects raw px/rem lengths in spacing properties outside that file, so spacing always
-  comes from a token.
+  comes from a token. A section that starts under a fade from the one above (the home hero's foot, a
+  service page's stone band) is marked `data-after-fade` and moves up by `--fade-tuck`: the fade
+  already reads as space, so without it that section's eyebrow sat noticeably lower than after any
+  other section.
 - **Background themes** (`src/lib/design/background-themes.ts`): one registry of solid and texture
   backgrounds, each with the text color and any filter or wash it needs to keep that text at AA.
 - **Tile layout** (`src/lib/design/tile-looks.ts`): assigns looks to a grid of cards so that no two
@@ -255,6 +258,54 @@ docs/           README screenshots
 - **Style guide** (`/styleguide/`): renders all of the above from the source, with contrast
   calculated at build time. Texture contrast comes from the image's own pixels, after its filter and
   wash, using the darkest or brightest 10% as the worst case.
+
+## How motion works here
+
+Every page change and scroll reveal follows five rules. Each one exists because breaking it caused a
+real, visible bug on phones while this site was built.
+
+1. **One owner per element for each animated property.** An element that reveals on scroll never
+   also runs its own hover or state effect on opacity or position; those go on a child (the home
+   service cards reveal on the list item and lift on the link inside). Two effects on one element
+   made cards blink on iPhones. _Enforced by an end-to-end test on every page._
+2. **Nothing changes after the first paint unless the visitor did something.** Anything that only
+   depends on "scripts are running" is keyed to the `js` class, which an inline script puts on
+   `<html>` before the first frame. Scripts add classes only in response to the visitor (open,
+   close, scroll into view). Tiles hidden by a script after load, and tabs shown late, made pages
+   flash and jump. _Enforced by a test that fails on any layout shift after arriving._
+3. **Every script handles both ways of arriving.** The site swaps pages in place (Astro's
+   ClientRouter), which re-runs scripts, replaces `<html>`'s attributes and deletes `<noscript>`.
+   Component scripts start through one helper, `onPage` (`src/lib/interaction/on-page.ts`), which
+   runs on every arrival and removes the page's listeners when it's left. Code written only for
+   full loads once left the hero without its later slides. _Tests arrive by link as well as by
+   loading._
+4. **One global reveal rule.** Every content block in the page and the footer fades and rises in
+   once, outermost block only (a card is one piece), with the stagger and timing from the motion
+   tokens. Heroes opt out with `data-reveal="off"` and keep their own entrance; a row that scrolls
+   sideways reveals as one. An in-site navigation is a clean cut: photos and backgrounds appear at once and only text fades in, so
+   content already on screen starts at once. _A test checks every block is covered and played._
+5. **Reveals are animations, not transitions.** Each reveal is a one-off CSS animation whose resting
+   style is simply visible. Safari drew a finished transition's starting values for a frame, so
+   reveals blinked out and back.
+
+**Exceptions, and why:**
+
+- **The reveal rule's block list is written twice**, in `src/styles/animations.css` and
+  `public/scripts/reveal.js`. The CSS has to hide blocks before any script has run, and a script
+  can't feed a CSS selector, so both need it. A unit test fails if the two lists differ.
+- **The reveal rule targets plain elements** (`h2`, `p`, `li`…) rather than prefixed classes. It's a
+  site-wide rule like the base typography, so it lives in the global stylesheet; a class on every
+  block would be the per-component opt-in that let sections slip through.
+- **`reveal.js` is plain JavaScript in `public/`**, outside the typed `src/` code: it's a small
+  classic script at the end of the page, so it runs as soon as the content exists instead of waiting
+  for the bundled scripts (the CSS has already hidden what it will reveal). It's linted, but not
+  type-checked.
+- **The concern view keeps its own start-up** instead of `onPage`: the services overview re-scans
+  for views mid-page (`host.ts`), so it has to restart on demand. It still cleans up when the page
+  is left.
+- **The page-turn (`src/lib/interaction/page-flip.ts`) uses its own timings and swap events.** It
+  works at specific moments of a page change and runs on the Web Animations API, which takes
+  milliseconds; its open and close are tuned as a pair.
 
 ## Testing
 

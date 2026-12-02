@@ -68,6 +68,7 @@ const dotsDelay = actionsDelay + 200;
 <section
   class="home-hero"
   data-home-hero
+  data-reveal="off"
   aria-labelledby="home-hero-heading"
   data-nav-tone="dark"
   style={`--slide-cycle: ${cycle}s`}
@@ -94,10 +95,12 @@ const dotsDelay = actionsDelay + 200;
           />
         ) : slide.src ? (
           /* Later slides load once the page is idle (HomeHero.ts): decoding four large photos up
-             front blocked phones for seconds. Without JavaScript, the noscript copy shows as is. */
-          <noscript data-home-hero-deferred>
+             front blocked phones for seconds. A <template> is never shown and never loads its
+             images, and the page router keeps it (it deletes every <noscript> on in-site navigation,
+             which once left slides 2-4 empty). Without JavaScript the hero holds on the first photo. */
+          <template data-home-hero-deferred>
             <ResponsiveImage src={slide.src} phoneSrc={phoneCrop(slide.src)} coverHeight={900} alt="" />
-          </noscript>
+          </template>
         ) : (
           <PhotoPlaceholder subject={slide.subject} ratio={slide.ratio} fill decorative />
         )}

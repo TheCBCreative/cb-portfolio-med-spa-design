@@ -9,9 +9,11 @@
   margin-inline: auto;
 }
 
-/* Tabs and search need the script. */
-.services-overview:not(.services-overview-ready) .services-overview-tabs,
-.services-overview:not(.services-overview-ready) .services-overview-search {
+/* Tabs and search need the script, so they're hidden without it. Keyed to <html>'s .js (set before
+   first paint), not to a class the script adds later: showing them only once the script had run
+   pushed the tiles down mid-arrival, a visible jump. */
+html:not(.js) .services-overview-tabs,
+html:not(.js) .services-overview-search {
   display: none;
 }
 

@@ -1,13 +1,11 @@
 /* Desktop: one tile is active at a time. Tracking pointer movement (not enter/leave) stops tiles that resize under a still cursor from flip-flopping. */
-const mq = window.matchMedia('(min-width: 1024px)');
-let ctl: AbortController | undefined;
+import { onPage } from '../../../lib/interaction/on-page';
 
-document.addEventListener('astro:page-load', () => {
-  ctl?.abort();
+const mq = window.matchMedia('(min-width: 1024px)');
+
+onPage((signal) => {
   const row = document.querySelector<HTMLElement>('.home-services-row');
   if (!row) return;
-  ctl = new AbortController();
-  const { signal } = ctl;
   const cards = [...row.querySelectorAll<HTMLElement>('.home-services-card')];
   const home = row.querySelector<HTMLElement>('.home-services-card.is-open') ?? cards[0];
   let timer: number | undefined;
@@ -46,5 +44,3 @@ document.addEventListener('astro:page-load', () => {
     { signal },
   );
 });
-
-document.addEventListener('astro:before-swap', () => ctl?.abort());

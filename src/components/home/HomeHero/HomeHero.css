@@ -66,6 +66,19 @@
   will-change: transform;
 }
 
+/* Without scripts the later photos never load (they wait in a <template>), so the hero holds still
+   on the first one. */
+html:not(.js) .home-hero-slide:not(:first-child),
+html:not(.js) .home-hero-dots {
+  display: none;
+}
+
+html:not(.js) .home-hero-slide:first-child,
+html:not(.js) .home-hero-slide:first-child img {
+  opacity: 1;
+  animation: none;
+}
+
 /* With scripts on, the slideshow holds on its first photo until every photo has loaded
    (HomeHero.ts adds .is-playing), so it never fades to an empty slide. Fade, zoom and dots all
    start together, so they stay in step. Without scripts it plays as soon as the page shows. */
@@ -315,7 +328,9 @@
 }
 
 /* Secondary action is a quiet underlined link, not a button. */
-.home-hero-link {
+/* .home-hero scopes it: the shared .text-link is pine, and a single class would leave the winner to
+   stylesheet order. */
+.home-hero .home-hero-link {
   /* align-self: .home-hero-actions stretches its children, which would push the underline to the row's foot. */
   align-self: center;
   padding: 0 0 var(--space-3xs);
@@ -430,7 +445,7 @@
     text-align: center;
   }
 
-  .home-hero-link {
+  .home-hero .home-hero-link {
     margin-left: 0;
     align-self: center;
   }

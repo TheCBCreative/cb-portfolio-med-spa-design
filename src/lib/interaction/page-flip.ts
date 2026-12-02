@@ -1,4 +1,12 @@
-/* One "open from where it is" motion for the whole site (phones). */
+/* One "open from where it is" motion for the whole site (phones).
+
+   Two deliberate exceptions to the site's motion rules (README, "How motion works here"):
+   - It listens to the router's swap events itself instead of using lib/interaction/on-page, because
+     it works at specific moments of a page change: it reads the tapped tile before the swap and
+     arms the arrival after it, which "the page has started" can't express.
+   - Its timings are numbers here, not the motion tokens: the turn runs on the Web Animations API,
+     which takes milliseconds and easing strings, and its open and close were tuned as a pair to
+     feel like a page turning, which none of the shared durations do. */
 export const isPhone = () => matchMedia('(max-width: 767px)').matches;
 export const calmMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const canFlip = () => isPhone() && !calmMotion();

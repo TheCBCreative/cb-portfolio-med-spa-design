@@ -1,5 +1,6 @@
 /* ServicesOverview behavior: the service-tab filter (the search field is components/services/ServiceSearch). */
 
+import { onPage } from '../../../lib/interaction/on-page';
 import { revealTiles } from '../../../lib/interaction/tile-reveal';
 import { watchTabInk } from '../../../lib/interaction/tab-ink';
 import { watchTabFade } from '../../../lib/interaction/tab-fade';
@@ -25,7 +26,7 @@ const saveTab = (slug: string) => {
   }
 };
 
-function initTabs(root: HTMLElement) {
+function initTabs(root: HTMLElement, signal: AbortSignal) {
   const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-services-overview-filter]'));
   const items = Array.from(root.querySelectorAll<HTMLElement>('[data-services-overview-group]'));
   const go = root.querySelector<HTMLAnchorElement>('[data-services-overview-go]');
@@ -36,7 +37,7 @@ function initTabs(root: HTMLElement) {
   let stopReveal: () => void = () => {};
 
   const tabRow = root.querySelector<HTMLElement>('[data-services-overview-tab-row]');
-  const moveInk = watchTabInk(tabRow, () => buttons.find((b) => b.getAttribute('aria-pressed') === 'true'));
+  const moveInk = watchTabInk(tabRow, () => buttons.find((b) => b.getAttribute('aria-pressed') === 'true'), signal);
 
   const select = (slug: string, name: string) => {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.servicesOverviewFilter === slug)));
@@ -85,13 +86,13 @@ function initTabs(root: HTMLElement) {
   if (back && remembered !== 'all') select(remembered!, back.textContent?.trim() ?? '');
   stopReveal();
   stopReveal = revealTiles(items.filter((li) => !li.hidden));
+  signal.addEventListener('abort', () => stopReveal());
   moveInk();
-  watchTabFade(tabRow, moveInk);
+  watchTabFade(tabRow, moveInk, signal);
 }
 
-let stickyCtl: AbortController | undefined;
-document.addEventListener('astro:before-swap', () => stickyCtl?.abort());
-
+/* Registered once for the whole visit (not per page): it only acts on clicks on overview tiles, and
+   capturing at the document lets it run before the page router handles the link. */
 document.addEventListener(
   'click',
   (e) => {
@@ -115,17 +116,13 @@ document.addEventListener(
   true,
 );
 
-function init() {
+onPage((signal) => {
   document.querySelectorAll<HTMLElement>('[data-services-overview]').forEach((root) => {
-    if (root.classList.contains('services-overview-ready')) return;
-    initTabs(root);
-    stickyCtl = new AbortController();
-    trackStickyHeight(root, stickyCtl.signal);
+    initTabs(root, signal);
+    trackStickyHeight(root, signal);
     root.classList.add('services-overview-ready');
   });
-}
-
-document.addEventListener('astro:page-load', init);
+});
 
 /* Publish the pinned controls' height so scroll-padding clears them exactly. */
 function trackStickyHeight(root: HTMLElement, signal: AbortSignal) {

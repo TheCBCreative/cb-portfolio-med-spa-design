@@ -131,6 +131,161 @@ test.describe('services', () => {
   });
 });
 
+test.describe('in-site navigation', () => {
+  test("waits for the next page's hero photo, so it never shows its dark backdrop first", async ({ page }) => {
+    // Regression: the page swapped in as soon as its HTML arrived and the photo popped in after.
+    await page.route(/\.(avif|webp)(\?|$)/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 300)); // a phone-ish connection
+      await route.continue();
+    });
+    await openPage(page, '/');
+    await page.evaluate(() => {
+      const w = window as unknown as { __heroReady: boolean | null };
+      w.__heroReady = null;
+      document.addEventListener(
+        'astro:after-swap',
+        () => (w.__heroReady = document.querySelector<HTMLImageElement>('.service-hero img')?.complete ?? false),
+        { once: true },
+      );
+      document.querySelector<HTMLAnchorElement>('a[href^="/services/injectables"]')!.click();
+    });
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __heroReady: boolean | null }).__heroReady))
+      .toBe(true);
+  });
+});
+
+test.describe('arriving on a page', () => {
+  // Rule: nothing the script does after the first paint may move the page (a class that shows or hides
+  // something in flow, or resizes it, reads as a jump). Measured with the layout-shift API, so Chrome only.
+  const shiftsAfterArrival = async (page: import('@playwright/test').Page, arrive: () => Promise<void>) => {
+    await page.evaluate(() => {
+      (window as unknown as { __shift: number }).__shift = 0;
+      document.addEventListener(
+        'astro:page-load',
+        () => {
+          (window as unknown as { __shift: number }).__shift = 0;
+          new PerformanceObserver((list) =>
+            list.getEntries().forEach((e) => {
+              const entry = e as PerformanceEntry & { value: number; hadRecentInput: boolean };
+              if (!entry.hadRecentInput) (window as unknown as { __shift: number }).__shift += entry.value;
+            }),
+          ).observe({ type: 'layout-shift' });
+        },
+        { once: true },
+      );
+    });
+    await arrive();
+    await page.waitForTimeout(2000);
+    return page.evaluate(() => (window as unknown as { __shift: number }).__shift);
+  };
+
+  for (const target of ['/services/', '/services/injectables/', '/about/', '/memberships/', '/']) {
+    test(`by an in-site link, ${target} doesn't move once it has appeared`, async ({ page, browserName }) => {
+      test.skip(browserName !== 'chromium', 'the layout-shift API is Chrome only');
+      await openPage(page, target === '/' ? '/about/' : '/');
+      const shift = await shiftsAfterArrival(page, async () => {
+        await page.evaluate((t) => {
+          const link = [...document.querySelectorAll<HTMLAnchorElement>('a[href]')].find(
+            (a) => a.getAttribute('href')!.replace(/\/$/, '') === t.replace(/\/$/, ''),
+          );
+          link!.click();
+        }, target);
+        await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === target.replace(/\/$/, ''));
+      });
+      expect(shift).toBeLessThan(0.01);
+    });
+  }
+});
+
+test.describe('the global reveal rule', () => {
+  const settleAtBottom = async (page: import('@playwright/test').Page) => {
+    for (let i = 0; i < 40; i++) {
+      const done = await page.evaluate(() => {
+        window.scrollBy(0, innerHeight * 0.6);
+        return innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      });
+      await page.waitForTimeout(120);
+      if (done) break;
+    }
+    await page.waitForTimeout(2200); // the last reveals finish
+  };
+  // The rule's promise: every content block is covered by a reveal, and every reveal has played once
+  // scrolled past. (What a component then does with its own parts, like a caption shown on hover, is
+  // its business.)
+  const unrevealed = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => {
+      const managed = '.reveal, .reveal-row > *, .rv, [class*="load-fade"], [data-reveal="off"]';
+      const laidOut = (el: Element) => {
+        const box = el.getBoundingClientRect();
+        return box.width > 4 && box.height > 4 && !el.closest('[hidden], dialog, [data-concern-view], header');
+      };
+      const uncovered = [
+        ...document.querySelectorAll(
+          'main :is(h2, h3, p, li, img, blockquote, .cta, a, input, svg), footer :is(h2, p, img, .cta, a, svg)',
+        ),
+      ]
+        .filter((el) => laidOut(el) && !el.closest(managed))
+        .map((el) => `not covered: ${el.tagName.toLowerCase()}.${el.className}`);
+      const unplayed = [...document.querySelectorAll('.reveal, .reveal-row > *, .rv')]
+        .filter((el) => laidOut(el) && !el.matches('.is-in-view, .is-in'))
+        .map((el) => `never revealed: ${el.tagName.toLowerCase()}.${el.className}`);
+      return [...uncovered, ...unplayed];
+    });
+
+  for (const path of [
+    '/',
+    '/about/',
+    '/services/injectables/',
+    '/memberships/',
+    '/blog/building-a-simple-skincare-routine/',
+  ]) {
+    test(`on ${path}, every content block, footer included, has revealed once scrolled through`, async ({ page }) => {
+      await openPage(page, path);
+      expect(await page.locator('footer .reveal').count()).toBeGreaterThan(0);
+      await settleAtBottom(page);
+      expect(await unrevealed(page)).toEqual([]);
+    });
+  }
+
+  test('after an in-site navigation, the page still reveals (the js marker survives the swap)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'navigation is the same on phones');
+    await openPage(page, '/');
+    // An in-site link, followed the way a visitor would (ClientRouter swaps the page, no full load).
+    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href^="/memberships"]')!.click());
+    await expect(page).toHaveURL(/\/memberships\/?$/);
+    await expect(page.locator('html')).toHaveClass(/\bjs\b/);
+    expect(await page.locator('footer .reveal').count()).toBeGreaterThan(0);
+    await settleAtBottom(page);
+    expect(await unrevealed(page)).toEqual([]);
+  });
+});
+
+test.describe('scroll reveals', () => {
+  for (const path of ['/', '/about/', '/services/', '/services/injectables/', '/memberships/', '/blog/']) {
+    test(`on ${path}, nothing that reveals also transitions its own opacity or position`, async ({ page }) => {
+      // Rule: the reveal (an animation, animations.css) and any hover or state effect live on separate
+      // elements. When both drove one element's opacity or transform, it blinked on iPhones.
+      await openPage(page, path);
+      const clashes = await page.evaluate(() =>
+        [...document.querySelectorAll('.reveal, .reveal-row > *, .rv')].flatMap((el) => {
+          const cs = getComputedStyle(el);
+          const durations = cs.transitionDuration.split(',').map((d) => parseFloat(d));
+          return cs.transitionProperty
+            .split(',')
+            .map((prop, i) => [prop.trim(), durations[i] ?? durations[0]] as const)
+            .filter(([prop, dur]) => dur > 0 && ['all', 'opacity', 'transform', 'translate', 'scale'].includes(prop))
+            .map(([prop]) => `${el.className} (${prop})`);
+        }),
+      );
+      expect(clashes).toEqual([]);
+    });
+  }
+});
+
 test.describe('service tiles on load', () => {
   test('start hidden in the HTML, so the script never hides tiles that were already showing', async ({ request }) => {
     // Regression: the script added the hidden state after load, so tiles on screen flashed off and back.
@@ -204,6 +359,17 @@ test.describe('closing a treatment card', () => {
 });
 
 test.describe('home hero', () => {
+  test('every slide has its photo after arriving by an in-site link, not just on a fresh load', async ({ page }) => {
+    // Regression: the later slides waited in <noscript>, which Astro's router deletes on in-site
+    // navigation, so slides 2-4 came up empty. They wait in a <template> now.
+    await openPage(page, '/about/');
+    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/"]')!.click());
+    await expect(page).toHaveURL(/\/$/);
+    const slides = page.locator('[data-home-hero] .home-hero-slide');
+    await expect.poll(() => slides.evaluateAll((els) => els.filter((el) => !el.querySelector('img')).length)).toBe(0);
+    await expect(page.locator('[data-home-hero]')).toHaveClass(/is-playing/, { timeout: 15_000 });
+  });
+
   test('holds on the first photo until every slide photo has loaded, then plays', async ({ page }) => {
     // Regression: on a slow connection it faded to slides whose photos hadn't arrived, leaving an
     // empty green hero. Hold every photo back and the slideshow must wait, not run.
@@ -290,6 +456,13 @@ test.describe('demo badge', () => {
         }),
       )
       .toBe(true);
+    // The footer reveals (fades and rises), so measure once it has landed, not mid-rise.
+    await page.waitForFunction(() =>
+      document
+        .querySelector('footer')!
+        .getAnimations({ subtree: true })
+        .every((animation) => animation.playState !== 'running'),
+    );
     const badge = await page.locator('.demo-badge').boundingBox();
     const overlaps = await page.locator('.footer-bottom *').evaluateAll(
       (els, b) =>

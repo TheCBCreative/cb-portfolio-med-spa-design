@@ -2,7 +2,6 @@
    the same trigger line, --stagger-row apart, and the same cap on a long run. Tiles carry .rv in their
    markup, so they start hidden from the first frame; adding it here instead made tiles already on
    screen show, vanish, then fade back in. Without JavaScript, BaseLayout's <noscript> style shows them. */
-const MAX_STAGGER_STEPS = 5;
 
 export function revealTiles(items: HTMLElement[]): () => void {
   // Coming back from a page turn, the tiles are already in place: show them at once.
@@ -13,13 +12,15 @@ export function revealTiles(items: HTMLElement[]): () => void {
   items.forEach((el) => {
     el.classList.add('rv');
     el.classList.remove('is-in');
-    el.style.transitionDelay = '';
+    el.style.animationDelay = '';
   });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-in'));
     return () => {};
   }
-  const stagger = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stagger-row')) || 0;
+  const root = getComputedStyle(document.documentElement);
+  const stagger = parseFloat(root.getPropertyValue('--stagger-row')) || 0;
+  const maxSteps = parseFloat(root.getPropertyValue('--stagger-max-steps')) || Infinity; // the token is the one source
   const io = new IntersectionObserver(
     (entries) => {
       entries
@@ -31,7 +32,7 @@ export function revealTiles(items: HTMLElement[]): () => void {
         )
         .forEach((e, k) => {
           const el = e.target as HTMLElement;
-          el.style.transitionDelay = `${Math.min(k, MAX_STAGGER_STEPS) * stagger}ms`;
+          el.style.animationDelay = `${Math.min(k, maxSteps) * stagger}ms`;
           el.classList.add('is-in');
           io.unobserve(el);
         });

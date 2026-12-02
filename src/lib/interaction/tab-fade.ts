@@ -59,7 +59,8 @@ function peek(row: HTMLElement) {
   if (best !== base) row.style.columnGap = `${best}px`;
 }
 
-export function watchTabFade(row: HTMLElement | null, onLayout?: () => void) {
+/* Pass the page's signal (lib/interaction/on-page) so its listener and observer stop when the page is left. */
+export function watchTabFade(row: HTMLElement | null, onLayout?: () => void, signal?: AbortSignal) {
   if (!row || watched.has(row)) return;
   watched.add(row);
   const syncFade = () => {
@@ -73,7 +74,12 @@ export function watchTabFade(row: HTMLElement | null, onLayout?: () => void) {
     syncFade();
   };
   layout();
-  row.addEventListener('scroll', syncFade, { passive: true });
-  new ResizeObserver(layout).observe(row);
+  row.addEventListener('scroll', syncFade, { passive: true, signal });
+  const observer = new ResizeObserver(layout);
+  observer.observe(row);
+  signal?.addEventListener('abort', () => {
+    observer.disconnect();
+    watched.delete(row); // so a fresh start on the same row (a concern view re-scan) watches it again
+  });
   document.fonts?.ready.then(layout);
 }

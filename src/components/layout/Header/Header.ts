@@ -1,11 +1,7 @@
 /* Nav behavior: the bar's tone follows the section behind it, and the side panel opens and closes. */
-let navController: AbortController | undefined;
+import { onPage } from '../../../lib/interaction/on-page';
 
-document.addEventListener('astro:page-load', () => {
-  navController?.abort();
-  navController = new AbortController();
-  const { signal } = navController;
-
+onPage((signal) => {
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
@@ -102,5 +98,3 @@ document.addEventListener('astro:page-load', () => {
     );
   }
 });
-
-document.addEventListener('astro:before-swap', () => navController?.abort());

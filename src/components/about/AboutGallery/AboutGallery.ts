@@ -1,10 +1,6 @@
-let galleryController: AbortController | undefined;
+import { onPage } from '../../../lib/interaction/on-page';
 
-document.addEventListener('astro:page-load', () => {
-  galleryController?.abort();
-  galleryController = new AbortController();
-  const { signal } = galleryController;
-
+onPage((signal) => {
   const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
   const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-open]'));
   if (!dialog || !tiles.length) return;

@@ -1,11 +1,8 @@
 /* Scroll-spy for the sidebar's active-category bar; an opened answer eases into view (lib/answer-into-view). */
 import '../../../lib/interaction/answer-into-view';
+import { onPage } from '../../../lib/interaction/on-page';
 
-let faqObserver: IntersectionObserver | undefined;
-
-document.addEventListener('astro:page-load', () => {
-  faqObserver?.disconnect();
-
+onPage((signal) => {
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-faq-nav-link]');
   const categories = document.querySelectorAll<HTMLElement>('[data-faq-category]');
 
@@ -16,7 +13,7 @@ document.addEventListener('astro:page-load', () => {
       });
     };
 
-    faqObserver = new IntersectionObserver(
+    const faqObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) setActive(entry.target.id);
@@ -25,6 +22,7 @@ document.addEventListener('astro:page-load', () => {
       { rootMargin: '-140px 0px -70% 0px' },
     );
 
-    categories.forEach((category) => faqObserver!.observe(category));
+    categories.forEach((category) => faqObserver.observe(category));
+    signal.addEventListener('abort', () => faqObserver.disconnect());
   }
 });

@@ -51,29 +51,34 @@
   clip-path: inset(-1rem -4rem -8rem -4rem);
 }
 
-/* Width comes from the grid cell, height from the ratio. */
+/* Width comes from the grid cell, height from the ratio. The card (the list item) lays out and
+   scroll-reveals; the hover lift is on the link inside it. Keeping the two on separate elements
+   means the reveal and the lift never animate the same properties of one element, which made the
+   card blink on iPhones. */
 .home-services .home-services-card {
   position: relative;
   aspect-ratio: 288 / 380;
   isolation: isolate;
-  /* Shared by the row's entrance and the hover lift. */
-  transition:
-    opacity var(--duration-slow) var(--ease-in-out),
-    transform var(--duration-slow) var(--ease-out),
-    box-shadow var(--duration-slow) var(--ease-in-out);
 }
 
 .home-services .home-services-card:hover,
 .home-services .home-services-card:focus-within {
-  transform: scale(1.05);
   z-index: 2;
-  box-shadow: var(--shadow-lifted);
 }
 
 .home-services .home-services-card a {
   display: block;
   height: 100%;
   position: relative;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-in-out);
+}
+
+.home-services .home-services-card:hover a,
+.home-services .home-services-card:focus-within a {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-lifted);
 }
 
 /* Hairline between tiles so adjacent photos don't bleed together. */
@@ -203,10 +208,7 @@
     min-width: 0;
     aspect-ratio: auto;
     height: clamp(24rem, 32vw, 30rem); /* the card row's own height, scaled with the screen */
-    transition:
-      flex-grow var(--card-dur) var(--card-ease),
-      opacity var(--duration-entrance) var(--ease-out),
-      transform var(--duration-entrance) var(--ease-out);
+    transition: flex-grow var(--card-dur) var(--card-ease);
     overflow: hidden;
   }
 
@@ -214,8 +216,8 @@
     flex-grow: 2.67;
   }
 
-  .home-services .home-services-card:hover,
-  .home-services .home-services-card:focus-within {
+  .home-services .home-services-card:hover a,
+  .home-services .home-services-card:focus-within a {
     transform: none;
     box-shadow: none;
   }
@@ -330,8 +332,8 @@
     box-shadow: none;
   }
 
-  .home-services .home-services-card:hover,
-  .home-services .home-services-card:focus-within {
+  .home-services .home-services-card:hover a,
+  .home-services .home-services-card:focus-within a {
     transform: none;
   }
 
@@ -343,13 +345,14 @@
 @media (prefers-reduced-motion: reduce) {
   .home-services-card-arrow,
   .home-services-card-scrim,
-  .home-services .home-services-card {
+  .home-services .home-services-card,
+  .home-services .home-services-card a {
     transition: none;
   }
 
   /* The scale is the motion; the shadow alone still says "hovered" without it. */
-  .home-services .home-services-card:hover,
-  .home-services .home-services-card:focus-within {
+  .home-services .home-services-card:hover a,
+  .home-services .home-services-card:focus-within a {
     transform: none;
   }
 }

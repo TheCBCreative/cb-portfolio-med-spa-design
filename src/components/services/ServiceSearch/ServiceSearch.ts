@@ -1,4 +1,5 @@
 /* ServiceSearch behavior: the treatment and concern search field. */
+import { onPage } from '../../../lib/interaction/on-page';
 
 interface Entry {
   kind: 'treatment' | 'concern';
@@ -18,7 +19,7 @@ const normalize = (s: string) =>
     .replace(/[®©™]/g, '')
     .toLowerCase();
 
-function initSearch(box: HTMLElement) {
+function initSearch(box: HTMLElement, signal: AbortSignal) {
   const input = box.querySelector<HTMLInputElement>('[data-service-search-input]');
   const list = box.querySelector<HTMLUListElement>('[data-service-search-results]');
   const status = box.querySelector<HTMLElement>('[data-service-search-status]');
@@ -168,21 +169,20 @@ function initSearch(box: HTMLElement) {
   });
 
   // Close when focus or a click lands outside the search box.
-  document.addEventListener('click', (ev) => {
-    if (!box.isConnected) return;
-    if (!box.contains(ev.target as Node)) close();
-  });
+  document.addEventListener(
+    'click',
+    (ev) => {
+      if (!box.contains(ev.target as Node)) close();
+    },
+    { signal },
+  );
   box.addEventListener('focusout', (ev) => {
     if (!box.contains(ev.relatedTarget as Node | null)) close();
   });
 }
 
-function init() {
+onPage((signal) => {
   document.querySelectorAll<HTMLElement>('[data-service-search]').forEach((box) => {
-    if (box.classList.contains('service-search-ready')) return;
-    initSearch(box);
-    box.classList.add('service-search-ready');
+    initSearch(box, signal);
   });
-}
-
-document.addEventListener('astro:page-load', init);
+});

@@ -1,9 +1,8 @@
-let teamController: AbortController | undefined;
+import { onPage } from '../../../lib/interaction/on-page';
 
-document.addEventListener('astro:page-load', () => {
-  teamController?.abort();
-  teamController = new AbortController();
-  const { signal } = teamController;
+onPage((signal) => {
+  // Leaving with a bio open must not leave the next page unable to scroll.
+  signal.addEventListener('abort', () => document.documentElement.classList.remove('is-scroll-locked'));
 
   const panels = document.querySelectorAll<HTMLElement>('.about-team-grid-panel');
   const overlays = document.querySelectorAll<HTMLElement>('.about-team-grid-overlay');
@@ -117,9 +116,4 @@ document.addEventListener('astro:page-load', () => {
     },
     { signal },
   );
-});
-
-document.addEventListener('astro:before-swap', () => {
-  teamController?.abort();
-  document.documentElement.classList.remove('is-scroll-locked');
 });

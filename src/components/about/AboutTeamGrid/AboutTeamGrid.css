@@ -168,10 +168,9 @@
     min-width: 0;
     aspect-ratio: auto;
     height: clamp(28rem, 36vw, 36rem); /* the panel row's own height, scaled with the screen */
-    transition:
-      flex-grow var(--duration-slow) var(--ease-in-out),
-      opacity var(--duration-entrance) var(--ease-out),
-      transform var(--duration-entrance) var(--ease-out);
+    /* Only the width: the scroll reveal is an animation (animations.css), and repeating its
+       properties here would have two effects driving one element. */
+    transition: flex-grow var(--duration-slow) var(--ease-in-out);
   }
 
   .about-team-grid-panel.is-hovered,

@@ -14,7 +14,11 @@ import { returnFocus } from '../../../lib/interaction/return-focus';
 import { watchTabInk } from '../../../lib/interaction/tab-ink';
 import { watchTabFade } from '../../../lib/interaction/tab-fade';
 
+/* Not lib/interaction/on-page: init() also runs mid-page, when the services overview (host.ts) adds
+   a borrowed view and re-scans, so it keeps its own controller and restarts on demand. It still
+   stops everything when the page is left, like onPage. */
 let ctrl: AbortController | null = null;
+document.addEventListener('astro:before-swap', () => ctrl?.abort());
 
 let hostTile: HTMLElement | null = null;
 
@@ -191,10 +195,10 @@ function init() {
     if (!list) return;
     const move =
       inkMoves.get(list) ??
-      watchTabInk(list, () => list.querySelector<HTMLElement>('[data-concern-view-tab][aria-selected="true"]'));
+      watchTabInk(list, () => list.querySelector<HTMLElement>('[data-concern-view-tab][aria-selected="true"]'), signal);
     inkMoves.set(list, move);
     move();
-    watchTabFade(list, move);
+    watchTabFade(list, move, signal);
   }
 
   function openPanel(view: HTMLElement, id: string, animate = true) {
