@@ -20,7 +20,7 @@
 
 .shape-tokens-bar {
   height: var(--space-sm);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-sm);
   background-color: var(--accent);
 }
 
@@ -64,6 +64,6 @@
 .shape-tokens-shadow {
   height: 7rem; /* as above */
   margin-bottom: var(--space-sm);
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-md);
   background-color: var(--bg);
 }

@@ -39,7 +39,7 @@ html:not(.js) .service-search {
   height: var(--service-search-h);
   padding: 0 var(--space-sm) 0 calc(var(--space-sm) * 2 + var(--service-search-icon));
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--bg);
   font: inherit;
   /* 16px minimum so iOS does not zoom the page on focus. */
@@ -52,7 +52,7 @@ html:not(.js) .service-search {
 }
 
 .service-search-input:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-color: var(--accent);
 }
@@ -71,7 +71,7 @@ html:not(.js) .service-search {
   overscroll-behavior: contain;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-card);
 }
 
@@ -109,7 +109,7 @@ html:not(.js) .service-search {
   margin-top: var(--space-2xs);
   padding: var(--space-sm);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--bg);
   font-size: var(--type-body);
   color: var(--text-muted);

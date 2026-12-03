@@ -22,26 +22,9 @@ export interface CtaColors {
 }
 
 export const THEMES = {
-  'veined-marble': {
-    onDark: false,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/veined-marble-desktop.webp',
-      mobile: '/images/textures/veined-marble-mobile.webp',
-    },
-  },
   'stone-solid': {
     onDark: false,
     background: { kind: 'solid', class: 'bg-stone' },
-  },
-  /* Flat brand colors with cream text (4.6:1 or better), for variety beside the textures. */
-  'walnut-solid': {
-    onDark: true,
-    background: { kind: 'solid', class: 'bg-walnut' },
-  },
-  'pine-solid': {
-    onDark: true,
-    background: { kind: 'solid', class: 'bg-pine' },
   },
   'stone-plaster': {
     /* Measured: cream text on the bare plaster is only ~2:1, dark ink is 4.6:1 or better. */
@@ -148,16 +131,7 @@ export const THEMES = {
       mobile: '/images/textures/taupe-plaster-mobile.webp',
     },
   },
-  /* Deep shades: cream text on cards, with the texture darkened just enough for 4.8:1 (measured on the mean). */
-  'walnut-plaster': {
-    onDark: true,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/walnut-plaster-desktop.webp',
-      mobile: '/images/textures/walnut-plaster-mobile.webp',
-    },
-    tile: { onDark: true, filter: 'brightness(0.92)' },
-  },
+  /* Deep shades: cream text on cards, with the texture darkened just enough for contrast (measured). */
   'pine-satin': {
     onDark: true,
     background: {
@@ -177,27 +151,7 @@ export const THEMES = {
       mobile: '/images/textures/forest-mist-mobile.webp',
       filter: 'brightness(0.5)',
     },
-    tile: { onDark: true, filter: 'brightness(0.72)', veil: 'color-mix(in srgb, var(--bg-inverse) 45%, transparent)' },
-  },
-  /* The same walnut plaster, dimmed further on cards. */
-  'walnut-plaster-dim': {
-    onDark: true,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/walnut-plaster-dim-desktop.webp',
-      mobile: '/images/textures/walnut-plaster-dim-mobile.webp',
-    },
-    tile: { onDark: true, filter: 'brightness(0.82)' },
-  },
-  'walnut-satin': {
-    onDark: true,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/walnut-satin-desktop.webp',
-      mobile: '/images/textures/walnut-satin-mobile.webp',
-    },
-    /* Satin highlights dropped cream labels to 3.1:1 on cards; same dimming the other deep textures use. */
-    tile: { onDark: true, filter: 'brightness(0.86)' },
+    tile: { onDark: true, filter: 'brightness(0.72)', veil: 'color-mix(in srgb, var(--scrim) 45%, transparent)' },
   },
 } as const satisfies Record<string, ThemeDef>;
 
@@ -231,9 +185,9 @@ export function tileSurface(def: ThemeDef): { onDark: boolean; filter?: string; 
 
 /* The primary CTA everywhere: solid at rest, sweeping to the primary hover color with an inverse label. */
 export const PRIMARY_CTA: CtaColors = {
-  borderColor: 'var(--button-primary-bg)',
+  borderColor: 'var(--accent)',
   textColor: 'var(--text-inverse)',
   fillColor: 'var(--button-primary-hover)',
   hoverTextColor: 'var(--text-inverse)',
-  bgColor: 'var(--button-primary-bg)',
+  bgColor: 'var(--accent)',
 };

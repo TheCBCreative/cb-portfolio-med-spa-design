@@ -82,7 +82,7 @@ html[data-page-flip-return] body > :not([data-page-flip-face]) {
   margin: 0;
   padding: var(--space-2xs) var(--space-xs);
   border-radius: var(--radius-pill);
-  background: var(--bg-inverse);
+  background: var(--accent);
   color: var(--text-inverse);
   font: 600 var(--type-body-sm) / 1.3 var(--sans);
   letter-spacing: 0.02em;
@@ -109,7 +109,7 @@ html[data-page-flip-return] body > :not([data-page-flip-face]) {
   max-width: min(420px, calc(100vw - var(--space-lg))); /* a short message, not a full form */
   padding: var(--space-xl);
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text);
 }

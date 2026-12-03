@@ -279,7 +279,7 @@
     display: block;
     font-size: var(--type-body-sm);
     line-height: 1.5;
-    color: var(--text-muted-inverse);
+    color: var(--text-inverse-soft);
   }
 
   /* Wrap between concerns, never inside one. */

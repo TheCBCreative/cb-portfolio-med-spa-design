@@ -103,7 +103,7 @@
   height: var(--tap-size);
   padding: 0;
   border: 1px solid var(--accent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: transparent;
   color: var(--accent);
   cursor: pointer;
@@ -131,7 +131,7 @@
   height: 8px;
   padding: var(--space-2xs);
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--accent);
   background-clip: content-box;
   opacity: 0.3;

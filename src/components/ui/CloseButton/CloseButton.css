@@ -15,13 +15,13 @@
 }
 
 .close-button:hover {
-  color: var(--accent-strong);
+  color: var(--text);
 }
 
 .close-button:focus-visible {
-  outline: 3px solid var(--focus-ring-strong);
+  outline: 3px solid var(--accent);
   outline-offset: -4px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 @media (prefers-reduced-motion: reduce) {

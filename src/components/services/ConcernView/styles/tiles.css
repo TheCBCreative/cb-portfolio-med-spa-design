@@ -79,7 +79,7 @@
 }
 
 .concern-view-tile[aria-expanded='true'] {
-  outline: 3px solid var(--focus-ring-strong);
+  outline: 3px solid var(--accent);
   outline-offset: 0;
 }
 

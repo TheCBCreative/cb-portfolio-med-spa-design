@@ -33,11 +33,8 @@
       { "text": "--text", "bg": "--bg-alt", "use": "Copy on quieter bands" },
       { "text": "--text-muted", "bg": "--bg-alt", "use": "Secondary copy on quieter bands" },
       { "text": "--accent-warm", "bg": "--bg-alt", "use": "Eyebrows on quieter bands" },
-      { "text": "--text-inverse", "bg": "--bg-inverse", "use": "Copy on dark surfaces" },
-      { "text": "--text-inverse-soft", "bg": "--bg-inverse", "use": "Secondary copy on dark surfaces" },
-      { "text": "--text-muted-inverse", "bg": "--bg-inverse", "use": "Muted copy on dark surfaces" },
-      { "text": "--text-inverse", "bg": "--bg-band", "use": "Call-to-action bands" },
-      { "text": "--text-inverse", "bg": "--button-primary-bg", "use": "Primary button at rest" },
+      { "text": "--text-inverse", "bg": "--accent", "use": "Copy on dark surfaces, buttons and call-to-action bands" },
+      { "text": "--text-inverse-soft", "bg": "--accent", "use": "Secondary and muted copy on dark surfaces" },
       { "text": "--text-inverse", "bg": "--button-primary-hover", "use": "Primary button on hover" }
     ]
   },
@@ -88,8 +85,8 @@
         "variant": "cream",
         "label": "Book a consultation",
         "href": "#book-now",
-        "surface": "pine-solid",
-        "use": "The action on a solid pine call-to-action band."
+        "surface": "pine-satin",
+        "use": "The action on a dark pine band."
       },
       {
         "variant": "light",

@@ -54,7 +54,7 @@
   gap: var(--space-md);
   padding: var(--space-2xl) var(--space-xl) var(--space-xl);
   border: 1px solid var(--border);
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-md);
   background: var(--bg);
   color: var(--text);
   text-align: center;
@@ -102,7 +102,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-strong);
+  color: var(--text);
 }
 
 .events-content-upcoming-info dd {
@@ -161,7 +161,7 @@
   padding: var(--space-lg);
   background: var(--bg-alt); /* stone, so the cards sit quietly on the marble rather than glare */
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
 }
 
 .events-content-past-date {

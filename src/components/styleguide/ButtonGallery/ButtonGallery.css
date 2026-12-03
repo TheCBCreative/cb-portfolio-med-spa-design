@@ -22,7 +22,7 @@
   margin-bottom: var(--space-xs);
   padding: var(--space-md);
   overflow: hidden;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-md);
 }
 
 .button-gallery-surface--page {

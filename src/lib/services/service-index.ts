@@ -251,7 +251,6 @@ export async function buildServiceIndex(pageTiles: PageTile[]) {
     const looks = tileLooks(
       inGroup.map((t) => ({ solid: t.solid, texture: t.texture, photo: t.image, photoKey: t.image?.src, pin: t.pin })),
       gridColumns(inGroup.length),
-      ['veined-marble'],
     );
     inGroup.forEach((t, i) => {
       t.theme = looks[i].theme;

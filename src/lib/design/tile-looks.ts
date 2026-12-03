@@ -9,15 +9,7 @@ const SOFT_POOL: ThemeName[] = [
   'taupe-plaster',
   'champagne-satin',
 ];
-export const ANCHOR_POOL: ThemeName[] = [
-  'forest-mist',
-  'pine-satin',
-  'sage-clay',
-  'walnut-satin',
-  'sage-plaster',
-  'walnut-plaster',
-  'walnut-plaster-dim',
-];
+export const ANCHOR_POOL: ThemeName[] = ['forest-mist', 'pine-satin', 'sage-clay', 'sage-plaster'];
 const RARE_POOL: ThemeName[] = ['cream-swirl', 'cream-marble'];
 /* One non-photo card in this many takes a rare look. */
 const RARE_EVERY = 16;
@@ -48,7 +40,7 @@ export interface TileLook<P> {
 /**
  * @param tiles one entry per tile, in grid order
  * @param cols  columns the grid shows at desktop width; a short last row is centered, as in the CSS
- * @param avoid looks not to use on this grid, e.g. veined marble on a veined-marble page, or the texture of the band above
+ * @param avoid looks not to use on this grid, e.g. the texture of the band above
  */
 export function tileLooks<P>(tiles: TileInput<P>[], cols: number, avoid: ThemeName[] = []): TileLook<P>[] {
   const n = tiles.length;
@@ -109,7 +101,7 @@ export function tileLooks<P>(tiles: TileInput<P>[], cols: number, avoid: ThemeNa
       const near = i - j <= 2 || (row[j] === row[i] - 1 && Math.abs(x[j] - x[i]) <= 2);
       if (near && !isPhoto[j]) {
         touching.add(looks[j].theme);
-        if (heavy.has(looks[j].theme) || looks[j].theme === 'walnut-solid') heavyNear = true;
+        if (heavy.has(looks[j].theme)) heavyNear = true;
       }
     }
     const pinned = tile.pin && ok(tile.pin) && !touching.has(tile.pin) ? tile.pin : undefined;

@@ -77,6 +77,6 @@
 .concern-view-tab:focus-visible,
 .concern-view-back:focus-visible,
 .concern-view-panel-close:focus-visible {
-  outline: 3px solid var(--focus-ring-strong);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }

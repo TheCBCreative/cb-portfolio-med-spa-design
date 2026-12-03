@@ -2,9 +2,9 @@
 
    Colors come in two layers:
    1. Palette: raw named colors. Re-theme by changing these values.
-   2. Roles: what a color is for (--bg, --text, --accent, --focus-ring …), each pointing at the palette.
+   2. Roles: what a color is for (--bg, --text, --accent …), each pointing at the palette.
    Components use roles, never palette names, so a role can move to another color in one place.
-   The exceptions are the .bg-stone / .bg-walnut / .bg-pine theme fills below, which are named for their color.
+   The exception is the .bg-stone theme fill below, which is named for its color.
 
    Type: a small shared scale lives here. A size only one component uses stays in that component.
 
@@ -12,9 +12,8 @@
    /styleguide/, so they aren't repeated in comments here. */
 
 :root {
-  /* Palette: four brand colors and five warm neutrals. Overlays and shadows reuse charcoal. */
+  /* Palette: three brand colors and five warm neutrals. Overlays and shadows reuse charcoal. */
   --pine: #2f4a3c;
-  --pine-deep: #1c2e25;
   --moss: #4f7461; /* primary button hover */
   --walnut: #5e3f2b;
   --cream: #f4f2ee;
@@ -26,27 +25,19 @@
   /* Roles: surfaces */
   --bg: var(--cream); /* page, cards, panels, inputs */
   --bg-alt: var(--stone); /* quieter bands and hovered rows */
-  --bg-band: var(--pine); /* call-to-action bands */
-  --bg-inverse: var(--pine-deep);
   --scrim: var(--charcoal); /* only translucent: photo overlays, the nav scrim and shadows, via color-mix() */
 
   /* Roles: text */
-  --text: var(--charcoal); /* also the ink for translucent dividers on light surfaces */
+  --text: var(--charcoal); /* also hovered links, and the ink for translucent dividers on light surfaces */
   --text-muted: var(--warm-gray); /* secondary copy, captions and meta */
   --text-inverse: var(--cream); /* text, lines and marks on dark surfaces and photos */
-  --text-inverse-soft: var(--stone); /* secondary text on dark surfaces and photos */
-  --text-muted-inverse: var(--sand); /* muted text on dark surfaces */
+  --text-inverse-soft: var(--stone); /* secondary and muted text on dark surfaces and photos */
 
   /* Roles: lines, accents, buttons, focus */
   --border: var(--sand); /* hairlines, dividers, card outlines */
-  --accent: var(--pine); /* links, icons, active tabs, outline buttons */
-  --accent-strong: var(--pine-deep); /* hover and emphasis */
+  --accent: var(--pine); /* links, icons, active tabs, buttons, dark surfaces and focus rings */
   --accent-warm: var(--walnut); /* eyebrows, numerals, warm rules */
-  --button-primary-bg: var(--pine);
   --button-primary-hover: var(--moss);
-  --focus-ring: var(--pine);
-  --focus-ring-strong: var(--pine-deep); /* 3px rings on tabs, tiles and close buttons */
-  --focus-ring-inverse: var(--cream); /* on dark surfaces */
 
   /* Fonts */
   --serif: 'Instrument Serif', Georgia, serif;
@@ -93,11 +84,12 @@
   --fade-tuck: var(--space-xl); /* how much of a fade between sections reads as space: see [data-after-fade] */
 
   /* Radii */
-  --radius-sharp: 2px;
-  --radius: 4px;
-  --radius-tile: 8px;
-  --radius-photo: 0.75rem; /* soft corners on photography (About team and gallery) */
-  --radius-pill: 20px;
+  /* Corners: two sizes and three shapes. Stylelint rejects raw values in border-radius elsewhere. */
+  --radius-sm: 4px; /* buttons, fields, tags, small details */
+  --radius-md: 8px; /* cards, tiles, panels and photos */
+  --radius-pill: 20px; /* badges and pills */
+  --radius-round: 50%; /* circles: icon buttons, dots, avatars */
+  --radius-arch: 999px 999px 0 0; /* the arched photo frames */
 
   /* Shadows */
   --shadow-elevated: 0 4px 4px color-mix(in srgb, var(--scrim) 25%, transparent);
@@ -333,18 +325,10 @@ h4 {
 
 /* Shared section utilities */
 
-/* Solid theme fills, named in lib/background-themes.ts (stone-solid, walnut-solid,
-   pine-solid) and applied to tiles and sections. */
+/* The solid theme fill, named in lib/design/background-themes.ts (stone-solid) and applied to tiles
+   and sections. */
 .bg-stone {
   background-color: var(--stone);
-}
-
-.bg-walnut {
-  background-color: var(--walnut);
-}
-
-.bg-pine {
-  background-color: var(--pine);
 }
 
 /* Separator between inline items (concern lists, contact line, post meta): a short
@@ -473,7 +457,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -488,7 +472,7 @@ select:focus-visible,
   top: -100%;
   left: var(--space-sm);
   z-index: var(--z-top);
-  background: var(--bg-inverse);
+  background: var(--accent);
   color: var(--text-inverse);
   padding: var(--space-2xs) var(--space-md);
   font-size: var(--type-body);

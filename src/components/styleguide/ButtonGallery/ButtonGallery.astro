@@ -42,9 +42,7 @@ const paletteName = (role: string) =>
     .find((r) => r.name === role)!
     .points.slice(2);
 const notesText = notes.map((n) =>
-  n
-    .replace('{primaryBg}', paletteName('--button-primary-bg'))
-    .replace('{primaryHover}', paletteName('--button-primary-hover')),
+  n.replace('{primaryBg}', paletteName('--accent')).replace('{primaryHover}', paletteName('--button-primary-hover')),
 );
 ---
 

@@ -51,7 +51,7 @@
   overflow: hidden;
   padding: var(--space-lg);
   text-align: left;
-  border-radius: var(--radius-photo);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-lifted);
 }
 
@@ -62,7 +62,7 @@
       color-mix(in srgb, var(--scrim) 12%, transparent),
       color-mix(in srgb, var(--scrim) 12%, transparent)
     ),
-    var(--bg-inverse) url('/images/textures/pine-satin-mobile.webp') center / cover no-repeat;
+    var(--accent) url('/images/textures/pine-satin-mobile.webp') center / cover no-repeat;
 }
 
 @media (min-width: 768px) {
@@ -231,7 +231,7 @@
 }
 
 .membership-tiers-faq:hover {
-  color: var(--accent-strong);
+  color: var(--text);
 }
 
 @media (max-width: 767px) {
@@ -279,7 +279,7 @@
   }
 
   .membership-tiers-tab:focus-visible {
-    outline: 3px solid var(--focus-ring-strong);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -296,7 +296,7 @@
       0 8px 16px color-mix(in srgb, var(--scrim) 16%, transparent);
     gap: var(--space-sm);
     padding: var(--space-lg);
-    border-radius: var(--radius-photo);
+    border-radius: var(--radius-md);
   }
 
   .membership-tiers-card.is-active {

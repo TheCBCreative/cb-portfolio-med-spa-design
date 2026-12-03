@@ -17,7 +17,7 @@
   text-align: left;
   overflow: hidden;
   isolation: isolate;
-  background: var(--bg-inverse);
+  background: var(--scrim);
   /* Dissolve the foot zone into the marble page behind it, so there's no hard
      edge where the hero ends. Starts exactly at the info strip's bottom edge
      (the strip ends --hero-home-foot above the hero's), so no strip row fades. */

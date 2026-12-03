@@ -17,7 +17,7 @@
 .contrast-badge-level {
   padding: 2px var(--space-2xs);
   border: 1px solid var(--accent);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-sm);
   font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.12em;

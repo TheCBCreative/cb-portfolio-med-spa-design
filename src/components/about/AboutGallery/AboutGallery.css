@@ -24,7 +24,7 @@
   background: none;
   cursor: zoom-in;
   aspect-ratio: 413 / 300;
-  border-radius: var(--radius-photo);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -92,13 +92,13 @@
   max-width: 100%;
   max-height: calc(100dvh - 8rem); /* leaves room for the dialog padding and the photo count */
   object-fit: contain;
-  border-radius: var(--radius-photo);
+  border-radius: var(--radius-md);
 }
 
 .about-gallery-lightbox-count {
   font-size: var(--type-body-sm);
   letter-spacing: 0.2em;
-  color: var(--text-muted-inverse);
+  color: var(--text-inverse-soft);
 }
 
 .about-gallery-lightbox-nav {

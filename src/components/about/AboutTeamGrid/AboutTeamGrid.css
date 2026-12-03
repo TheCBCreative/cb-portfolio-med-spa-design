@@ -16,7 +16,7 @@
 .about-team-grid-panel {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius-photo);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -136,7 +136,7 @@
 .about-team-grid-hover-bio {
   font-size: var(--type-body-sm);
   line-height: 1.6;
-  color: var(--text-muted-inverse);
+  color: var(--text-inverse-soft);
 }
 
 .about-team-grid-hover-bio p {
@@ -349,14 +349,14 @@
     width: 24px; /* short rule under the name */
     height: 1px;
     margin: var(--space-2xs) 0;
-    background: var(--text-muted-inverse);
+    background: var(--text-inverse-soft);
   }
 
   .about-team-grid-overlay-bio {
     max-width: 52ch; /* tablet: wide, short block so the open bio stays close to the row's height */
     font-size: var(--type-body);
     line-height: 1.7;
-    color: var(--text-muted-inverse);
+    color: var(--text-inverse-soft);
   }
 
   .about-team-grid-overlay-bio p {

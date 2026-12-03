@@ -47,7 +47,7 @@
   margin: 0;
   overflow: hidden;
   border: 6px solid var(--bg);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-sm);
 }
 
 .home-intro-detail img,
@@ -64,7 +64,7 @@
   width: 72%;
   aspect-ratio: 17 / 28;
   overflow: hidden;
-  border-radius: 999px 999px 0 0;
+  border-radius: var(--radius-arch);
 }
 
 .home-intro-photo {

@@ -9,7 +9,7 @@
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--cta-border);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   padding-inline: var(--space-md);
   padding-block: var(--space-xs);
   font-family: var(--sans);

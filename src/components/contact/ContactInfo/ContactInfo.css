@@ -41,7 +41,7 @@
   grid-row: 1 / span 3;
   align-self: start;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -129,7 +129,7 @@
   width: var(--icon-button);
   height: var(--icon-button);
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   color: var(--text);
   transition:
     background var(--duration-quick) var(--ease-in-out),

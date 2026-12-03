@@ -10,7 +10,7 @@
   margin-inline: auto;
   max-width: var(--max-w);
   padding: var(--space-lg) var(--space-md);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--bg-alt);
   display: flex;
   flex-direction: column;
@@ -49,7 +49,7 @@
   font-family: var(--sans);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent-strong);
+  color: var(--text);
 }
 
 /* font-family/font-size set directly — same cascade-layers note as the treatment list's row names. */
@@ -114,7 +114,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-strong);
+  color: var(--text);
   text-decoration: underline;
   text-underline-offset: 6px;
 }

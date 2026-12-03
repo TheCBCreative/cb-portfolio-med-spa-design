@@ -38,7 +38,7 @@
 }
 
 .concern-grid-all:hover {
-  color: var(--accent-strong);
+  color: var(--text);
   text-decoration: underline;
 }
 

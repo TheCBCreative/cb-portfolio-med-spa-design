@@ -19,7 +19,7 @@
   gap: var(--space-lg);
   /* The top padding clears the close button (top: space-2xs). */
   padding: calc(var(--space-2xs) + var(--tap-size) + var(--space-2xs)) var(--space-md) var(--space-lg);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--bg);
   box-shadow: var(--shadow-card);
   scroll-margin-top: calc(var(--nav-h) + var(--space-sm));
@@ -99,7 +99,7 @@
 }
 
 .concern-view-panel-close:hover {
-  color: var(--accent-strong);
+  color: var(--text);
 }
 
 .concern-view-panel-title {
@@ -132,7 +132,7 @@
 }
 
 .concern-view-panel-related a {
-  color: var(--accent-strong);
+  color: var(--text);
 }
 
 .concern-view-panel-side {
@@ -144,7 +144,7 @@
 .concern-view-box {
   padding: var(--space-md);
   border: 1px solid color-mix(in srgb, var(--accent-warm) 30%, transparent);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--bg);
 }
 
@@ -212,7 +212,7 @@
 
 .concern-view-mark {
   margin-left: 2px;
-  color: var(--accent-strong);
+  color: var(--text);
 }
 
 .concern-view-notes {
@@ -226,7 +226,7 @@
 .concern-view-faq {
   margin-block: var(--space-sm);
   padding: var(--space-md);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--accent-warm);
   color: var(--text-inverse);
 }

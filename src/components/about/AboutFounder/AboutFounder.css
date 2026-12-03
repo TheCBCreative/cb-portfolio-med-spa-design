@@ -72,7 +72,7 @@
   align-self: stretch;
   display: flex;
   /* The arch from the homepage's "why us" photo. */
-  border-radius: 999px 999px 0 0;
+  border-radius: var(--radius-arch);
   overflow: hidden;
 }
 

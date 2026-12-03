@@ -12,7 +12,7 @@
   gap: var(--space-3xs);
   padding: var(--space-md);
   border: 1px solid var(--border);
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-md);
 }
 
 .type-scale-family-sample {

@@ -54,10 +54,11 @@
       {
         "/^(padding|margin|inset|gap|row-gap|column-gap|top|right|bottom|left)(-|$)/": [
           "/(?<![\\w.])(?!(?:0+(?:\\.0+)?|[12])px\\b)(?!0+(?:\\.0+)?rem\\b)(?:\\d+\\.?\\d*|\\.\\d+)(?:px|rem)\\b/"
-        ]
+        ],
+        "/^border(-[a-z]+)*-radius$/": ["/\\d(?:px|rem|em|%)?\\b(?<!\\b0)/"]
       },
       {
-        "message": "Use a spacing token (or calc() of tokens) from design-system.css, not a raw px/rem length. Only 0 and 1–2px hairlines are allowed."
+        "message": "Use a token from design-system.css (a spacing token, or a --radius-* token for corners), not a raw value. Only 0 and 1–2px hairline spacing are allowed."
       }
     ],
     "custom-property-pattern": null,

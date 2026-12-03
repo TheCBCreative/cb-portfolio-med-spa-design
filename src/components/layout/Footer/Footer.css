@@ -83,7 +83,7 @@
   width: var(--icon-button);
   height: var(--icon-button);
   border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   color: var(--text);
   transition:
     background var(--duration-quick) var(--ease-in-out),

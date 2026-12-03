@@ -10,9 +10,9 @@
   max-width: var(--max-w);
   margin-inline: auto;
   padding: var(--space-lg) var(--space-md);
-  background: var(--bg-band);
+  background: var(--accent);
   color: var(--text-inverse);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
 }
 
 .consultation-band-eyebrow {
@@ -47,7 +47,7 @@
 }
 
 .consultation-band-cta:focus-visible {
-  outline-color: var(--focus-ring-inverse);
+  outline-color: var(--text-inverse);
 }
 
 /* Marble tone: no panel; centered dark type straight on the page's marble. It closes a page,
@@ -77,7 +77,7 @@
 }
 
 .consultation-band--marble .consultation-band-cta:focus-visible {
-  outline-color: var(--focus-ring-strong);
+  outline-color: var(--accent);
 }
 
 /* Stone tone: a pale panel, so it doesn't repeat a pine card beside it. */
@@ -95,7 +95,7 @@
 }
 
 .consultation-band--stone .consultation-band-cta:focus-visible {
-  outline-color: var(--focus-ring-strong);
+  outline-color: var(--accent);
 }
 
 @media (min-width: 768px) {

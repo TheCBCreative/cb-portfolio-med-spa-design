@@ -4,7 +4,7 @@
   list-style: none;
   background: var(--bg);
   overflow: hidden;
-  border-radius: var(--radius-photo);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-lifted);
 }
 

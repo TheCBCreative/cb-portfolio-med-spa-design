@@ -4,7 +4,7 @@
   min-height: var(--tap-size);
   padding: var(--space-sm) var(--space-lg);
   border: 1px solid var(--accent);
-  border-radius: var(--radius-sharp);
+  border-radius: var(--radius-sm);
   font-size: var(--type-body-sm);
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -14,7 +14,7 @@
 }
 
 .cta:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -22,7 +22,7 @@
 .cta--primary {
   --sweep-fill: var(--button-primary-hover);
   --sweep-text: var(--text-inverse);
-  background-color: var(--button-primary-bg);
+  background-color: var(--accent);
   color: var(--text-inverse);
 }
 
@@ -63,7 +63,7 @@
 .cta--ghost:focus-visible,
 .cta--light:focus-visible,
 .cta--cream:focus-visible {
-  outline-color: var(--focus-ring-inverse);
+  outline-color: var(--text-inverse);
 }
 
 .cta-short {

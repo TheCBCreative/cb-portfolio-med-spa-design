@@ -1,7 +1,7 @@
 {
   "$schema": "../../../.astro/collections/services.schema.json",
   "name": "Spa Facials",
-  "solid": "walnut-solid",
+  "solid": "stone-solid",
   "texture": "sage-plaster",
   "title": "Spa Facials",
   "order": 3,

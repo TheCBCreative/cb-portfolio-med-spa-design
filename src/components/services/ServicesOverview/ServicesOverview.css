@@ -223,7 +223,7 @@ html:has(.services-overview-ready) {
 .services-overview-tab:focus-visible,
 .services-overview-tab-go:focus-visible,
 .services-overview-tile:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -280,10 +280,10 @@ html:has(.services-overview-ready) {
   min-height: var(--tap-size);
   padding: 0 var(--space-md);
   border: 1px solid var(--accent);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   font-size: var(--type-body);
   font-weight: 500;
-  color: var(--accent-strong);
+  color: var(--text);
   text-decoration: none;
 }
 
