@@ -383,6 +383,19 @@ export const styleguidePage = defineCollection({
         contrast: z.string(),
         none: z.string(),
       }),
+      photo: z
+        .object({
+          name: z.string(),
+          src: z.string().describe('A photo from src/assets/images, as "/images/<file>".'),
+          alt: z
+            .string()
+            .describe('What the photo shows. Kept with every content photo; this one is a card background.'),
+          surface: z.string(),
+          ink: z.string(),
+          scrim: z.string(),
+          contrast: z.string(),
+        })
+        .describe('The photo tile shown after the themes: a tile with a subject photo instead of a theme.'),
     }),
     navLabel: z.string().describe('Screen-reader name for the section jump links.'),
     contrastLabels: z.object({

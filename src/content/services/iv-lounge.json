@@ -2,7 +2,7 @@
   "$schema": "../../../.astro/collections/services.schema.json",
   "name": "IV Lounge",
   "solid": "stone-solid",
-  "texture": "sage-clay",
+  "texture": "slate-clay",
   "title": "IV Lounge",
   "order": 5,
   "description": "IV drips and vitamin shots, mixed for your goals and given straight into a vein so nothing is lost to digestion.",

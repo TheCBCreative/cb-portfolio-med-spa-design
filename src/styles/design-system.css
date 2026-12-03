@@ -12,13 +12,12 @@
    /styleguide/, so they aren't repeated in comments here. */
 
 :root {
-  /* Palette: three brand colors and five warm neutrals. Overlays and shadows reuse charcoal. */
+  /* Palette: three brand colors and four warm neutrals. Overlays and shadows reuse charcoal. */
   --pine: #2f4a3c;
   --moss: #4f7461; /* primary button hover */
   --walnut: #5e3f2b;
   --cream: #f4f2ee;
   --stone: #e5e1d9;
-  --sand: #d2ccc1;
   --warm-gray: #5d5850;
   --charcoal: #211c18;
 
@@ -34,7 +33,9 @@
   --text-inverse-soft: var(--stone); /* secondary and muted text on dark surfaces and photos */
 
   /* Roles: lines, accents, buttons, focus */
-  --border: var(--sand); /* hairlines, dividers, card outlines */
+  /* A tint, not a color of its own: charcoal at 17% reads as a soft line on any surface (on cream it
+     matches the sand it replaced), where a solid line would vanish on a band of its own color. */
+  --border: color-mix(in srgb, var(--charcoal) 17%, transparent); /* hairlines, dividers, card outlines */
   --accent: var(--pine); /* links, icons, active tabs, buttons, dark surfaces and focus rings */
   --accent-warm: var(--walnut); /* eyebrows, numerals, warm rules */
   --button-primary-hover: var(--moss);

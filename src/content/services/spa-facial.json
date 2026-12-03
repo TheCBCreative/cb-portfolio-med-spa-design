@@ -2,7 +2,7 @@
   "$schema": "../../../.astro/collections/services.schema.json",
   "name": "Spa Facials",
   "solid": "stone-solid",
-  "texture": "sage-plaster",
+  "texture": "slate-plaster",
   "title": "Spa Facials",
   "order": 3,
   "description": "Facials, dermaplaning, and small extras from licensed estheticians, adjusted to your skin each visit.",
@@ -167,7 +167,7 @@
     {
       "slug": "relaxation-glow",
       "layout": "side-list",
-      "texture": "gel-swirl",
+      "texture": "stone-clay",
       "headline": "Relaxation & Everyday Glow",
       "description": "Some days call for a quick refresh, others for a full hour of massage and masks. Our facials come in both sizes and are always adjusted to your skin. Tell us what you're in the mood for and we'll take it from there.",
       "treatments": [

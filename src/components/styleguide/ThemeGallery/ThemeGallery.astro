@@ -1,6 +1,7 @@
 ---
 /* One card per theme in the registry, drawn by ui/Tile exactly as the service grids draw it,
-   with the contrast of its text measured at build time (lib/theme-contrast.ts). */
+   with the contrast of its text measured at build time (lib/theme-contrast.ts). A photo tile closes
+   the list: tiles can take a subject photo instead of a theme, and that look belongs here too. */
 
 import Tile from '../../ui/Tile/Tile.astro';
 import ContrastBadge from '../ContrastBadge/ContrastBadge.astro';
@@ -15,10 +16,12 @@ export interface Props {
   method: string;
   sample: { eyebrow: string; heading: string; body: string };
   labels: Record<'surface' | 'texture' | 'solid' | 'ink' | 'filter' | 'veil' | 'contrast' | 'none', string>;
+  /* The photo tile: its photo, and the copy for its spec rows. */
+  photo: { name: string; src: string; surface: string; ink: string; scrim: string; contrast: string };
   contrastLabels: Record<WcagLevel, string>;
 }
 
-const { method, sample, labels, contrastLabels } = Astro.props;
+const { method, sample, labels, photo, contrastLabels } = Astro.props;
 
 const themes = await Promise.all(
   THEME_NAMES.map(async (name) => {
@@ -74,5 +77,35 @@ const themes = await Promise.all(
         </div>
       </li>
     ))}
+    <li class="theme-gallery-item">
+      <Tile theme="stone-solid" photo={photo.src} class="theme-gallery-tile">
+        <span class="tile-eyebrow">{sample.eyebrow}</span>
+        <span class="tile-label">{sample.heading}</span>
+        <span class="tile-body">{sample.body}</span>
+      </Tile>
+      <div class="theme-gallery-info">
+        <h3 class="theme-gallery-name">{photo.name}</h3>
+        <dl class="theme-gallery-specs">
+          <div>
+            <dt>{labels.surface}</dt>
+            <dd>{photo.surface}</dd>
+          </div>
+          <div>
+            <dt>{labels.ink}</dt>
+            <dd>
+              <code>{photo.ink}</code>
+            </dd>
+          </div>
+          <div>
+            <dt>{labels.veil}</dt>
+            <dd>{photo.scrim}</dd>
+          </div>
+          <div>
+            <dt>{labels.contrast}</dt>
+            <dd>{photo.contrast}</dd>
+          </div>
+        </dl>
+      </div>
+    </li>
   </ul>
 </div>

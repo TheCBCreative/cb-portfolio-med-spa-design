@@ -20,6 +20,8 @@ export interface DesignSystem {
 const DECLARATION_OR_COMMENT = /\/\*([\s\S]*?)\*\/|(--[\w-]+)\s*:\s*([^;]+);/g;
 const HEX = /^#[0-9a-f]{3,6}$/i;
 const VAR = /^var\((--[\w-]+)\)$/;
+/* A role that is a palette color at part strength: color-mix(in srgb, var(--charcoal) 17%, transparent). */
+const TINT = /^color-mix\(in srgb, var\((--[\w-]+)\) (\d+)%, transparent\)$/;
 
 function parseBlock(body: string): Token[] {
   const tokens: Token[] = [];
@@ -63,12 +65,15 @@ export const tokensStartingWith = (ds: DesignSystem, prefix: string) =>
 /* Raw named colors: every token whose value is a hex literal. */
 export const palette = (ds: DesignSystem) => ds.tokens.filter((t) => HEX.test(t.value));
 
-/* Roles: tokens that point straight at a palette color, with the token they point to. */
-export function roles(ds: DesignSystem): (Token & { points: string })[] {
+/* Roles: tokens that point straight at a palette color, or at one as a tint (with its strength),
+   and the token they point to. */
+export function roles(ds: DesignSystem): (Token & { points: string; tint?: number })[] {
   const names = new Set(palette(ds).map((t) => t.name));
   return ds.tokens.flatMap((t) => {
-    const target = VAR.exec(t.value)?.[1];
-    return target && names.has(target) ? [{ ...t, points: target }] : [];
+    const direct = VAR.exec(t.value)?.[1];
+    if (direct && names.has(direct)) return [{ ...t, points: direct }];
+    const tint = TINT.exec(t.value);
+    return tint && names.has(tint[1]) ? [{ ...t, points: tint[1], tint: Number(tint[2]) }] : [];
   });
 }
 
@@ -76,7 +81,8 @@ export function roles(ds: DesignSystem): (Token & { points: string })[] {
 export function resolveColor(ds: DesignSystem, name: string): string {
   const { value } = token(ds, name);
   if (HEX.test(value)) return value;
-  const next = VAR.exec(value)?.[1];
+  // A tint resolves to the color it is a tint of.
+  const next = VAR.exec(value)?.[1] ?? TINT.exec(value)?.[1];
   if (!next) throw new Error(`${name} is not a plain color (${value})`);
   return resolveColor(ds, next);
 }

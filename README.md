@@ -23,8 +23,8 @@ background theme, with its contrast measured at build time.
   hair"), not a product name. Each service holds concerns, each concern leads to the treatments that
   address it, and search matches the words people actually type, so "botox" finds the wrinkle
   relaxer treatments.
-- **A token-based design system.** Colors come in two layers: an eight-color palette (three brand colors,
-  five warm neutrals) and roles that say what each color is for (`--bg-alt`, `--accent`,
+- **A token-based design system.** Colors come in two layers: a seven-color palette (three brand colors,
+  four warm neutrals) and roles that say what each color is for (`--bg-alt`, `--accent`,
   `--button-primary-hover`). Components only use roles, so a re-theme changes one file. Type is a
   10-step shared scale whose display and title sizes are fluid from phone to desktop.
 - **A style guide that can't drift.** [`/styleguide/`](src/pages/styleguide.astro) is generated from
@@ -200,20 +200,21 @@ first load is slower there than in the built site.
 
 ## Scripts
 
-| Command                      | What it does                                                   |
-| ---------------------------- | -------------------------------------------------------------- |
-| `npm run dev`                | Local dev server with hot reload                               |
-| `npm run build`              | Static build to `dist/`                                        |
-| `npm run preview`            | Serve the build locally                                        |
-| `npm test`                   | Unit tests, then a fresh build and the end-to-end tests        |
-| `npm run test:unit`          | Unit and content-integrity tests (Vitest)                      |
-| `npm run test:e2e`           | Build, then end-to-end tests on desktop and phone (Playwright) |
-| `npm run a11y`               | Axe audit of one page per template (run after a build)         |
-| `npm run lint`               | ESLint and Stylelint                                           |
-| `npm run format`             | Prettier                                                       |
-| `npm run check`              | Astro's type check, then a build                               |
-| `npm run images:phone-crops` | Re-cut the phone crops of the home hero photos                 |
-| `npm run docs:screenshots`   | Retake the README screenshots from the build                   |
+| Command                      | What it does                                                       |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`                | Local dev server with hot reload                                   |
+| `npm run build`              | Static build to `dist/`                                            |
+| `npm run preview`            | Serve the build locally                                            |
+| `npm test`                   | Unit tests, then a fresh build and the end-to-end tests            |
+| `npm run test:unit`          | Unit and content-integrity tests (Vitest)                          |
+| `npm run test:e2e`           | Build, then end-to-end tests on desktop and phone (Playwright)     |
+| `npm run a11y`               | Axe audit of one page per template (run after a build)             |
+| `npm run lint`               | ESLint and Stylelint                                               |
+| `npm run format`             | Prettier                                                           |
+| `npm run check`              | Astro's type check, then a build                                   |
+| `npm run images:phone-crops` | Re-cut the phone crops of the home hero photos                     |
+| `npm run docs:screenshots`   | Retake the README screenshots from the build                       |
+| `npm run images:recolor`     | Remake the recoloured textures (pine plaster, pine and stone clay) |
 
 ## Project structure
 
@@ -243,7 +244,7 @@ docs/           README screenshots
 
 ## Design system
 
-- **Tokens** (`src/styles/design-system.css`): an eight-color palette, the 11 roles that point at it
+- **Tokens** (`src/styles/design-system.css`): a seven-color palette, the 11 roles that point at it
   (overlays and shadows are a role on charcoal, not extra colors), a 10-step type scale, spacing,
   corners (two sizes, a pill, a circle and an arch), shadows and motion (durations, easings, stagger
   and travel distance). Stylelint rejects raw px/rem lengths in spacing properties and raw values in
@@ -251,8 +252,8 @@ docs/           README screenshots
   service page's stone band) is marked `data-after-fade` and moves up by `--fade-tuck`: the fade
   already reads as space, so without it that section's eyebrow sat noticeably lower than after any
   other section.
-- **Background themes** (`src/lib/design/background-themes.ts`): one registry of 14 solid and texture
-  backgrounds, every one of which appears on the site, each with the text color and any filter or wash it needs to keep that text at AA.
+- **Background themes** (`src/lib/design/background-themes.ts`): one registry of 13 solid and texture
+  backgrounds, each with the text color and any filter or wash it needs to keep that text at AA.
 - **Tile layout** (`src/lib/design/tile-looks.ts`): assigns looks to a grid of cards so that no two
   touching cards match, photo cards never sit side by side, and a pinned look wins when it can.
 - **Style guide** (`/styleguide/`): renders all of the above from the source, with contrast

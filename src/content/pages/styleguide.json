@@ -107,7 +107,7 @@
   "backgrounds": {
     "eyebrow": "Surfaces",
     "headline": "Background themes",
-    "intro": "Every theme in the registry, rendered by the same Tile component the service grids use, with its filter, veil and text color.",
+    "intro": "Every theme in the registry, rendered by the same Tile component the service grids use, with its filter, veil and text color. The last card is a photo tile: any tile can take a subject photo instead of a theme.",
     "method": "Solid themes compare two token colors. Texture themes are measured from the image's pixels after the card's filter and veil: the brightest 10% of the background under light text, the darkest 10% under dark text, on both the desktop and phone images, keeping the lower ratio.",
     "sample": {
       "eyebrow": "Advanced skin",
@@ -123,6 +123,15 @@
       "veil": "Veil",
       "contrast": "Contrast",
       "none": "none"
+    },
+    "photo": {
+      "name": "photo",
+      "src": "/images/people-client-glow.webp",
+      "alt": "A client resting with eyes closed, in soft light",
+      "surface": "Photo",
+      "ink": "--text-inverse",
+      "scrim": "Dark scrim",
+      "contrast": "Measured per photo in the end-to-end tests"
     }
   },
   "navLabel": "Style guide sections",

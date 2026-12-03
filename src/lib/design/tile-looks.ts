@@ -1,16 +1,17 @@
 import type { ThemeName } from './background-themes';
 
 /* The recipe. */
-const SOFT_POOL: ThemeName[] = [
-  'sage-satin',
-  'stone-plaster',
-  'sand-plaster',
-  'stone-satin',
-  'taupe-plaster',
-  'champagne-satin',
+const SOFT_POOL: ThemeName[] = ['sage-satin', 'stone-plaster', 'stone-clay', 'stone-satin'];
+export const ANCHOR_POOL: ThemeName[] = [
+  'forest-mist',
+  'pine-satin',
+  'slate-clay',
+  'pine-plaster',
+  'slate-plaster',
+  'walnut-plaster',
+  'pine-clay',
 ];
-export const ANCHOR_POOL: ThemeName[] = ['forest-mist', 'pine-satin', 'sage-clay', 'sage-plaster'];
-const RARE_POOL: ThemeName[] = ['cream-swirl', 'cream-marble'];
+const RARE_POOL: ThemeName[] = ['cream-marble'];
 /* One non-photo card in this many takes a rare look. */
 const RARE_EVERY = 16;
 const PATTERN = ['accent', 'soft', 'anchor', 'accent', 'soft'] as const;

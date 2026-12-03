@@ -14,7 +14,8 @@ const list = roles(designSystem).map((r) => ({ ...r, hex: resolveColor(designSys
       <span class="color-roles-text">
         <code class="color-roles-name">{r.name}</code>
         <span class="color-roles-points">
-          → <code>{r.points}</code> · {r.hex.toUpperCase()}
+          → <code>{r.points}</code>
+          {r.tint ? ` at ${r.tint}%` : ''} · {r.hex.toUpperCase()}
         </span>
       </span>
     </li>

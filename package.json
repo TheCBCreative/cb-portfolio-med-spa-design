@@ -22,7 +22,8 @@
     "test:unit": "vitest run",
     "test:e2e": "npm run build && playwright test",
     "images:phone-crops": "node scripts/phone-crops.mjs",
-    "docs:screenshots": "node scripts/readme-screenshots.mjs"
+    "docs:screenshots": "node scripts/readme-screenshots.mjs",
+    "images:recolor": "node scripts/recolor-textures.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

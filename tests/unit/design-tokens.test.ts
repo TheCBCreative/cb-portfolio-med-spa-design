@@ -70,8 +70,10 @@ describe('parseDesignSystem', () => {
 });
 
 describe('the real design system', () => {
-  it('has an eight-color palette, a 10-step type scale, and every role resolves', () => {
-    expect(palette(designSystem)).toHaveLength(8);
+  it('has a seven-color palette, a 10-step type scale, and every role resolves', () => {
+    expect(palette(designSystem)).toHaveLength(7);
+    // The border is charcoal as a tint, not a color of its own.
+    expect(roles(designSystem).find((r) => r.name === '--border')).toMatchObject({ points: '--charcoal', tint: 17 });
     expect(tokensStartingWith(designSystem, '--type-')).toHaveLength(10);
     for (const role of roles(designSystem)) expect(resolveColor(designSystem, role.name)).toMatch(/^#/);
   });

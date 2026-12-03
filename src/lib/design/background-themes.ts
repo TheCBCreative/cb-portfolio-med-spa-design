@@ -22,58 +22,14 @@ export interface CtaColors {
 }
 
 export const THEMES = {
-  'stone-solid': {
-    onDark: false,
-    background: { kind: 'solid', class: 'bg-stone' },
-  },
-  'stone-plaster': {
-    /* Measured: cream text on the bare plaster is only ~2:1, dark ink is 4.6:1 or better. */
+  /* In color order, as the style guide shows them: whites and creams, greys, greens, browns.
+     Whites and creams: dark ink on the bare texture. */
+  'cream-marble': {
     onDark: false,
     background: {
       kind: 'texture',
-      desktop: '/images/textures/stone-plaster-desktop.webp',
-      mobile: '/images/textures/stone-plaster-mobile.webp',
-    },
-  },
-  /* Sage version of stone-plaster: same layout, its own texture. */
-  'sage-plaster': {
-    onDark: false /* dark ink: 5.4:1 or better on the bare texture (cream would be ~2.4:1) */,
-    background: {
-      kind: 'texture',
-      /* Shown as photographed: no brightness filter and no scrim. */
-      desktop: '/images/textures/sage-plaster-desktop.webp',
-      mobile: '/images/textures/sage-plaster-mobile.webp',
-    },
-    /* White text pops better on the sage cards; darkened just enough for 4.5:1 (measured). */
-    tile: { onDark: true, filter: 'brightness(0.42)' } /* demo: light sage needs a deeper darken for cream text */,
-  },
-  'sage-clay': {
-    onDark: false,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/sage-clay-desktop.webp',
-      mobile: '/images/textures/sage-clay-mobile.webp',
-    },
-    /* Same as sage plaster; a bit darker because the clay has bright ridges. */
-    tile: { onDark: true, filter: 'brightness(0.42)' } /* demo: light sage needs a deeper darken for cream text */,
-  },
-  /* Cream and clear gel with a honey tint: hydration, glow, recovery. */
-  'gel-swirl': {
-    onDark: false,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/gel-swirl-desktop.webp',
-      mobile: '/images/textures/gel-swirl-mobile.webp',
-    },
-    /* Cards only: a light cream wash calms the gloss behind the label. */
-    tile: { veil: 'color-mix(in srgb, var(--bg) 40%, transparent)' },
-  },
-  'cream-swirl': {
-    onDark: false,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/cream-swirl-desktop.webp',
-      mobile: '/images/textures/cream-swirl-mobile.webp',
+      desktop: '/images/textures/cream-marble-desktop.webp',
+      mobile: '/images/textures/cream-marble-mobile.webp',
     },
     /* Cards only: a light cream wash calms the gloss behind the label. */
     tile: { veil: 'color-mix(in srgb, var(--bg) 40%, transparent)' },
@@ -88,23 +44,25 @@ export const THEMES = {
     /* A soft cream wash flattens the satin's glossy highlights behind the text. */
     tile: { veil: 'color-mix(in srgb, var(--bg) 28%, transparent)' },
   },
-  'cream-marble': {
+  'stone-clay': {
     onDark: false,
     background: {
       kind: 'texture',
-      desktop: '/images/textures/cream-marble-desktop.webp',
-      mobile: '/images/textures/cream-marble-mobile.webp',
+      desktop: '/images/textures/stone-clay-desktop.webp',
+      mobile: '/images/textures/stone-clay-mobile.webp',
     },
-    /* Cards only: a light cream wash calms the gloss behind the label. */
-    tile: { veil: 'color-mix(in srgb, var(--bg) 40%, transparent)' },
   },
-  /* Light shades: dark ink measured 4.7:1 or better on the bare texture, no filter or scrim. */
-  'champagne-satin': {
+  'stone-solid': {
+    onDark: false,
+    background: { kind: 'solid', class: 'bg-stone' },
+  },
+  'stone-plaster': {
+    /* Measured: cream text on the bare plaster is only ~2:1, dark ink is 4.6:1 or better. */
     onDark: false,
     background: {
       kind: 'texture',
-      desktop: '/images/textures/champagne-satin-desktop.webp',
-      mobile: '/images/textures/champagne-satin-mobile.webp',
+      desktop: '/images/textures/stone-plaster-desktop.webp',
+      mobile: '/images/textures/stone-plaster-mobile.webp',
     },
   },
   'sage-satin': {
@@ -115,23 +73,36 @@ export const THEMES = {
       mobile: '/images/textures/sage-satin-mobile.webp',
     },
   },
-  'sand-plaster': {
+  /* Greys: a pale grey-green as photographed; on cards they are darkened to take cream text. */
+  'slate-plaster': {
+    onDark: false /* dark ink: 5.4:1 or better on the bare texture (cream would be ~2.4:1) */,
+    background: {
+      kind: 'texture',
+      /* Shown as photographed: no brightness filter and no scrim. */
+      desktop: '/images/textures/slate-plaster-desktop.webp',
+      mobile: '/images/textures/slate-plaster-mobile.webp',
+    },
+    /* White text pops better on the slate cards; darkened just enough for 4.5:1 (measured). */
+    tile: {
+      onDark: true,
+      filter: 'brightness(0.42)',
+    } /* demo: the pale plaster needs a deeper darken for cream text */,
+  },
+  'slate-clay': {
     onDark: false,
     background: {
       kind: 'texture',
-      desktop: '/images/textures/sand-plaster-desktop.webp',
-      mobile: '/images/textures/sand-plaster-mobile.webp',
+      desktop: '/images/textures/slate-clay-desktop.webp',
+      mobile: '/images/textures/slate-clay-mobile.webp',
     },
+    /* Same as slate plaster; a bit darker because the clay has bright ridges. */
+    tile: {
+      onDark: true,
+      filter: 'brightness(0.42)',
+    } /* demo: the pale plaster needs a deeper darken for cream text */,
   },
-  'taupe-plaster': {
-    onDark: false,
-    background: {
-      kind: 'texture',
-      desktop: '/images/textures/taupe-plaster-desktop.webp',
-      mobile: '/images/textures/taupe-plaster-mobile.webp',
-    },
-  },
-  /* Deep shades: cream text on cards, with the texture darkened just enough for contrast (measured). */
+  /* Greens. Pine plaster and pine clay are recoloured from the slate ones (scripts/recolor-textures.mjs),
+     as is stone clay above. Forest mist is a photo used as a texture. */
   'pine-satin': {
     onDark: true,
     background: {
@@ -141,8 +112,22 @@ export const THEMES = {
     },
     tile: { onDark: true, filter: 'brightness(0.88)' },
   },
-  /* Evergreen ridges in fog (the retired home hero photo). Bright fog at the top, so cards
-     darken it and lay a pine wash over it for cream text; sections get a deeper filter. */
+  'pine-plaster': {
+    onDark: true,
+    background: {
+      kind: 'texture',
+      desktop: '/images/textures/pine-plaster-desktop.webp',
+      mobile: '/images/textures/pine-plaster-mobile.webp',
+    },
+  },
+  'pine-clay': {
+    onDark: true,
+    background: {
+      kind: 'texture',
+      desktop: '/images/textures/pine-clay-desktop.webp',
+      mobile: '/images/textures/pine-clay-mobile.webp',
+    },
+  },
   'forest-mist': {
     onDark: true,
     background: {
@@ -152,6 +137,16 @@ export const THEMES = {
       filter: 'brightness(0.5)',
     },
     tile: { onDark: true, filter: 'brightness(0.72)', veil: 'color-mix(in srgb, var(--scrim) 45%, transparent)' },
+  },
+  /* Browns. */
+  'walnut-plaster': {
+    onDark: true,
+    background: {
+      kind: 'texture',
+      desktop: '/images/textures/walnut-plaster-desktop.webp',
+      mobile: '/images/textures/walnut-plaster-mobile.webp',
+    },
+    tile: { onDark: true, filter: 'brightness(0.92)' },
   },
 } as const satisfies Record<string, ThemeDef>;
 
