@@ -32,6 +32,15 @@ export interface TileInput<P> {
   photoKey?: string;
 }
 
+/* A stable number for a grid, from what its tiles are. */
+function gridSeed<P>(tiles: TileInput<P>[]): number {
+  const key = tiles.map((t) => t.photoKey ?? t.texture ?? t.solid).join('|');
+  // FNV-1a: small differences between grids spread across the whole range.
+  let hash = 2166136261;
+  for (const ch of key) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return hash;
+}
+
 export interface TileLook<P> {
   theme: ThemeName;
   /* Set when this card is a photo card. */
@@ -88,7 +97,11 @@ export function tileLooks<P>(tiles: TileInput<P>[], cols: number, avoid: ThemeNa
   const looks: TileLook<P>[] = [];
   const heavy = new Set<ThemeName>(ANCHOR_POOL);
   const ok = (l: ThemeName) => !avoid.includes(l);
-  const used = { accent: 0, soft: 0, anchor: 0, rare: 0 };
+  // Each grid starts at its own point in the pools, so the whole set appears across the site. (Every
+  // grid starting at the front only ever reached the first one or two looks in each pool.) The
+  // starting point comes from the grid's own tiles, so it is the same on every build.
+  const seed = gridSeed(tiles);
+  const used = { accent: 0, soft: seed % SOFT_POOL.length, anchor: (seed >>> 8) % ANCHOR_POOL.length, rare: 0 };
   let slot = 0;
   tiles.forEach((tile, i) => {
     if (isPhoto[i]) {

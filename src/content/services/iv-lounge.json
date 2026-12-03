@@ -200,6 +200,7 @@
     },
     {
       "slug": "hydration-recovery",
+      "texture": "pine-plaster",
       "layout": "side-list",
       "headline": "Hydration & Physical Recovery",
       "description": "After travel, a tough workout, or a bug, water alone may not catch you up. A fluid and electrolyte drip can. Ask us what fits.",

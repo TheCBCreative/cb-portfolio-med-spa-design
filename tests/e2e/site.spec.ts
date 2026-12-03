@@ -43,6 +43,21 @@ test.describe('every page', () => {
     }
   });
 
+  test('every background theme in the registry appears on a page, not only in the style guide', async ({ request }) => {
+    // Regression: themes at the back of the tile recipe's pools were never reached, so the style guide
+    // listed looks the site didn't use. A theme nothing shows should be assigned or removed.
+    const registry = readFileSync('src/lib/design/background-themes.ts', 'utf8');
+    const themes = [...registry.matchAll(/^ {2}'([a-z-]+)': \{$/gm)].map((m) => m[1]);
+    expect(themes.length).toBeGreaterThan(5);
+    const seen = new Set<string>();
+    for (const path of paths) {
+      const html = await (await request.get(path)).text();
+      for (const m of html.matchAll(/textures\/([a-z-]+)-(?:desktop|mobile)\.webp/g)) seen.add(m[1]);
+      if (/class="[^"]*\bbg-stone\b/.test(html)) seen.add('stone-solid');
+    }
+    expect(themes.filter((theme) => !seen.has(theme))).toEqual([]);
+  });
+
   test('robots.txt blocks crawlers', async ({ request }) => {
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toMatch(/Disallow:\s*\/\s*$/m);
