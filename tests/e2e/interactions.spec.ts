@@ -150,7 +150,9 @@ test.describe('in-site navigation', () => {
       document.querySelector<HTMLAnchorElement>('a[href^="/services/injectables"]')!.click();
     });
     await expect
-      .poll(() => page.evaluate(() => (window as unknown as { __heroReady: boolean | null }).__heroReady))
+      .poll(() => page.evaluate(() => (window as unknown as { __heroReady: boolean | null }).__heroReady), {
+        timeout: 20_000, // the swap waits for the photo, and a slow runner takes its time
+      })
       .toBe(true);
   });
 });
@@ -199,16 +201,44 @@ test.describe('arriving on a page', () => {
 });
 
 test.describe('the global reveal rule', () => {
+  /* Walks the page to its end in steps (so every block crosses the reveal line), then waits for the
+     reveals themselves. Instant scrolling and no fixed step count or pause: the page scrolls smoothly
+     by default, and on a slow machine a fixed number of animated steps stopped short of the footer. */
   const settleAtBottom = async (page: import('@playwright/test').Page) => {
-    for (let i = 0; i < 40; i++) {
-      const done = await page.evaluate(() => {
-        window.scrollBy(0, innerHeight * 0.6);
-        return innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-      });
-      await page.waitForTimeout(120);
-      if (done) break;
-    }
-    await page.waitForTimeout(2200); // the last reveals finish
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            // Move on only once everything in the reveal zone has started, so a stalled frame on a
+            // slow machine can't carry a block past the screen before its reveal fires.
+            const waiting = [...document.querySelectorAll('.reveal, .reveal-row > *, .rv')].some((el) => {
+              const box = el.getBoundingClientRect();
+              const inZone = box.height > 4 && box.top < innerHeight * 0.85 && box.bottom > 0;
+              return (
+                inZone && !el.matches('.is-in-view, .is-in') && !el.closest('[hidden], dialog, [data-concern-view]')
+              );
+            });
+            if (waiting) return false;
+            const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+            if (!atEnd) window.scrollBy({ top: innerHeight * 0.6, behavior: 'instant' });
+            return atEnd;
+          }),
+        { intervals: [100], timeout: 30_000 },
+      )
+      .toBe(true);
+    // The footer is the last thing to reveal: wait for it to start and to land. If it never does, the
+    // assertions that follow say what was left.
+    await page
+      .waitForFunction(
+        () => {
+          const footer = document.querySelector('footer')!;
+          const started = [...footer.querySelectorAll('.reveal')].every((el) => el.classList.contains('is-in-view'));
+          return started && footer.getAnimations({ subtree: true }).every((a) => a.playState !== 'running');
+        },
+        undefined,
+        { timeout: 15_000 },
+      )
+      .catch(() => {});
   };
   // The rule's promise: every content block is covered by a reveal, and every reveal has played once
   // scrolled past. (What a component then does with its own parts, like a caption shown on hover, is
