@@ -142,9 +142,10 @@ Four changes, each found by measuring first:
 
 **2. Load the slideshow's later photos when the page is idle.**
 
-- **Problem:** Lighthouse scored the home page 42 on phones. Decoding all four hero photos up front
-  kept a phone's main thread busy for 4.6 seconds, though three of them don't appear for five seconds
-  or more.
+- **Problem:** the home page's phone score was unstable. The first Lighthouse run scored 42; nine
+  repeat runs of the same build scored 76 to 78 eight times and 49 once. In the bad runs, decoding all four
+  hero photos up front kept a phone's main thread busy for 1.6 to 4.6 seconds, though three of them
+  don't appear for five seconds or more.
 - **Fix:** the first photo loads at once. The others wait in a `<noscript>` and are inserted once the
   page has loaded and the browser is idle ([`HomeHero.ts`](src/components/home/HomeHero/HomeHero.ts)).
   Without JavaScript, the `<noscript>` copies show as normal.
@@ -170,15 +171,20 @@ Image weight on the home page's first load, including the slideshow photos that 
 | Phone (390×844, 3×) | 1,497 KB | 336 KB (−78%) |
 | Desktop (1440×900)  | 2,485 KB | 710 KB (−71%) |
 
-Lighthouse 12 on the live site (med-spa.caitburke.dev), the lower of two runs. Phone runs use
-Lighthouse's default throttling, which simulates a mid-range phone on a slow 4G connection.
+Lighthouse 12 on the live site (med-spa.caitburke.dev), the middle of three runs, measured 9
+December 2026. Phone runs use Lighthouse's default throttling, which simulates a mid-range phone on
+a slow 4G connection. Scores move a few points between runs.
 
 | Page         | Device  | Performance | Accessibility | Best practices | Layout shift |
 | ------------ | ------- | ----------- | ------------- | -------------- | ------------ |
-| Home         | Phone   | 99 (was 42) | 100           | 100            | 0            |
+| Home         | Phone   | 97          | 100           | 100            | 0            |
 | Home         | Desktop | 100         | 100           | 100            | 0            |
 | Service page | Phone   | 99          | 100           | 100            | 0            |
 | Service page | Desktop | 100         | 100           | 100            | 0            |
+
+Before and after, like for like: built and served locally the same way, the home page's usual
+phone score went from 77 to 93, and its largest paint from 5.7 s to 3.0 s. The local numbers are lower
+than the live ones because the local server doesn't compress files.
 
 The SEO score is left out on purpose: every page tells search engines not to index it, because this
 is a demo, and Lighthouse marks that down.
